@@ -70,7 +70,7 @@ const PROCESS_STAGES = [
     duration: "Week 3 - Launch",
     icon: Code2,
     overview:
-      "Our 1,200+ in-house engineers build in iterative 2-week agile sprints. You receive live sprint demonstrations every fortnight, working software builds, and transparent Jira burndown velocity reports.",
+      "Our 60+ in-house engineers build in iterative 2-week agile sprints. You receive live sprint demonstrations every fortnight, working software builds, and transparent Jira burndown velocity reports.",
     deliverables: [
       "Bi-Weekly Working Software Demos",
       "Full Source Code Access via Private Git",
@@ -160,7 +160,7 @@ const SIMULATOR_TIERS = [
     sprints: "12+ Sprints",
     team: "Principal Architect, Full Pod (8-12 Certified Engineers), AI/ML Engineer, SecOps Lead",
     deliverables: "Microservices Decomposition, Vector RAG Search, Kubernetes Mesh, ISO 27001 Compliance",
-    commitment: "CMMI Level 3 Governance · 24/7 Follow-the-Sun SLA",
+    commitment: "Enterprise Agile Governance · 24/7 Follow-the-Sun SLA",
   },
 ];
 
@@ -194,7 +194,7 @@ export default function ProcessPage() {
             <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-full px-4 py-1.5 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-[#0066cc] animate-pulse" />
               <span className="text-[11px] font-bold tracking-widest text-[#0066cc] uppercase">
-                CMMI LEVEL 3 AGILE METHODOLOGY · 100% PREDICTABLE SPRINT VELOCITY
+                ENTERPRISE AGILE METHODOLOGY · 100% PREDICTABLE SPRINT VELOCITY
               </span>
             </div>
 

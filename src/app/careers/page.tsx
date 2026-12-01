@@ -37,12 +37,12 @@ const PERKS = [
   {
     icon: GraduationCap,
     title: "$2,000 Annual Learning Grant",
-    desc: "Dedicated personal budget for tech certifications (AWS, GCP, CMMI, CISA), technical books, and global engineering conferences.",
+    desc: "Dedicated personal budget for tech certifications (AWS, GCP, ISO 27001, CISA), technical books, and global engineering conferences.",
   },
   {
     icon: Globe2,
     title: "Global Mobility & 5 Hubs",
-    desc: "Opportunity to collaborate across client hubs in London, Maryland, Melbourne, Dubai, and our 1,200+ engineer tech campus in Jaipur.",
+    desc: "Opportunity to collaborate across client hubs in London, Maryland, Melbourne, Dubai, and our 60+ engineer tech campus in Jaipur.",
   },
   {
     icon: Heart,
@@ -139,7 +139,7 @@ const OPEN_POSITIONS: JobPosition[] = [
     type: "Full-Time",
     experience: "5+ Years Experience",
     skills: ["ISO 27001", "PenTesting", "SonarQube", "OWASP", "Zero-Trust"],
-    desc: "Maintain information security controls across all build pipelines, conduct vulnerability assessments, and uphold CMMI Level 3 quality gates.",
+    desc: "Maintain information security controls across all build pipelines, conduct vulnerability assessments, and uphold enterprise quality gates.",
   },
 ];
 
@@ -200,7 +200,7 @@ export default function CareersPage() {
             <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-full px-4 py-1.5 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-[#0066cc] animate-pulse" />
               <span className="text-[11px] font-bold tracking-widest text-[#0066cc] uppercase">
-                JOIN 1,200+ IN-HOUSE ENGINEERS · 5 GLOBAL HUBS
+                JOIN 60+ IN-HOUSE ENGINEERS · 5 GLOBAL HUBS
               </span>
             </div>
 
@@ -218,7 +218,7 @@ export default function CareersPage() {
             {/* Quick Metrics */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 max-w-3xl mx-auto text-left">
               {[
-                { val: "1,200+", lbl: "Full-Time Staff" },
+                { val: "60+", lbl: "Full-Time Staff" },
                 { val: "4.8 / 5", lbl: "Glassdoor Rating" },
                 { val: "5 Hubs", lbl: "UK, US, AU, UAE, IN" },
                 { val: "Zero", lbl: "Vendor Lock-in" },

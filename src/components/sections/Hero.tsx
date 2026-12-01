@@ -21,12 +21,12 @@ import { SITE_CONFIG } from "@/lib/constants";
 const highlights = [
   {
     icon: ShieldCheck,
-    title: "24+ Years",
+    title: "8+ Years",
     sub: "Proven Global Expertise",
   },
   {
     icon: Layers,
-    title: "1,200+ Engineers",
+    title: "60+ Engineers",
     sub: "Full-Time Technical Team",
   },
   {
@@ -62,7 +62,7 @@ export function Hero() {
           <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-full px-4 py-1.5 mb-5 shadow-sm">
             <span className="w-2 h-2 rounded-full bg-[#0066cc] shrink-0 animate-pulse" />
             <span className="text-[11px] font-semibold tracking-widest text-blue-900 uppercase leading-none">
-              24+ Years of Global Excellence · CMMI Level 3 Certified
+              8+ Years of Global Excellence · ISO 27001 Aligned
             </span>
           </div>
 

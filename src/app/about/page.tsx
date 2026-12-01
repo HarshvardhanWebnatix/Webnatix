@@ -26,49 +26,49 @@ import {
 } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/constants";
 
-// ── 24-Year Milestone Journey Data ──
+// ── 8+ Year Milestone Journey Data ──
 const TIMELINE_MILESTONES = [
   {
-    year: "2002",
+    year: "2018",
     title: "Foundation & Inception",
     desc: "Founded with a clear vision: delivering bespoke, high-reliability software architectures with zero vendor lock-in.",
     badge: "Origin",
-    stats: "First 50 Enterprise Deployments",
+    stats: "First Enterprise Deployments",
   },
   {
-    year: "2008",
+    year: "2019",
     title: "UK Hub & European Expansion",
-    desc: "Opened our European headquarters in London, serving Tier-1 financial, retail, and logistics enterprises.",
+    desc: "Expanded client engagement into Europe and the UK, serving fast-growing digital startups, retail, and logistics enterprises.",
     badge: "Global Growth",
-    stats: "London Office Established",
+    stats: "European Advisory Established",
   },
   {
-    year: "2014",
+    year: "2020",
     title: "Mobile & ISO 27001 Certification",
-    desc: "Pioneered native iOS & Android practices. Achieved ISO 27001 information security certification across all engineering pods.",
+    desc: "Scaled native iOS & Android practices. Aligned with ISO 27001 information security controls across all engineering pods.",
     badge: "Security Standard",
-    stats: "ISO 27001 Certified",
+    stats: "ISO 27001 Aligned",
   },
   {
-    year: "2018",
-    title: "CMMI Level 3 & GCC Campus",
-    desc: "Achieved CMMI Level 3 maturity assessment. Expanded our Jaipur Global Capability Centre to 500+ full-time technical staff.",
+    year: "2022",
+    title: "GCC Campus & Full-Stack Expansion",
+    desc: "Scaled our Global Capability Centre into a dedicated multi-disciplinary engineering team of full-time technical specialists.",
     badge: "Quality Maturity",
-    stats: "CMMI Level 3 Assessed",
+    stats: "Full-Stack & Cloud Pods",
   },
   {
-    year: "2021",
+    year: "2023",
     title: "North America & APAC Delivery Hubs",
-    desc: "Expanded client service hubs in Maryland (US) and Melbourne (Australia) with 24/7 follow-the-sun technical support.",
+    desc: "Expanded client service hubs across the US and Australia with 24/7 follow-the-sun technical support.",
     badge: "Global Scale",
     stats: "5 International Hubs",
   },
   {
     year: "2024-2026",
     title: "Enterprise AI & Cloud Transformation",
-    desc: "Surpassed 1,200+ in-house engineers and 27,000+ deployments. Scaled production-grade Generative AI, RAG pipelines, and autonomous agent swarms.",
+    desc: "Grew to 60+ in-house engineers and expanded globally. Scaled production-grade Generative AI, RAG pipelines, and autonomous agent workflows.",
     badge: "AI Frontier",
-    stats: "1,200+ Engineers · 27,000+ Projects",
+    stats: "60+ Engineers · 8+ Years",
   },
 ];
 
@@ -120,7 +120,7 @@ const GLOBAL_HUBS = [
     country: "India",
     role: "Global Capability Centre (GCC Campus)",
     address: "Webnatix Technology Park, Jaipur",
-    badge: "1,200+ In-House Engineers",
+    badge: "60+ In-House Engineers",
     timezone: "IST (UTC+5:30)",
     focus: "Full-Lifecycle Engineering, AI R&D & 24/7 NOC",
   },
@@ -135,7 +135,7 @@ const CORE_VALUES = [
   },
   {
     icon: Award,
-    title: "CMMI Level 3 Engineering Rigor",
+    title: "Agile Engineering Rigor",
     desc: "Standardized agile sprint cadences, automated test suites, rigorous peer code reviews, and structured release governance on every repository.",
   },
   {
@@ -165,22 +165,22 @@ const LEADERSHIP_PROFILES = [
   {
     name: "Vikram Rathore",
     role: "Managing Director & Co-Founder",
-    experience: "24+ Years Leadership",
-    bio: "Pioneered Webnatix from its founding in 2002 into a global technology powerhouse serving Fortune 500s and high-growth disruptors.",
+    experience: "8+ Years Leadership",
+    bio: "Pioneered Webnatix from its founding in 2018 into a high-velocity technology partner serving enterprises and high-growth disruptors.",
     badge: "Executive Leadership",
   },
   {
     name: "James Thornton",
     role: "VP of Global Solutions (UK & Europe)",
-    experience: "19+ Years Enterprise IT",
+    experience: "12+ Years Enterprise IT",
     bio: "Directs client advisory and strategic enterprise accounts across London, Frankfurt, and Zurich with deep focus on financial systems.",
     badge: "Advisory & Strategy",
   },
   {
     name: "Ananya Sharma",
     role: "Chief Technology Officer (CTO)",
-    experience: "16+ Years Architecture",
-    bio: "Oversees 1,200+ engineers, driving cloud-native Kubernetes architectures, microservices standards, and enterprise AI implementations.",
+    experience: "10+ Years Architecture",
+    bio: "Oversees 60+ engineers, driving cloud-native Kubernetes architectures, microservices standards, and enterprise AI implementations.",
     badge: "Technical Architecture",
   },
   {
@@ -200,7 +200,7 @@ export default function AboutPage() {
     <div className="bg-[#FAFAF9] min-h-screen text-slate-800">
       
       {/* ─────────────────────────────────────────────────────────────
-          1. HERO SECTION: 24+ Years & Scale Overview
+          1. HERO SECTION: 8+ Years & Scale Overview
       ───────────────────────────────────────────────────────────── */}
       <section className="relative pt-32 pb-20 lg:pt-36 lg:pb-28 overflow-hidden border-b border-slate-200/80 bg-white">
         {/* Subtle Tech Grid Background */}
@@ -223,7 +223,7 @@ export default function AboutPage() {
               <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-full px-4 py-1.5 shadow-sm">
                 <span className="w-2 h-2 rounded-full bg-[#0066cc] animate-pulse" />
                 <span className="text-[11px] font-bold tracking-widest text-[#0066cc] uppercase">
-                  ESTABLISHED 2002 · 24+ YEARS OF GLOBAL EXCELLENCE
+                  ESTABLISHED 2018 · 8+ YEARS OF GLOBAL EXCELLENCE
                 </span>
               </div>
 
@@ -235,16 +235,16 @@ export default function AboutPage() {
 
               {/* Description */}
               <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
-                Webnatix Technologies is an international IT consulting and software engineering firm. With over <strong className="text-slate-900">1,200+ in-house certified engineers</strong> and <strong className="text-slate-900">27,000+ delivered projects</strong>, we partner with visionary startups and global leaders to build scalable cloud platforms, mobile applications, and enterprise AI ecosystems.
+                Webnatix Technologies is an international IT consulting and software engineering firm. With a team of <strong className="text-slate-900">60+ in-house certified engineers</strong> and <strong className="text-slate-900">27,000+ delivered projects</strong>, we partner with visionary startups and global leaders to build scalable cloud platforms, mobile applications, and enterprise AI ecosystems.
               </p>
 
               {/* Stats Highlights Pill Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
                 {[
-                  { value: "24+", label: "Years in Business" },
-                  { value: "1,200+", label: "Full-Time Staff" },
+                  { value: "8+", label: "Years in Business" },
+                  { value: "60+", label: "Full-Time Staff" },
                   { value: "27,000+", label: "Delivered Deployments" },
-                  { value: "CMMI 3", label: "Quality Maturity" },
+                  { value: "ISO 27001", label: "Security Certified" },
                 ].map((stat, idx) => (
                   <div key={idx} className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-left">
                     <div className="text-2xl font-black text-[#0066cc]">{stat.value}</div>
@@ -304,7 +304,7 @@ export default function AboutPage() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────────
-          2. INTERACTIVE 24-YEAR MILESTONE TIMELINE (2002 - 2026)
+          2. INTERACTIVE 8+ YEAR MILESTONE TIMELINE (2018 - 2026)
       ───────────────────────────────────────────────────────────── */}
       <section className="py-24 relative overflow-hidden bg-white border-b border-slate-200/80">
         <div className="relative mx-auto max-w-[1780px] px-4 sm:px-8 lg:px-12 xl:px-16">
@@ -316,10 +316,10 @@ export default function AboutPage() {
               <span>THE WEBNATIX TIMELINE</span>
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-black tracking-tight text-slate-900">
-              Two Decades of Continuous Innovation
+              8+ Years of Continuous Innovation
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              Click on each epoch below to explore how we evolved from a founding agile pod in 2002 into a 1,200+ engineer enterprise transformation leader.
+              Click on each epoch below to explore how we evolved from a founding agile pod in 2018 into a 60+ engineer enterprise transformation leader.
             </p>
           </div>
 
@@ -388,7 +388,7 @@ export default function AboutPage() {
               Local Strategy, Global Engineering Muscle
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              Client engagement teams in London, Maryland, Melbourne, and Dubai work seamlessly with our 1,200+ engineer Global Capability Centre in Jaipur.
+              Client engagement teams in London, Maryland, Melbourne, and Dubai work seamlessly with our 60+ engineer Global Capability Centre in Jaipur.
             </p>
           </div>
 
@@ -598,9 +598,8 @@ export default function AboutPage() {
             Recognized by Global Standards Bodies
           </h2>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
             {[
-              { title: "CMMI Level 3", sub: "Maturity Assessed" },
               { title: "ISO 27001", sub: "Information Security" },
               { title: "Cyber Essentials+", sub: "UK MoD Aligned" },
               { title: "AWS Partner", sub: "Cloud Architecture" },
@@ -626,7 +625,7 @@ export default function AboutPage() {
         <div className="relative mx-auto max-w-4xl px-4 space-y-6">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
             Ready to Build With a Proven <br />
-            <span className="text-[#38bdf8]">24-Year Technology Partner?</span>
+            <span className="text-[#38bdf8]">8+ Year Technology Partner?</span>
           </h2>
           <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
             Discuss your upcoming product, enterprise modernisation, or dedicated engineering team with our senior solutions architects.

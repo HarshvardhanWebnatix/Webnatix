@@ -70,7 +70,7 @@ const SERVICES_DATA: ServiceItem[] = [
       "Event-Driven Microservices",
       "Distributed Cloud Backends",
       "Automated CI/CD Pipelines",
-      "CMMI Level 3 Maturity",
+      "ISO-Aligned Quality Maturity",
     ],
     techStack: ["Node.js", "Go", "Python", "Docker", "Kubernetes", "PostgreSQL"],
   },
@@ -305,7 +305,7 @@ export function Services() {
                           <Sparkles size={11} className="text-amber-400" />
                           <span>Flagship Practice</span>
                         </span>
-                        <span className="text-blue-300 text-[10px]">CMMI Level 3</span>
+                        <span className="text-blue-300 text-[10px]">ISO 27001 Aligned</span>
                       </div>
                     </div>
 

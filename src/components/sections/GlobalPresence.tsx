@@ -7,11 +7,11 @@ import Link from "next/link";
 
 const globalMetrics = [
   {
-    value: "24+",
+    value: "8+",
     label: "Years in Business",
   },
   {
-    value: "1,200+",
+    value: "60+",
     label: "Full-Time Technical Team",
   },
   {

@@ -77,7 +77,7 @@ export function EnterpriseConsoleShowcase() {
                 </div>
                 <div>
                   <div className="text-xs text-slate-400 font-medium">In-House Engineers</div>
-                  <div className="text-lg sm:text-xl font-bold text-cyan-400 mt-0.5">1,200+</div>
+                  <div className="text-lg sm:text-xl font-bold text-cyan-400 mt-0.5">60+</div>
                 </div>
                 <div>
                   <div className="text-xs text-slate-400 font-medium">Proven SLA Uptime</div>
@@ -112,7 +112,7 @@ export function EnterpriseConsoleShowcase() {
                 },
                 {
                   icon: ShieldCheck,
-                  title: "CMMI Level 3 & ISO 27001 Security",
+                  title: "ISO 27001 & Enterprise Security",
                   desc: "Strict cyber-defense posture, automated CI/CD regression suites, and 100% IP ownership.",
                 },
                 {

@@ -76,7 +76,7 @@ export const TESTIMONIALS_DATA: TestimonialItem[] = [
     role: "Founder & CTO",
     company: "Global Payment Rails",
     content:
-      "Webnatix delivered our complete cloud architecture and API integration on schedule. CMMI Level 3 rigor, code clarity, and architectural transparency were exceptional from day one.",
+      "Webnatix delivered our complete cloud architecture and API integration on schedule. Engineering rigor, code clarity, and architectural transparency were exceptional from day one.",
     avatar:
       "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=160&auto=format&fit=crop&q=80",
     stars: 5,
@@ -138,7 +138,7 @@ export function Testimonials() {
         {/* Subtitle */}
         <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed mb-12 sm:mb-16">
           Direct feedback from global founders, CTOs, and enterprise leaders praising our rapid deployment
-          strategies, CMMI Level 3 quality, and unwavering stability.
+          strategies, enterprise quality, and unwavering stability.
         </p>
 
         {/* ── Testimonials Sliding Carousel Container ── */}

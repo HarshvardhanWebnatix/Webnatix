@@ -40,7 +40,6 @@ const footerSections = [
       { label: "API Dev & Integration", href: "/services/api-development" },
       { label: "Data Engineering & Snowflake", href: "/services/data-strategy" },
       { label: "Cybersecurity & Compliance", href: "/services/custom-software-integration" },
-      { label: "CMMI Level 3 Quality", href: "/about" },
     ],
   },
   {

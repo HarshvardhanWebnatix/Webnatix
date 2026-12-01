@@ -1284,9 +1284,9 @@ export function Navbar() {
 
                   <div className="grid grid-cols-3 gap-6">
                     {[
-                      { title: "About Webnatix", desc: "Our mission, 24+ years history, and engineering philosophy.", href: "/about", icon: Building2 },
+                      { title: "About Webnatix", desc: "Our mission, 8+ years history, and engineering philosophy.", href: "/about", icon: Building2 },
                       { title: "Our Process & Milestones", desc: "Transparent agile sprints with 100% fixed-price commitments.", href: "/process", icon: CheckCircle2 },
-                      { title: "Careers & Leadership", desc: "Join our global team of 1,200+ senior engineers and tech leaders.", href: "/careers", icon: Users },
+                      { title: "Careers & Leadership", desc: "Join our global team of 60+ senior engineers and tech leaders.", href: "/careers", icon: Users },
                     ].map((item, idx) => (
                       <Link
                         key={idx}

@@ -47,7 +47,7 @@ const TESTIMONIALS = [
   },
   {
     quote:
-      "The dedicated engineering pod functioned like our internal team. Code quality is top-notch, CMMI Level 3 processes were evident, and 100% IP ownership was transferred seamlessly.",
+      "The dedicated engineering pod functioned like our internal team. Code quality is top-notch, structured agile processes were evident, and 100% IP ownership was transferred seamlessly.",
     author: "Elena Rostova",
     role: "Chief Technology Officer",
     company: "Apex Global Logistics",

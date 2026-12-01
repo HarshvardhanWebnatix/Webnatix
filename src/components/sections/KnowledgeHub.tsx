@@ -75,7 +75,7 @@ const KNOWLEDGE_TABS: HubTab[] = [
       {
         id: "n1",
         date: "NOV 02, 2024",
-        title: "CMMI Level 3 & ISO 27001 Re-Certification",
+        title: "ISO 27001 Security Re-Certification",
         description:
           "Webnatix successfully completes rigorous international audits, validating our software quality and cybersecurity protocols.",
         href: "/about",
@@ -85,7 +85,7 @@ const KNOWLEDGE_TABS: HubTab[] = [
         date: "OCT 16, 2024",
         title: "Global Capability Centre Expansion in Jaipur",
         description:
-          "Unveiling our upgraded state-of-the-art tech campus housing 1,200+ full-time engineers and specialized AI innovation labs.",
+          "Unveiling our upgraded state-of-the-art tech campus housing 60+ full-time engineers and specialized AI innovation labs.",
         href: "/about",
       },
       {

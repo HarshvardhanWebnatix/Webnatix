@@ -36,12 +36,12 @@ const WHY_CHOOSE_TABS: WhyChooseTab[] = [
     id: "software",
     label: "Enterprise Excellence",
     icon: Layers,
-    overline: "24+ YEARS OF GLOBAL EXCELLENCE",
+    overline: "8+ YEARS OF GLOBAL EXCELLENCE",
     headlinePrefix: "Enterprise Digital",
     headlineHighlight: "Excellence",
     description:
       "Building high-performance enterprise digital solutions requires proven engineering maturity, certified security, and absolute intellectual property control. We provide the technology engine; you lead your market.",
-    accentTag: "CMMI LEVEL 3 MATURITY",
+    accentTag: "ENTERPRISE QUALITY MATURITY",
     items: [
       {
         id: "p1",
@@ -51,13 +51,13 @@ const WHY_CHOOSE_TABS: WhyChooseTab[] = [
       },
       {
         id: "p2",
-        title: "24+ Years & 27,000+ Projects",
+        title: "8+ Years & 27,000+ Projects",
         description:
-          "Founded in 2002, successfully delivering over 27,000 transformative web, mobile, cloud, and AI solutions worldwide.",
+          "Founded in 2018, successfully delivering transformative web, mobile, cloud, and AI solutions worldwide.",
       },
       {
         id: "p3",
-        title: "1,200+ In-House Engineers",
+        title: "60+ In-House Engineers",
         description:
           "No unvetted third-party outsourcing. Full-time certified architects, engineers, UI/UX designers, and QA specialists directly on payroll.",
       },
@@ -69,7 +69,7 @@ const WHY_CHOOSE_TABS: WhyChooseTab[] = [
       },
       {
         id: "p5",
-        title: "CMMI Level 3 & Agile Certified",
+        title: "Agile Certified Engineering",
         description:
           "Standardized agile sprint cadences, peer code reviews, continuous regression testing, and ISO-aligned software engineering quality.",
       },

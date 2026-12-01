@@ -4,7 +4,7 @@ import { ArrowRight, Trophy, Sparkles, CheckCircle2, ArrowUpRight } from "lucide
 
 export const metadata: Metadata = {
   title: "Client Case Studies & Proven Track Record | Webnatix Technologies",
-  description: "Explore real-world case studies and enterprise digital transformations delivered across 24+ years by Webnatix Technologies.",
+  description: "Explore real-world case studies and enterprise digital transformations delivered across 8+ years by Webnatix Technologies.",
 };
 
 const CASE_STUDIES = [
@@ -57,7 +57,7 @@ export default function WorkPage() {
           </h1>
 
           <p className="text-base sm:text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed mb-8">
-            Explore how our 1,200+ in-house engineers and CMMI Level 3 maturity deliver measurable business value and high-velocity digital solutions.
+            Explore how our 60+ in-house engineers and enterprise engineering maturity deliver measurable business value and high-velocity digital solutions.
           </p>
         </div>
       </section>

@@ -123,15 +123,15 @@ const ARCHITECTURE_TABS: TabData[] = [
     title: "Security & Governance",
     highlight: "The Enterprise Fortress",
     description:
-      "Security and quality are built into every phase of development. We combine CMMI Level 3 quality processes with international data security standards to protect your digital assets.",
+      "Security and quality are built into every phase of development. We combine structured agile quality processes with international data security standards to protect your digital assets.",
     centerBadge: "SECURITY & QUALITY",
     centerIcon: Lock,
     theme: "dark",
     orbitRadius: 230,
     items: [
       {
-        id: "cmmi",
-        title: "CMMI Level 3 Framework",
+        id: "agile-qa",
+        title: "Enterprise Agile Quality",
         tag: "GOVERNANCE",
         icon: ShieldCheck,
         tooltip:

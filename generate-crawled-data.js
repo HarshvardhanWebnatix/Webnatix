@@ -147,7 +147,7 @@ for (const file of rawFiles) {
     const bulletSlice = parsed.bullets.slice(i * 2, i * 2 + 3);
     cards.push({
       title: cardTitle,
-      description: `Enterprise-grade ${cardTitle.toLowerCase()} services engineered with CMMI Level 3 maturity, rigorous security audits, and dedicated full-time architects.`,
+      description: `Enterprise-grade ${cardTitle.toLowerCase()} services engineered with agile quality maturity, rigorous security audits, and dedicated full-time architects.`,
       points: bulletSlice.length ? bulletSlice : ["Proven enterprise architecture", "Zero downtime deployments", "100% IP & code handover"]
     });
   }
@@ -155,7 +155,7 @@ for (const file of rawFiles) {
   // If no cards were found, generate 4 default based on bullets
   if (cards.length === 0) {
     cards.push(
-      { title: "Enterprise Architecture & Discovery", description: "In-depth technical consultation, requirement mapping, and scalable cloud topology blueprints.", points: ["CMMI Level 3 standards", "Security & compliance review", "Architecture roadmap"] },
+      { title: "Enterprise Architecture & Discovery", description: "In-depth technical consultation, requirement mapping, and scalable cloud topology blueprints.", points: ["Enterprise quality standards", "Security & compliance review", "Architecture roadmap"] },
       { title: "Custom Engineering & Implementation", description: "Full lifecycle agile software engineering with automated unit testing and peer code reviews.", points: ["Sprint-based velocity", "Automated regression testing", "Clean TypeScript & API standards"] },
       { title: "Integration & Cloud Modernization", description: "Seamless RESTful/GraphQL connectivity across enterprise legacy platforms, ERPs, and cloud backends.", points: ["Zero-downtime cutover", "Resilient microservices", "Sub-50ms latency SLAs"] },
       { title: "24/7 SLA Support & Optimization", description: "Round-the-clock proactive monitoring, telemetry analytics, and continuous performance tuning.", points: ["Proactive telemetry", "Automated failover", "Dedicated account lead"] }
@@ -172,11 +172,10 @@ for (const file of rawFiles) {
       { label: displayTitle }
     ],
     title: displayTitle,
-    description: parsed.description || `Empowering global businesses with 24+ years of proven expertise in ${displayTitle}. Certified CMMI Level 3 engineering, dedicated in-house developers, and 100% IP ownership.`,
+    description: parsed.description || `Empowering global businesses with 8+ years of proven expertise in ${displayTitle}. Certified engineering quality, dedicated in-house developers, and 100% IP ownership.`,
     badges: [
-      "24+ Years Experience",
-      "1,200+ In-House Engineers",
-      "CMMI Level 3 Certified",
+      "8+ Years Experience",
+      "60+ In-House Engineers",
       "100% IP Ownership"
     ],
     heroVisual: {
@@ -188,7 +187,7 @@ for (const file of rawFiles) {
       nodes: [
         { label: "Scalable Architecture", color: "blue" },
         { label: "ISO 27001 Security", color: "red" },
-        { label: "CMMI Level 3 QA", color: "green" },
+        { label: "Enterprise Agile QA", color: "green" },
         { label: "Global Delivery GCC", color: "yellow" }
       ],
       bottomLeft: "Full-Time Technical Team",
@@ -198,9 +197,9 @@ for (const file of rawFiles) {
       heading: parsed.headings[0] || `Proven Excellence in ${displayTitle}`,
       paragraphs: parsed.paragraphs.length ? parsed.paragraphs : [
         `webnatix is widely recognized for its excellence in ${displayTitle}, serving as the go-to partner for Fortune 500 companies, SMEs, and high-growth enterprises worldwide. Our capabilities include developing scalable applications, crafting efficient architectures, and utilizing advanced frameworks to foster innovation.`,
-        `With over 24+ years in business and 27,000+ completed projects, our dedicated full-time developers and technical architects ensure seamless delivery across all time zones with zero operational downtime.`
+        `With over 8+ years in business and 27,000+ completed projects, our dedicated full-time developers and technical architects ensure seamless delivery across all time zones with zero operational downtime.`
       ],
-      keyTakeaway: `Key Takeaway: Leverage 24+ years of engineering maturity with full source code ownership, flexible engagement models, and dedicated technical architects.`
+      keyTakeaway: `Key Takeaway: Leverage 8+ years of engineering maturity with full source code ownership, flexible engagement models, and dedicated technical architects.`
     },
     servicesGrid: {
       heading: parsed.headings[1] || `Key ${displayTitle} Capabilities`,
@@ -212,7 +211,7 @@ for (const file of rawFiles) {
         { name: "Frameworks & Core", tools: parsed.bullets.slice(0, 4).length ? parsed.bullets.slice(0, 4) : ["Modern Frameworks", "RESTful / GraphQL APIs", "Microservices", "Event-Driven Streams"] },
         { name: "Databases & Storage", tools: ["PostgreSQL", "Redis Enterprise", "MongoDB", "Snowflake / BigQuery"] },
         { name: "Cloud & Infrastructure", tools: ["AWS", "Microsoft Azure", "Google Cloud", "Docker & Kubernetes"] },
-        { name: "Quality & Governance", tools: ["CMMI Level 3", "ISO 27001", "Cyber Essentials Plus", "SonarQube CI/CD"] }
+        { name: "Quality & Governance", tools: ["Agile Governance", "ISO 27001", "Cyber Essentials Plus", "SonarQube CI/CD"] }
       ]
     },
     process: {
@@ -228,8 +227,8 @@ for (const file of rawFiles) {
     whyChooseUs: {
       heading: "Why Global Enterprises Choose Us",
       items: [
-        { title: "24+ Years of Proven Excellence", desc: "Founded in 2002, successfully delivering over 27,000 projects worldwide.", stat: "27K+ Projects" },
-        { title: "1,200+ In-House Engineers", desc: "No unvetted third-party outsourcing. Dedicated full-time certified technical experts.", stat: "1,200+ Team" },
+        { title: "8+ Years of Proven Excellence", desc: "Founded in 2018, successfully delivering over 27,000 projects worldwide.", stat: "27K+ Projects" },
+        { title: "60+ In-House Engineers", desc: "No unvetted third-party outsourcing. Dedicated full-time certified technical experts.", stat: "60+ Team" },
         { title: "100% IP & Code Ownership", desc: "All source code, repositories, and cloud assets belong strictly to you from day one.", stat: "100% IP" },
         { title: "Global Delivery Network", desc: "State-of-the-art GCC in Jaipur collaborating with hubs in London, Maryland, Melbourne, and Dubai.", stat: "24/7 SLA" }
       ]
@@ -237,7 +236,7 @@ for (const file of rawFiles) {
     faqs: [
       {
         question: `How do you guarantee code quality and security in ${displayTitle}?`,
-        answer: "We adhere strictly to CMMI Level 3 agile processes, peer code reviews, SonarQube static code analysis, and ISO 27001 data protection protocols on every release."
+        answer: "We adhere strictly to agile engineering processes, peer code reviews, SonarQube static code analysis, and ISO 27001 data protection protocols on every release."
       },
       {
         question: "Do I retain full intellectual property (IP) rights to the code?",

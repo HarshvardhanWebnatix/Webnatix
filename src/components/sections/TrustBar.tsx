@@ -15,7 +15,6 @@ const partners = [
   "HubSpot Solutions Partner",
   "Zoho Authorized Partner",
   "Shopify Plus Partner",
-  "CMMI Level 3 Certified",
   "ISO 27001 Certified",
   "Avatier",
   "Getinge",

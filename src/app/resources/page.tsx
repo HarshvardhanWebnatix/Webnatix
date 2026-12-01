@@ -24,7 +24,7 @@ const RESOURCES = [
   },
   {
     type: "whitepapers",
-    title: "CMMI Level 3 & ISO 27001 Engineering Maturity Standard",
+    title: "ISO 27001 & Enterprise Engineering Maturity Standard",
     date: "NOV 02, 2024",
     desc: "A comprehensive audit guide on peer code reviews, continuous regression pipelines, and military-grade data encryption.",
     href: "/about",
@@ -47,7 +47,7 @@ const RESOURCES = [
     type: "news",
     title: "Global Capability Centre (GCC) Expansion in Jaipur",
     date: "OCT 16, 2024",
-    desc: "Unveiling our upgraded tech campus housing 1,200+ full-time engineers and specialized AI innovation labs.",
+    desc: "Unveiling our upgraded tech campus housing 60+ full-time engineers and specialized AI innovation labs.",
     href: "/about",
   },
 ];

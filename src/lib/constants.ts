@@ -41,7 +41,7 @@ export const SERVICES = [
     title: "Custom Software Development",
     description:
       "We build custom software from the ground up, tailored to how your business actually runs, not the other way around. Whether it's a standalone tool or an end-to-end platform, our teams handle the full build cycle, from scoping and architecture through to deployment and long-term support.",
-    tags: ["Full Lifecycle", "Enterprise Architecture", "Microservices", "CMMI Level 3"],
+    tags: ["Full Lifecycle", "Enterprise Architecture", "Microservices", "Agile Delivery"],
   },
   {
     id: "mobile-app-development",
@@ -110,8 +110,8 @@ export const SERVICES = [
 ];
 
 export const STATS = [
-  { value: "24+", label: "Years of Global Excellence" },
-  { value: "1,200+", label: "Full-Time Technical Team" },
+  { value: "8+", label: "Years of Global Excellence" },
+  { value: "60+", label: "Full-Time Technical Team" },
   { value: "15,000+", label: "Happy Clients Worldwide" },
   { value: "27,000+", label: "Projects Completed Globally" },
 ];

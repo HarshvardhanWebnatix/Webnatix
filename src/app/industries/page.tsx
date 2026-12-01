@@ -222,7 +222,7 @@ export default function IndustriesIndexPage() {
                       <Icon size={24} />
                     </div>
                     <span className="rounded-full bg-blue-50 text-[#0066cc] font-extrabold text-[10px] uppercase px-3 py-1">
-                      ISO &amp; CMMI Level 3
+                      ISO 27001 Aligned
                     </span>
                   </div>
 
