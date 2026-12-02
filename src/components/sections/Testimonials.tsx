@@ -7,8 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 export interface TestimonialItem {
   id: string;
   name: string;
-  role: string;
-  company: string;
+  project: string;
   content: string;
   avatar: string;
   stars: number;
@@ -18,8 +17,7 @@ export const TESTIMONIALS_DATA: TestimonialItem[] = [
   {
     id: "uk-saas",
     name: "Daniel Whitaker",
-    role: "Head of Product Engineering",
-    company: "B2B SaaS Platform · United Kingdom",
+    project: "SaaS Web Portal",
     content:
       "Webnatix modernized our multi-tenant SaaS portal with Next.js and clean API architecture. Page load times dropped sharply, onboarding became smoother, and every sprint hit its milestone.",
     avatar:
@@ -29,8 +27,7 @@ export const TESTIMONIALS_DATA: TestimonialItem[] = [
   {
     id: "au-crm",
     name: "Hannah Mercer",
-    role: "Operations Director",
-    company: "Digital Wellness Group · Australia",
+    project: "CRM & Workflow Automation",
     content:
       "By automating our CRM workflows and customer intake pipelines, Webnatix helped our team cut manual follow-ups in half while giving our customers a fast, reliable platform experience.",
     avatar:
@@ -40,8 +37,7 @@ export const TESTIMONIALS_DATA: TestimonialItem[] = [
   {
     id: "de-portal",
     name: "Lukas Weber",
-    role: "VP of Digital Systems",
-    company: "Industrial Logistics Group · Germany",
+    project: "Enterprise Operations Portal",
     content:
       "We needed one unified internal portal to replace fragmented workflows across regional branches. Webnatix architected a secure, role-based system with clean documentation and full code handover.",
     avatar:
@@ -51,8 +47,7 @@ export const TESTIMONIALS_DATA: TestimonialItem[] = [
   {
     id: "uae-commerce",
     name: "Tariq Al-Mansoor",
-    role: "Founder & Managing Partner",
-    company: "Omnichannel Commerce · UAE",
+    project: "Mobile Commerce App & APIs",
     content:
       "From iOS and Android mobile apps to payment and inventory APIs, Webnatix worked like an extension of our internal team. Communication was responsive and grounded in solid engineering.",
     avatar:
@@ -62,8 +57,7 @@ export const TESTIMONIALS_DATA: TestimonialItem[] = [
   {
     id: "in-fintech",
     name: "Rohan Kulkarni",
-    role: "Co-Founder & CTO",
-    company: "Financial Analytics Platform · India",
+    project: "Financial Analytics Platform",
     content:
       "Webnatix partnered with us from early system design through production launch. Their engineers delivered clean, scalable TypeScript and Python services with 100% IP ownership from day one.",
     avatar:
@@ -73,8 +67,7 @@ export const TESTIMONIALS_DATA: TestimonialItem[] = [
   {
     id: "ca-cloud",
     name: "Claire Tremblay",
-    role: "Director of Technology",
-    company: "Enterprise Services · Canada",
+    project: "Cloud & ERP Integration",
     content:
       "Their cloud and API specialists connected our legacy ERP with a modern customer dashboard without disrupting operations. Reliable execution, transparent sprints, and strong ongoing support.",
     avatar:
@@ -217,7 +210,7 @@ export function Testimonials() {
                         {item.name}
                       </div>
                       <div className="text-[12px] text-slate-500 font-medium truncate">
-                        {item.role}, {item.company}
+                        {item.project}
                       </div>
                     </div>
                   </div>

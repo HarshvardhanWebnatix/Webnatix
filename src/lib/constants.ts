@@ -119,32 +119,32 @@ export const STATS = [
 
 export const TESTIMONIALS = [
   {
-    name: "B2B SaaS Platform",
-    role: "Product Engineering, United Kingdom",
+    name: "Daniel Whitaker",
+    role: "SaaS Web Portal",
     content:
       "Webnatix modernized our multi-tenant SaaS portal with Next.js and clean API architecture, significantly improving Core Web Vitals and accelerating our product releases.",
   },
   {
-    name: "Digital Wellness Group",
-    role: "Operations & CRM, Australia",
+    name: "Hannah Mercer",
+    role: "CRM & Workflow Automation",
     content:
       "By integrating automated CRM workflows, Webnatix streamlined our lead capture, personalized client communication, and helped our platform scale smoothly.",
   },
   {
-    name: "Industrial Logistics Group",
-    role: "Enterprise Systems, Germany",
+    name: "Lukas Weber",
+    role: "Enterprise Operations Portal",
     content:
       "Replaced fragmented regional workflows with one unified, role-based internal portal — complete with version control, clear documentation, and full IP handover.",
   },
   {
-    name: "Omnichannel Commerce Brand",
-    role: "Mobile & Web Apps, UAE",
+    name: "Tariq Al-Mansoor",
+    role: "Mobile Commerce App & APIs",
     content:
       "From iOS and Android apps to inventory and payment APIs, Webnatix worked like an extension of our internal team across every sprint milestone.",
   },
   {
-    name: "Financial Analytics Platform",
-    role: "FinTech Engineering, India",
+    name: "Rohan Kulkarni",
+    role: "Financial Analytics Platform",
     content:
       "Partnered from early architecture through production launch, delivering clean TypeScript and Python services with 100% source code ownership from day one.",
   },

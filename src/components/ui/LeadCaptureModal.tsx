@@ -24,7 +24,7 @@ const testimonials = [
     quote:
       "Webnatix delivered our complete multi-tenant SaaS platform 2 weeks ahead of schedule. Clear processes, technical precision, and rapid response times throughout.",
     name: "James Okafor",
-    role: "CTO, FinVault Technologies",
+    role: "Multi-Tenant SaaS Platform",
     rating: "5.0",
     avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&auto=format&fit=crop&q=80",
   },
@@ -32,7 +32,7 @@ const testimonials = [
     quote:
       "Their architectural scoping and AI integration gave our venture a massive competitive edge. True engineering partners, not just contractors.",
     name: "Sarah Jenkins",
-    role: "Founder, NeuraScale AI",
+    role: "AI Integration & Architecture",
     rating: "5.0",
     avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=120&auto=format&fit=crop&q=80",
   },

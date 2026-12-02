@@ -34,24 +34,21 @@ const TESTIMONIALS = [
     quote:
       "Mobile app development and cloud migration were handled smoothly. Strong technical skills, clear communication, and dependable post-launch support stood out throughout the engagement.",
     author: "Sarah Mitchell",
-    role: "Director of Operations",
-    company: "HealthFirst Clinics",
+    project: "Mobile App & Cloud Migration",
     avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=160&q=80",
   },
   {
     quote:
       "Webnatix engineered our high-concurrency microservices platform under an aggressive 12-week timeline. Their agile sprint cadence and zero-downtime deployment saved us months of engineering time.",
     author: "David Vance",
-    role: "VP of Engineering",
-    company: "FinTech Scale",
+    project: "Microservices Platform",
     avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80",
   },
   {
     quote:
       "The dedicated engineering pod functioned like our internal team. Code quality is top-notch, structured agile processes were evident, and 100% IP ownership was transferred seamlessly.",
     author: "Elena Rostova",
-    role: "Chief Technology Officer",
-    company: "Apex Global Logistics",
+    project: "Dedicated Engineering Pod",
     avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=160&q=80",
   },
 ];
@@ -729,11 +726,8 @@ export default function ContactUsPage() {
                   <div className="text-sm font-bold text-slate-900">
                     {TESTIMONIALS[currentTestimonial].author}
                   </div>
-                  <div className="text-xs text-slate-500">
-                    {TESTIMONIALS[currentTestimonial].role},{" "}
-                    <span className="font-semibold text-slate-700">
-                      {TESTIMONIALS[currentTestimonial].company}
-                    </span>
+                  <div className="text-xs text-slate-500 font-medium">
+                    {TESTIMONIALS[currentTestimonial].project}
                   </div>
                 </div>
               </div>
