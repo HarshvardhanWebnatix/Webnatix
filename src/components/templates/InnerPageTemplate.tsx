@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { InnerPageData } from "@/data/inner-pages";
 import { HeroVisualRenderer } from "./HeroVisuals";
+import { CountryCodeSelect } from "@/components/ui/CountryCodeSelect";
 
 interface InnerPageTemplateProps {
   data: InnerPageData;
@@ -36,6 +37,7 @@ export function InnerPageTemplate({ data }: InnerPageTemplateProps) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    countryCode: "IN",
     phone: "",
     message: "",
   });
@@ -237,17 +239,18 @@ export function InnerPageTemplate({ data }: InnerPageTemplateProps) {
                         PHONE NUMBER *
                       </label>
                       <div className="flex gap-2">
-                        <div className="rounded-xl border border-slate-200 bg-slate-50/80 px-2.5 py-2.5 text-xs font-semibold text-slate-700 flex items-center gap-1.5 shrink-0">
-                          <span>🇮🇳</span>
-                          <span>+91</span>
-                        </div>
+                        <CountryCodeSelect
+                          value={formData.countryCode}
+                          onChange={(iso) => setFormData({ ...formData, countryCode: iso })}
+                          className="w-[132px] sm:w-[152px] shrink-0 rounded-xl border border-slate-200 bg-slate-50/80 px-2.5 py-2.5 text-xs font-semibold text-slate-700 focus:bg-white focus:border-[#0066cc] outline-none cursor-pointer truncate"
+                        />
                         <input
                           type="tel"
                           required
                           placeholder="Phone number"
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:border-[#0066cc] focus:ring-2 focus:ring-blue-100 focus:outline-hidden transition-all"
+                          className="flex-1 min-w-0 rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:border-[#0066cc] focus:ring-2 focus:ring-blue-100 focus:outline-hidden transition-all"
                         />
                       </div>
                     </div>
