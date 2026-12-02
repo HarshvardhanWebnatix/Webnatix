@@ -7,6 +7,7 @@ import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { LeadCaptureModal } from "@/components/ui/LeadCaptureModal";
 import { TelegramChatWidget } from "@/components/ui/TelegramChatWidget";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
+import { MicrosoftClarity } from "@/components/analytics/MicrosoftClarity";
 import { SITE_CONFIG } from "@/lib/constants";
 
 const inter = Inter({
@@ -80,6 +81,7 @@ export default function RootLayout({
     <html lang="en" className={inter.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
         <GoogleAnalytics />
+        <MicrosoftClarity />
         <SmoothScroll />
         <LeadCaptureModal />
         <Navbar />
