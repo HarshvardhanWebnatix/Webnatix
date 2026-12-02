@@ -106,7 +106,7 @@ export function InteractiveGlobe({ className, selectedCity, onSelectCity }: Inte
       antialias: true,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     // ── 2. Realistic Earth Group ──
@@ -231,12 +231,15 @@ export function InteractiveGlobe({ className, selectedCity, onSelectCity }: Inte
     fillLight.position.set(-5, -2, -3);
     scene.add(fillLight);
 
-    // ── 5. Responsive Resize ──
+    // ── 5. Responsive Resize (cached dimensions to avoid per-frame layout reflow) ──
+    const containerSize = { width: container.clientWidth, height: container.clientHeight };
     const handleResize = () => {
       if (!container || !renderer) return;
       const width = container.clientWidth;
       const height = container.clientHeight;
       if (width === 0 || height === 0) return;
+      containerSize.width = width;
+      containerSize.height = height;
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
       renderer.setSize(width, height);
@@ -245,12 +248,25 @@ export function InteractiveGlobe({ className, selectedCity, onSelectCity }: Inte
     const resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(container);
 
+    // Pause WebGL loop automatically when scrolled off-screen
+    let isInViewport = true;
+    const visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        isInViewport = entries.some((entry) => entry.isIntersecting);
+      },
+      { rootMargin: "120px 0px" }
+    );
+    visibilityObserver.observe(container);
+
     // ── 6. Animation Loop ──
     let rafId: number;
-    let clock = new THREE.Clock();
+    let frameCount = 0;
+    const clock = new THREE.Clock();
 
     const animate = () => {
-      const delta = clock.getDelta();
+      rafId = requestAnimationFrame(animate);
+      if (!isInViewport || document.hidden) return;
+
       const elapsedTime = clock.getElapsedTime();
 
       // Independent cloud drift
@@ -311,39 +327,40 @@ export function InteractiveGlobe({ className, selectedCity, onSelectCity }: Inte
       zoomDistance.current += (targetZoomDistance.current - zoomDistance.current) * 0.1;
       camera.position.z = zoomDistance.current;
 
-      // ── Project 3D office markers to 2D screen positions ──
-      const rect = container.getBoundingClientRect();
-      const newProjected: typeof projectedMarkers = [];
+      // ── Project 3D office markers to 2D screen positions (throttled ~20fps) ──
+      frameCount += 1;
+      if (frameCount % 3 === 0 || isDragging.current || targetRotation.current) {
+        const { width, height } = containerSize;
+        if (width > 0 && height > 0) {
+          const newProjected: typeof projectedMarkers = [];
+          const camDir = camera.position.clone().normalize();
 
-      markerMeshes.forEach((item) => {
-        // Compute world position
-        const worldPos = item.localPos.clone();
-        worldPos.applyMatrix4(earthGroup.matrixWorld);
+          markerMeshes.forEach((item) => {
+            const worldPos = item.localPos.clone();
+            worldPos.applyMatrix4(earthGroup.matrixWorld);
 
-        // Check if marker is on the hemisphere facing the camera
-        const normal = worldPos.clone().normalize();
-        const camDir = camera.position.clone().normalize();
-        const isFacing = normal.dot(camDir) > 0.15;
+            const normal = worldPos.clone().normalize();
+            const isFacing = normal.dot(camDir) > 0.15;
 
-        // Project to NDC (-1 to 1)
-        const screenPos = worldPos.clone().project(camera);
-        const x = (screenPos.x * 0.5 + 0.5) * rect.width;
-        const y = (-(screenPos.y * 0.5) + 0.5) * rect.height;
+            const screenPos = worldPos.clone().project(camera);
+            const x = (screenPos.x * 0.5 + 0.5) * width;
+            const y = (-(screenPos.y * 0.5) + 0.5) * height;
 
-        newProjected.push({
-          city: item.office.city,
-          region: item.office.region,
-          x,
-          y,
-          visible: isFacing,
-        });
-      });
+            newProjected.push({
+              city: item.office.city,
+              region: item.office.region,
+              x,
+              y,
+              visible: isFacing,
+            });
+          });
 
-      setProjectedMarkers(newProjected);
+          setProjectedMarkers(newProjected);
+        }
+      }
 
       // Render Three.js frame
       renderer.render(scene, camera);
-      rafId = requestAnimationFrame(animate);
     };
 
     rafId = requestAnimationFrame(animate);
@@ -351,6 +368,7 @@ export function InteractiveGlobe({ className, selectedCity, onSelectCity }: Inte
     // ── Cleanup ──
     return () => {
       cancelAnimationFrame(rafId);
+      visibilityObserver.disconnect();
       resizeObserver.disconnect();
       earthGeometry.dispose();
       earthMaterial.dispose();

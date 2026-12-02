@@ -66,6 +66,8 @@ export function EnterpriseConsoleShowcase() {
                   title="Webnatix Enterprise Platform Console"
                   width={1920}
                   height={1080}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                 />
               </div>

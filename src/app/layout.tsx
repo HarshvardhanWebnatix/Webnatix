@@ -4,8 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
-import { LeadCaptureModal } from "@/components/ui/LeadCaptureModal";
-import { TelegramChatWidget } from "@/components/ui/TelegramChatWidget";
+import { DeferredOverlays } from "@/components/layout/DeferredOverlays";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { MicrosoftClarity } from "@/components/analytics/MicrosoftClarity";
 import { SITE_CONFIG } from "@/lib/constants";
@@ -83,11 +82,10 @@ export default function RootLayout({
         <GoogleAnalytics />
         <MicrosoftClarity />
         <SmoothScroll />
-        <LeadCaptureModal />
         <Navbar />
         <main>{children}</main>
         <Footer />
-        <TelegramChatWidget />
+        <DeferredOverlays />
       </body>
     </html>
   );

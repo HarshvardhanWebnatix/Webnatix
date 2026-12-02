@@ -5,15 +5,19 @@ import Lenis from "lenis";
 
 export function SmoothScroll() {
   useEffect(() => {
-    // Initialize Lenis with custom inertia & momentum easing
+    // Use native hardware scrolling on touch devices or reduced-motion preferences
+    const isTouchOrReduced =
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (isTouchOrReduced) return;
+
     const lenis = new Lenis({
-      duration: 1.4,
+      duration: 0.9,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: true,
-      wheelMultiplier: 1.1,
-      touchMultiplier: 1.5,
+      wheelMultiplier: 1,
     });
 
     let animationFrameId: number;

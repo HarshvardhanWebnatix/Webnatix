@@ -163,6 +163,8 @@ export function Hero() {
                   title="Webnatix Technologies 3D Architecture Stack"
                   width={1920}
                   height={1080}
+                  fetchPriority="high"
+                  decoding="async"
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                   src="/images/webnatix-hero-light-3d.jpg"
                 />

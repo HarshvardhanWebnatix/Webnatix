@@ -223,6 +223,7 @@ const ARCHITECTURE_TABS: TabData[] = [
 ];
 
 export function CircularArchitecture() {
+  const sectionRef = useRef<HTMLElement>(null);
   const [activeTabId, setActiveTabId] = useState<"core" | "security" | "advanced">("core");
   const [angleOffset, setAngleOffset] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -236,17 +237,32 @@ export function CircularArchitecture() {
   const currentTab = ARCHITECTURE_TABS.find((t) => t.id === activeTabId) || ARCHITECTURE_TABS[0];
   const itemsCount = currentTab.items.length;
 
-  // Continuous smooth circular rotation loop
+  // Continuous smooth circular rotation loop (runs only when visible on md+ screens)
   useEffect(() => {
     if (!mounted) return;
     let rafId: number;
     let lastTime = performance.now();
+    let isInView = true;
+
+    const sectionEl = sectionRef.current;
+    const observer =
+      sectionEl && typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              isInView = entries.some((entry) => entry.isIntersecting);
+            },
+            { rootMargin: "100px 0px" }
+          )
+        : null;
+    if (observer && sectionEl) {
+      observer.observe(sectionEl);
+    }
 
     const animate = (time: number) => {
       const delta = (time - lastTime) / 1000;
       lastTime = time;
 
-      if (!isPaused) {
+      if (!isPaused && isInView && !document.hidden && window.innerWidth >= 768) {
         // Slow majestic orbital rotation (revolves 360 degrees every ~36 seconds)
         setAngleOffset((prev) => (prev + delta * 0.17) % (Math.PI * 2));
       }
@@ -255,7 +271,10 @@ export function CircularArchitecture() {
     };
 
     rafId = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(rafId);
+    return () => {
+      cancelAnimationFrame(rafId);
+      observer?.disconnect();
+    };
   }, [isPaused, mounted]);
 
   // Adjust theme variables
@@ -263,6 +282,7 @@ export function CircularArchitecture() {
 
   return (
     <section
+      ref={sectionRef}
       className={`py-24 relative overflow-hidden transition-colors duration-500 border-t ${isDark
           ? "bg-[#061019] text-white border-slate-800"
           : "bg-gradient-to-b from-white via-blue-50/20 to-white text-slate-900 border-slate-100"
