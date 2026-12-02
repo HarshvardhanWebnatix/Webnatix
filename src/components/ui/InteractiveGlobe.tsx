@@ -3,20 +3,27 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import * as THREE from "three";
 
-export interface OfficeLocation {
+export interface ClientLocation {
   city: string;
   region: string;
   coords: [number, number]; // [lat, lon]
 }
 
-export const GLOBAL_OFFICES: OfficeLocation[] = [
-  { city: "San Francisco", region: "North America Hub", coords: [37.7749, -122.4194] },
-  { city: "London", region: "Europe Hub", coords: [51.5074, -0.1278] },
-  { city: "Berlin", region: "Central Europe", coords: [52.52, 13.405] },
-  { city: "Dubai", region: "Middle East Hub", coords: [25.2048, 55.2708] },
-  { city: "Singapore", region: "APAC Hub", coords: [1.3521, 103.8198] },
-  { city: "India (R&D)", region: "Global Engineering HQ", coords: [26.9124, 75.7873] },
+export const CLIENT_LOCATIONS: ClientLocation[] = [
+  { city: "India", region: "South Asia · HQ & Clients", coords: [20.5937, 78.9629] },
+  { city: "Germany", region: "DACH / Europe Clients", coords: [51.1657, 10.4515] },
+  { city: "UK", region: "United Kingdom Clients", coords: [53.4808, -2.2426] },
+  { city: "Australia", region: "Oceania Clients", coords: [-25.2744, 133.7751] },
+  { city: "UAE", region: "Middle East Clients", coords: [24.4539, 54.3773] },
+  { city: "New Zealand", region: "Oceania Clients", coords: [-40.9006, 174.886] },
+  { city: "Europe", region: "European Union Clients", coords: [46.2276, 2.2137] },
+  { city: "APAC", region: "Asia-Pacific Clients", coords: [22.3193, 114.1694] },
+  { city: "Canada", region: "North America Clients", coords: [45.4215, -75.6972] },
+  { city: "Malaysia", region: "Southeast Asia Clients", coords: [3.139, 101.6869] },
+  { city: "Saudi Arabia", region: "KSA / Middle East Clients", coords: [23.8859, 45.0792] },
 ];
+
+export const GLOBAL_OFFICES = CLIENT_LOCATIONS;
 
 interface InteractiveGlobeProps {
   className?: string;
@@ -63,9 +70,9 @@ export function InteractiveGlobe({ className, selectedCity, onSelectCity }: Inte
   // Rotation Euler values
   const currentRotation = useRef({ x: 0.15, y: -Math.PI * 0.8 });
 
-  // Fly to office location
+  // Fly to client location
   const flyToCity = useCallback((city: string) => {
-    const office = GLOBAL_OFFICES.find((o) => o.city === city);
+    const office = CLIENT_LOCATIONS.find((o) => o.city === city);
     if (!office) return;
     const [lat, lon] = office.coords;
     // Calculate Euler angles that bring (lat, lon) directly to the front center
@@ -171,11 +178,11 @@ export function InteractiveGlobe({ className, selectedCity, onSelectCity }: Inte
     const atmosphereMesh = new THREE.Mesh(atmosphereGeometry, atmosphereMaterial);
     scene.add(atmosphereMesh);
 
-    // ── 3. Strategic Office 3D Markers & Pulsing Radar Beacons ──
+    // ── 3. Client Region 3D Markers & Pulsing Radar Beacons ──
     const markerMeshes: {
       beacon: THREE.Mesh;
       pin: THREE.Mesh;
-      office: OfficeLocation;
+      office: ClientLocation;
       localPos: THREE.Vector3;
     }[] = [];
 
@@ -190,7 +197,7 @@ export function InteractiveGlobe({ className, selectedCity, onSelectCity }: Inte
       opacity: 0.85,
     });
 
-    GLOBAL_OFFICES.forEach((office) => {
+    CLIENT_LOCATIONS.forEach((office) => {
       const pos = latLongToVector3(office.coords[0], office.coords[1], earthRadius * 1.002);
       
       // Office Pin Head
@@ -443,7 +450,7 @@ export function InteractiveGlobe({ className, selectedCity, onSelectCity }: Inte
               onClick={() => onSelectCity?.(marker.city)}
             >
               <div
-                className={`group flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold shadow-md transition-all ${
+                className={`group flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold shadow-md transition-all ${
                   isSelected
                     ? "bg-[#0066cc] text-white ring-2 ring-blue-300 scale-105"
                     : "bg-white/95 text-slate-800 border border-slate-200/90 hover:bg-[#0066cc] hover:text-white"

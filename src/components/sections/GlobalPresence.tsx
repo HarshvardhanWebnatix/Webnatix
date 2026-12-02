@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { InteractiveGlobe, GLOBAL_OFFICES } from "@/components/ui/InteractiveGlobe";
+import { InteractiveGlobe, CLIENT_LOCATIONS } from "@/components/ui/InteractiveGlobe";
 import { Globe2, ShieldCheck, ArrowRight, Sparkles } from "lucide-react";
 import Link from "next/link";
 
@@ -15,13 +15,13 @@ const globalMetrics = [
     label: "Full-Time Technical Team",
   },
   {
-    value: "27,000+",
-    label: "Projects Completed Globally",
+    value: "11+",
+    label: "Global Markets Served",
   },
 ];
 
 export function GlobalPresence() {
-  const [selectedCity, setSelectedCity] = useState<string>("India (R&D)");
+  const [selectedCity, setSelectedCity] = useState<string>("India");
 
   return (
     <section className="py-24 bg-white relative overflow-hidden border-t border-slate-100">
@@ -44,22 +44,22 @@ export function GlobalPresence() {
             {/* Top Tag Pill */}
             <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-[11px] font-bold text-[#0066cc] uppercase">
               <span className="h-1.5 w-5 rounded-full bg-[#0066cc]" />
-              <span>ABOUT WEBNATIX</span>
+              <span>GLOBAL CLIENT REACH</span>
             </div>
 
             {/* Main Headline */}
             <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-slate-900 tracking-tight leading-[1.16]">
-              Global Enterprise Software <br className="hidden sm:inline" />
-              <span className="text-[#0066cc]">Engineering &amp; Platform Studio</span>
+              Serving Clients Across <br className="hidden sm:inline" />
+              <span className="text-[#0066cc]">Worldwide Markets &amp; Industries</span>
             </h2>
 
             {/* Copy Paragraphs */}
             <p className="text-base text-slate-600 leading-relaxed">
-              Webnatix Technologies is a global B2B digital engineering studio delivering secure, scalable, and compliance-ready software architectures for high-growth startups, SaaS enterprises, and global brands worldwide.
+              Webnatix Technologies partners with startups, growing businesses, and digital enterprises across India, the UK, Germany, Europe, Canada, UAE, Saudi Arabia, APAC, Malaysia, Australia, and New Zealand to engineer scalable web, mobile, cloud, and AI solutions.
             </p>
 
             <p className="text-[14.5px] text-slate-500 leading-relaxed">
-              From turnkey custom platforms and mobile applications to multi-tenant cloud ecosystems, Webnatix empowers businesses with 100% intellectual property ownership, zero vendor lock-in, and round-the-clock global engineering coverage across US, European, and APAC timezones.
+              From custom platforms and SaaS products to enterprise integrations, our 60+ full-time engineers deliver 100% source code ownership, zero vendor lock-in, and seamless collaboration synchronized to your regional business hours.
             </p>
 
             {/* 3 Metric Cards */}
@@ -91,7 +91,7 @@ export function GlobalPresence() {
               <div className="absolute top-4 right-4 sm:top-5 sm:right-5 z-20 rounded-full border border-slate-200/80 bg-white/95 px-3.5 py-1.5 shadow-sm backdrop-blur-sm flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span className="text-[11px] font-bold text-slate-700 tracking-wide uppercase">
-                  Global Presence · 6 Strategic Hubs
+                  Clients Served · 11+ Regions Worldwide
                 </span>
               </div>
 
@@ -110,21 +110,21 @@ export function GlobalPresence() {
 
             </div>
 
-            {/* Bottom Offices Strip (Clicking any city flies the 3D globe to it) */}
+            {/* Bottom Client Regions Strip (Clicking any region flies the 3D globe to it) */}
             <div className="pt-1">
               <div className="text-[10.5px] font-extrabold uppercase tracking-widest text-slate-400 mb-2.5">
-                OUR GLOBAL OFFICES &amp; HUBS (CLICK TO LOCATE)
+                COUNTRIES &amp; REGIONS WE SERVE (CLICK TO LOCATE)
               </div>
               <div className="flex flex-wrap gap-2">
-                {GLOBAL_OFFICES.map((loc, idx) => {
+                {CLIENT_LOCATIONS.map((loc, idx) => {
                   const isActive = selectedCity === loc.city;
                   return (
                     <button
                       key={idx}
                       onClick={() => setSelectedCity(loc.city)}
                       className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${isActive
-                          ? "border border-[#0066cc] bg-blue-50 text-[#0066cc] shadow-sm font-bold scale-[1.03]"
-                          : "border border-slate-200 bg-white text-slate-700 shadow-2xs hover:border-[#0066cc] hover:text-[#0066cc]"
+                        ? "border border-[#0066cc] bg-blue-50 text-[#0066cc] shadow-sm font-bold scale-[1.03]"
+                        : "border border-slate-200 bg-white text-slate-700 shadow-2xs hover:border-[#0066cc] hover:text-[#0066cc]"
                         }`}
                     >
                       <span className={`h-1.5 w-1.5 rounded-full ${isActive ? "bg-[#0066cc] ring-2 ring-blue-300" : "bg-slate-400"}`} />
