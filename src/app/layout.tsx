@@ -5,6 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { LeadCaptureModal } from "@/components/ui/LeadCaptureModal";
+import { TelegramChatWidget } from "@/components/ui/TelegramChatWidget";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { SITE_CONFIG } from "@/lib/constants";
 
@@ -84,6 +85,7 @@ export default function RootLayout({
         <Navbar />
         <main>{children}</main>
         <Footer />
+        <TelegramChatWidget />
       </body>
     </html>
   );

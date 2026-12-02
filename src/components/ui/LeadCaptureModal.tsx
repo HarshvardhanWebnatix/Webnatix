@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/constants";
 import { PhoneInput } from "@/components/ui/CountryCodeSelect";
+import { submitLead } from "@/lib/submitLead";
 
 const testimonials = [
   {
@@ -43,7 +44,13 @@ export function LeadCaptureModal() {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [ndaChecked, setNdaChecked] = useState(true);
   const [selectedFile, setSelectedFile] = useState<string | null>(null);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [countryCode, setCountryCode] = useState("IN");
+  const [phone, setPhone] = useState("");
+  const [message, setMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
   // Trigger automatically 3 seconds after landing on every refresh
@@ -65,12 +72,39 @@ export function LeadCaptureModal() {
     setIsOpen(false);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
+    setSubmitError(null);
+    setIsSubmitting(true);
+
+    const result = await submitLead({
+      source: "Popup Lead Capture Modal",
+      name,
+      email,
+      countryCode,
+      phone,
+      message,
+      protectNda: ndaChecked,
+      fileName: selectedFile,
+    });
+
+    setIsSubmitting(false);
+    if (!result.ok) {
+      setSubmitError(result.error || "Could not submit your inquiry right now.");
+      return;
+    }
+
     setSubmitted(true);
     setTimeout(() => {
       handleClose();
       setSubmitted(false);
+      setName("");
+      setEmail("");
+      setCountryCode("IN");
+      setPhone("");
+      setMessage("");
+      setSelectedFile(null);
     }, 2500);
   };
 
@@ -284,6 +318,8 @@ export function LeadCaptureModal() {
                         <input
                           type="text"
                           required
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
                           placeholder="Enter Full Name"
                           className="w-full rounded-xl border border-gray-200 bg-gray-50/50 px-3.5 py-2.5 text-xs text-gray-800 placeholder-gray-400 outline-none focus:border-[#0066cc] focus:bg-white focus:ring-1 focus:ring-[#0066cc] transition-all"
                         />
@@ -297,6 +333,8 @@ export function LeadCaptureModal() {
                         <input
                           type="email"
                           required
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
                           placeholder="Enter Email"
                           className="w-full rounded-xl border border-gray-200 bg-gray-50/50 px-3.5 py-2.5 text-xs text-gray-800 placeholder-gray-400 outline-none focus:border-[#0066cc] focus:bg-white focus:ring-1 focus:ring-[#0066cc] transition-all"
                         />
@@ -310,6 +348,8 @@ export function LeadCaptureModal() {
                         <PhoneInput
                           countryCode={countryCode}
                           onCountryChange={setCountryCode}
+                          phone={phone}
+                          onPhoneChange={setPhone}
                           placeholder="Enter phone number"
                           required
                         />
@@ -322,6 +362,8 @@ export function LeadCaptureModal() {
                         </label>
                         <textarea
                           rows={2}
+                          value={message}
+                          onChange={(e) => setMessage(e.target.value)}
                           placeholder="Describe what you are looking to build (SaaS, Web App, Portal, AI, Mobile)..."
                           className="w-full rounded-xl border border-gray-200 bg-gray-50/50 px-3.5 py-2 text-xs text-gray-800 placeholder-gray-400 outline-none focus:border-[#0066cc] focus:bg-white focus:ring-1 focus:ring-[#0066cc] transition-all resize-none"
                         />
@@ -364,12 +406,19 @@ export function LeadCaptureModal() {
                       </label>
 
                       {/* Submit Button & Security Note */}
+                      {submitError && (
+                        <div className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-[11px] text-red-700">
+                          {submitError}
+                        </div>
+                      )}
+
                       <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
                         <button
                           type="submit"
-                          className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#0066cc] px-8 py-3 text-xs font-bold text-white shadow-lg shadow-blue-500/25 hover:bg-[#0052a3] hover:shadow-xl transition-all active:scale-95"
+                          disabled={isSubmitting}
+                          className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#0066cc] px-8 py-3 text-xs font-bold text-white shadow-lg shadow-blue-500/25 hover:bg-[#0052a3] hover:shadow-xl transition-all active:scale-95 disabled:opacity-70 cursor-pointer"
                         >
-                          <span>Let&apos;s Connect</span>
+                          <span>{isSubmitting ? "Sending..." : "Let's Connect"}</span>
                           <ArrowRight size={14} />
                         </button>
                         <div className="flex items-center gap-1 text-[10px] text-gray-400">

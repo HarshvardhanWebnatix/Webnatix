@@ -27,6 +27,8 @@ import {
 import { InnerPageData } from "@/data/inner-pages";
 import { HeroVisualRenderer } from "./HeroVisuals";
 import { PhoneInput } from "@/components/ui/CountryCodeSelect";
+import { SITE_CONFIG } from "@/lib/constants";
+import { submitLead } from "@/lib/submitLead";
 
 interface InnerPageTemplateProps {
   data: InnerPageData;
@@ -43,17 +45,34 @@ export function InnerPageTemplate({ data }: InnerPageTemplateProps) {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   // Accordion state
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
+    setSubmitError(null);
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-    }, 900);
+
+    const result = await submitLead({
+      source: `${data.category} Page (${data.title})`,
+      name: formData.name,
+      email: formData.email,
+      countryCode: formData.countryCode,
+      phone: formData.phone,
+      message: formData.message,
+      protectNda: true,
+    });
+
+    setIsSubmitting(false);
+    if (!result.ok) {
+      setSubmitError(result.error || "Unable to submit right now.");
+      return;
+    }
+
+    setIsSubmitted(true);
   };
 
   const scrollToForm = () => {
@@ -272,6 +291,12 @@ export function InnerPageTemplate({ data }: InnerPageTemplateProps) {
                     </div>
 
                     {/* Submit Button */}
+                    {submitError && (
+                      <div className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-[11px] text-red-700">
+                        {submitError}
+                      </div>
+                    )}
+
                     <button
                       type="submit"
                       disabled={isSubmitting}
@@ -284,7 +309,7 @@ export function InnerPageTemplate({ data }: InnerPageTemplateProps) {
                     {/* Direct Quick Chat Links */}
                     <div className="pt-2 flex items-center justify-center gap-4 text-[11px] text-slate-500 font-semibold border-t border-slate-100">
                       <a
-                        href="https://wa.me/919252052623"
+                        href={SITE_CONFIG.whatsapp}
                         target="_blank"
                         rel="noreferrer"
                         className="flex items-center gap-1 hover:text-emerald-600 transition-colors"
@@ -294,13 +319,13 @@ export function InnerPageTemplate({ data }: InnerPageTemplateProps) {
                       </a>
                       <span className="text-slate-300">•</span>
                       <a
-                        href="https://t.me/webnatix"
+                        href={SITE_CONFIG.telegram}
                         target="_blank"
                         rel="noreferrer"
                         className="flex items-center gap-1 hover:text-sky-500 transition-colors"
                       >
                         <Send size={13} className="text-sky-500" />
-                        <span>Telegram: @webnatix</span>
+                        <span>Telegram: @Webnatx_bot</span>
                       </a>
                     </div>
 

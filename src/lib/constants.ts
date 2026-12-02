@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   email: "info@webnatix.com",
   phone: "+91 9252052623",
   whatsapp: "https://wa.me/919252052623",
-  telegram: "https://t.me/webnatix",
+  telegram: "https://t.me/Webnatx_bot",
   meetingUrl: "https://calendar.app.google/zCRSfy5tpmfT392P6",
   address: "Bengaluru, Karnataka, India · Global Delivery Studio",
   social: {

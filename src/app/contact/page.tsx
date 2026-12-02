@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/constants";
 import { PhoneInput } from "@/components/ui/CountryCodeSelect";
+import { submitLead } from "@/lib/submitLead";
 
 // ── Client Testimonials Data ──
 const TESTIMONIALS = [
@@ -65,17 +66,34 @@ export default function ContactUsPage() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   // Testimonials Carousel
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
+    setSubmitError(null);
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-    }, 1000);
+
+    const result = await submitLead({
+      source: "Contact Page Consultation Form",
+      name: formData.name,
+      email: formData.email,
+      countryCode: formData.countryCode,
+      phone: formData.phone,
+      message: formData.message,
+      protectNda: formData.protectNda,
+    });
+
+    setIsSubmitting(false);
+    if (!result.ok) {
+      setSubmitError(result.error || "Unable to send inquiry right now.");
+      return;
+    }
+
+    setIsSubmitted(true);
   };
 
   const nextTestimonial = () => {
@@ -326,6 +344,12 @@ export default function ContactUsPage() {
                     </div>
 
                     {/* Submit Button */}
+                    {submitError && (
+                      <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700">
+                        {submitError}
+                      </div>
+                    )}
+
                     <div className="pt-2">
                       <button
                         type="submit"

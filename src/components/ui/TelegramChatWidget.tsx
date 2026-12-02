@@ -1,0 +1,463 @@
+"use client";
+
+import { useState, useRef, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  MessageSquare,
+  X,
+  Send,
+  Sparkles,
+  Calendar,
+  ExternalLink,
+  Check,
+  Loader2,
+  Bot,
+  User,
+} from "lucide-react";
+import { SITE_CONFIG } from "@/lib/constants";
+import { PhoneInput } from "@/components/ui/CountryCodeSelect";
+import { submitLead } from "@/lib/submitLead";
+
+interface ChatMessage {
+  role: "user" | "assistant";
+  content: string;
+}
+
+const QUICK_PROMPTS = [
+  "Website / SaaS pricing & timeline?",
+  "Build an AI chatbot for my business",
+  "Mobile app or cloud development",
+  "How do we start a project?",
+];
+
+const INITIAL_MESSAGES: ChatMessage[] = [
+  {
+    role: "assistant",
+    content:
+      "Hi! I'm Webnatix AI Assistant. Ask me about websites, SaaS, mobile apps, AI automation, or timelines — or switch to 'Send Query' to message our team directly on Telegram.",
+  },
+];
+
+export function TelegramChatWidget() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<"ai" | "lead">("ai");
+
+  // AI chat state
+  const [messages, setMessages] = useState<ChatMessage[]>(INITIAL_MESSAGES);
+  const [inputValue, setInputValue] = useState("");
+  const [isThinking, setIsThinking] = useState(false);
+  const scrollEndRef = useRef<HTMLDivElement>(null);
+
+  // Direct Telegram lead form state
+  const [leadForm, setLeadForm] = useState({
+    name: "",
+    email: "",
+    countryCode: "IN",
+    phone: "",
+    message: "",
+  });
+  const [isSendingLead, setIsSendingLead] = useState(false);
+  const [leadSent, setLeadSent] = useState(false);
+  const [leadError, setLeadError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (isOpen && activeTab === "ai") {
+      scrollEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [messages, isOpen, activeTab]);
+
+  const sendChatMessage = async (rawText: string) => {
+    const trimmed = rawText.trim();
+    if (!trimmed || isThinking) return;
+
+    const nextMessages: ChatMessage[] = [
+      ...messages,
+      { role: "user", content: trimmed },
+    ];
+    setMessages(nextMessages);
+    setInputValue("");
+    setIsThinking(true);
+
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          messages: nextMessages,
+          pageUrl: typeof window !== "undefined" ? window.location.href : "",
+        }),
+      });
+      const data = (await response.json()) as {
+        ok?: boolean;
+        reply?: string;
+        error?: string;
+      };
+
+      const replyText =
+        data.reply ||
+        "Thanks for your message! Use the 'Send Query' tab above or open Telegram to reach our engineering team directly.";
+
+      setMessages((prev) => [...prev, { role: "assistant", content: replyText }]);
+    } catch {
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          content: `Connection interrupted. You can message us directly on Telegram (${SITE_CONFIG.telegram}) or email ${SITE_CONFIG.email}.`,
+        },
+      ]);
+    } finally {
+      setIsThinking(false);
+    }
+  };
+
+  const handleChatSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    void sendChatMessage(inputValue);
+  };
+
+  const handleLeadSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (isSendingLead) return;
+    setLeadError(null);
+    setIsSendingLead(true);
+
+    const result = await submitLead({
+      source: "Floating AI & Telegram Widget",
+      name: leadForm.name,
+      email: leadForm.email,
+      countryCode: leadForm.countryCode,
+      phone: leadForm.phone,
+      message: leadForm.message,
+      protectNda: true,
+    });
+
+    setIsSendingLead(false);
+    if (!result.ok) {
+      setLeadError(result.error || "Could not send message. Please try Telegram directly.");
+      return;
+    }
+
+    setLeadSent(true);
+  };
+
+  return (
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end">
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: 18, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 18, scale: 0.96 }}
+            transition={{ duration: 0.2 }}
+            className="mb-3 w-[calc(100vw-2rem)] sm:w-[390px] max-h-[82vh] flex flex-col rounded-2xl border border-slate-200 bg-white shadow-2xl overflow-hidden"
+          >
+            {/* Header */}
+            <div className="bg-gradient-to-r from-[#0a1628] via-[#0d2240] to-[#0052a3] px-4 py-3.5 text-white shrink-0">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
+                    <Sparkles size={17} className="text-sky-300" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-extrabold tracking-tight flex items-center gap-1.5">
+                      <span>Webnatix AI &amp; Telegram</span>
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    </div>
+                    <div className="text-[10px] text-sky-200/90">
+                      Instant AI answers · Live Telegram delivery
+                    </div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsOpen(false)}
+                  aria-label="Close assistant"
+                  className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <X size={15} />
+                </button>
+              </div>
+
+              {/* Mode Switcher + Quick Links */}
+              <div className="mt-3 flex items-center justify-between gap-2">
+                <div className="flex rounded-lg bg-white/10 p-0.5 text-[11px] font-bold">
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("ai")}
+                    className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                      activeTab === "ai"
+                        ? "bg-white text-slate-900 shadow-xs"
+                        : "text-white/80 hover:text-white"
+                    }`}
+                  >
+                    AI Chat
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("lead")}
+                    className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                      activeTab === "lead"
+                        ? "bg-white text-slate-900 shadow-xs"
+                        : "text-white/80 hover:text-white"
+                    }`}
+                  >
+                    Send Query
+                  </button>
+                </div>
+
+                <div className="flex items-center gap-1.5 text-[10px] font-bold">
+                  <a
+                    href={SITE_CONFIG.meetingUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 rounded-md bg-white/10 hover:bg-white/20 px-2 py-1 text-white transition-colors"
+                  >
+                    <Calendar size={11} className="text-sky-300" />
+                    <span>Book Call</span>
+                  </a>
+                  <a
+                    href={SITE_CONFIG.telegram}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 rounded-md bg-[#229ED9]/30 hover:bg-[#229ED9]/50 border border-sky-300/30 px-2 py-1 text-white transition-colors"
+                  >
+                    <Send size={11} />
+                    <span>@Webnatx_bot</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Body */}
+            {activeTab === "ai" ? (
+              <>
+                <div className="flex-1 overflow-y-auto p-3.5 space-y-3 bg-slate-50/70 min-h-[260px] max-h-[360px]">
+                  {messages.map((msg, idx) => (
+                    <div
+                      key={idx}
+                      className={`flex items-start gap-2 ${
+                        msg.role === "user" ? "flex-row-reverse" : "flex-row"
+                      }`}
+                    >
+                      <div
+                        className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
+                          msg.role === "user"
+                            ? "bg-[#0066cc] text-white"
+                            : "bg-slate-200 text-slate-700"
+                        }`}
+                      >
+                        {msg.role === "user" ? <User size={12} /> : <Bot size={13} />}
+                      </div>
+                      <div
+                        className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-line shadow-2xs ${
+                          msg.role === "user"
+                            ? "bg-[#0066cc] text-white rounded-tr-xs"
+                            : "bg-white border border-slate-200 text-slate-700 rounded-tl-xs"
+                        }`}
+                      >
+                        {msg.content}
+                      </div>
+                    </div>
+                  ))}
+
+                  {isThinking && (
+                    <div className="flex items-center gap-2 text-xs text-slate-500">
+                      <div className="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center">
+                        <Loader2 size={12} className="animate-spin text-[#0066cc]" />
+                      </div>
+                      <span className="bg-white border border-slate-200 rounded-2xl px-3 py-2 text-[11px]">
+                        Thinking...
+                      </span>
+                    </div>
+                  )}
+
+                  {/* Quick Prompt Chips on fresh chat */}
+                  {messages.length === 1 && !isThinking && (
+                    <div className="pt-1 flex flex-wrap gap-1.5">
+                      {QUICK_PROMPTS.map((prompt) => (
+                        <button
+                          key={prompt}
+                          type="button"
+                          onClick={() => void sendChatMessage(prompt)}
+                          className="text-[11px] font-medium text-[#0066cc] bg-blue-50 hover:bg-blue-100 border border-blue-200/80 rounded-full px-2.5 py-1 transition-colors cursor-pointer text-left"
+                        >
+                          {prompt}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  <div ref={scrollEndRef} />
+                </div>
+
+                {/* AI Input Bar */}
+                <form
+                  onSubmit={handleChatSubmit}
+                  className="p-2.5 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0"
+                >
+                  <input
+                    type="text"
+                    value={inputValue}
+                    onChange={(e) => setInputValue(e.target.value)}
+                    placeholder="Ask about services, pricing, or timelines..."
+                    className="flex-1 min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 placeholder-slate-400 outline-none focus:border-[#0066cc] focus:bg-white transition-all"
+                  />
+                  <button
+                    type="submit"
+                    disabled={!inputValue.trim() || isThinking}
+                    aria-label="Send chat message"
+                    className="w-9 h-9 rounded-xl bg-[#0066cc] hover:bg-[#0052a3] disabled:opacity-50 text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+                  >
+                    <Send size={14} />
+                  </button>
+                </form>
+
+                {/* Bottom nudge to Telegram */}
+                <div className="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-500 shrink-0">
+                  <span>Need a custom proposal?</span>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("lead")}
+                    className="font-bold text-[#0066cc] hover:underline cursor-pointer"
+                  >
+                    Send Inquiry to Telegram →
+                  </button>
+                </div>
+              </>
+            ) : (
+              <div className="p-4 bg-white overflow-y-auto max-h-[420px]">
+                {leadSent ? (
+                  <div className="py-6 text-center space-y-3">
+                    <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                      <Check size={24} />
+                    </div>
+                    <h4 className="text-sm font-black text-slate-900">
+                      Sent to Webnatix on Telegram!
+                    </h4>
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      Thank you, <strong>{leadForm.name}</strong>. Our engineering team received your query instantly and will respond shortly.
+                    </p>
+                    <div className="flex flex-col gap-2 pt-2">
+                      <a
+                        href={SITE_CONFIG.telegram}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#229ED9] hover:bg-[#1b8bbf] px-4 py-2 text-xs font-bold text-white transition-colors"
+                      >
+                        <Send size={13} />
+                        <span>Continue Chat on Telegram Bot</span>
+                        <ExternalLink size={12} />
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setLeadSent(false);
+                          setLeadForm({
+                            name: "",
+                            email: "",
+                            countryCode: "IN",
+                            phone: "",
+                            message: "",
+                          });
+                        }}
+                        className="text-xs font-semibold text-slate-500 hover:text-slate-800 cursor-pointer"
+                      >
+                        Send another query
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <form onSubmit={handleLeadSubmit} className="space-y-3">
+                    <p className="text-[11px] text-slate-600">
+                      Submit your project brief below — it goes straight to our Bengaluru team on Telegram for a fast reply.
+                    </p>
+
+                    {leadError && (
+                      <div className="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-[11px] text-red-700">
+                        {leadError}
+                      </div>
+                    )}
+
+                    <input
+                      type="text"
+                      required
+                      placeholder="Full Name *"
+                      value={leadForm.name}
+                      onChange={(e) => setLeadForm({ ...leadForm, name: e.target.value })}
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs text-slate-800 outline-none focus:border-[#0066cc] focus:bg-white"
+                    />
+
+                    <input
+                      type="email"
+                      required
+                      placeholder="Work Email *"
+                      value={leadForm.email}
+                      onChange={(e) => setLeadForm({ ...leadForm, email: e.target.value })}
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs text-slate-800 outline-none focus:border-[#0066cc] focus:bg-white"
+                    />
+
+                    <PhoneInput
+                      countryCode={leadForm.countryCode}
+                      onCountryChange={(iso) => setLeadForm({ ...leadForm, countryCode: iso })}
+                      phone={leadForm.phone}
+                      onPhoneChange={(phone) => setLeadForm({ ...leadForm, phone })}
+                      placeholder="Phone / WhatsApp *"
+                      required
+                      dropdownAlign="right"
+                    />
+
+                    <textarea
+                      rows={3}
+                      required
+                      placeholder="What would you like to build? *"
+                      value={leadForm.message}
+                      onChange={(e) => setLeadForm({ ...leadForm, message: e.target.value })}
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs text-slate-800 outline-none focus:border-[#0066cc] focus:bg-white resize-none"
+                    />
+
+                    <button
+                      type="submit"
+                      disabled={isSendingLead}
+                      className="w-full py-2.5 rounded-xl bg-[#0066cc] hover:bg-[#0052a3] disabled:opacity-60 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md shadow-blue-500/20 transition-all cursor-pointer"
+                    >
+                      {isSendingLead ? (
+                        <>
+                          <Loader2 size={14} className="animate-spin" />
+                          <span>Sending to Telegram...</span>
+                        </>
+                      ) : (
+                        <>
+                          <Send size={13} />
+                          <span>Send Directly to Telegram</span>
+                        </>
+                      )}
+                    </button>
+                  </form>
+                )}
+              </div>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Floating Launcher Pill */}
+      <button
+        type="button"
+        onClick={() => setIsOpen((prev) => !prev)}
+        aria-label={isOpen ? "Close Webnatix AI & Telegram Chat" : "Open Webnatix AI & Telegram Chat"}
+        className="group flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#0066cc] to-[#0052a3] hover:from-[#0052a3] hover:to-[#004080] text-white px-4 py-3 shadow-xl shadow-blue-900/25 border border-blue-400/30 transition-all hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
+      >
+        <div className="relative flex items-center justify-center">
+          {isOpen ? <X size={19} /> : <MessageSquare size={19} />}
+          {!isOpen && (
+            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#0066cc]" />
+          )}
+        </div>
+        <span className="text-xs font-extrabold tracking-tight pr-0.5">
+          {isOpen ? "Close Chat" : "AI & Telegram Chat"}
+        </span>
+      </button>
+    </div>
+  );
+}

@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/constants";
 import { PhoneInput } from "@/components/ui/CountryCodeSelect";
+import { submitLead } from "@/lib/submitLead";
 
 // ── Perks & Benefits ──
 const PERKS = [
@@ -148,6 +149,8 @@ export default function CareersPage() {
   const [selectedDept, setSelectedDept] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [applyingJob, setApplyingJob] = useState<JobPosition | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [applicationSubmitted, setApplicationSubmitted] = useState(false);
 
   // Application form fields
@@ -169,8 +172,30 @@ export default function CareersPage() {
     return matchesDept && matchesSearch;
   });
 
-  const handleApplySubmit = (e: React.FormEvent) => {
+  const handleApplySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting || !applyingJob) return;
+    setSubmitError(null);
+    setIsSubmitting(true);
+
+    const result = await submitLead({
+      source: "Careers Fast-Track Application",
+      name: candidateData.name,
+      email: candidateData.email,
+      countryCode: candidateData.countryCode,
+      phone: candidateData.phone,
+      jobTitle: applyingJob.title,
+      department: applyingJob.department,
+      linkedin: candidateData.linkedin,
+      experience: candidateData.experience,
+    });
+
+    setIsSubmitting(false);
+    if (!result.ok) {
+      setSubmitError(result.error || "Unable to submit application right now.");
+      return;
+    }
+
     setApplicationSubmitted(true);
     setTimeout(() => {
       setApplicationSubmitted(false);
@@ -543,12 +568,18 @@ export default function CareersPage() {
                   </div>
 
                   <div className="pt-2">
+                    {submitError && (
+                      <div className="mb-3 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-[11px] text-red-700">
+                        {submitError}
+                      </div>
+                    )}
                     <button
                       type="submit"
-                      className="w-full py-3 rounded-xl bg-[#0066cc] hover:bg-[#0052a3] text-white font-bold text-xs shadow-md shadow-blue-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      disabled={isSubmitting}
+                      className="w-full py-3 rounded-xl bg-[#0066cc] hover:bg-[#0052a3] disabled:opacity-70 text-white font-bold text-xs shadow-md shadow-blue-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <Send size={14} />
-                      <span>Submit Application</span>
+                      <span>{isSubmitting ? "Submitting..." : "Submit Application"}</span>
                     </button>
                     <p className="text-[10px] text-slate-400 text-center mt-2">
                       All candidate inquiries are handled strictly under mutual confidential hiring protocols.
