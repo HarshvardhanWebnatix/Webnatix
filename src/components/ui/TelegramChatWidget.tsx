@@ -398,10 +398,10 @@ export function TelegramChatWidget() {
                       <Check size={24} />
                     </div>
                     <h4 className="text-sm font-black text-slate-900">
-                      Sent to Webnatix on Telegram!
+                      Inquiry Sent to Webnatix Team!
                     </h4>
                     <p className="text-xs text-slate-600 leading-relaxed">
-                      Thank you, <strong>{leadForm.name}</strong>. Our engineering team received your query instantly and will respond shortly.
+                      Thank you, <strong>{leadForm.name}</strong>. Our Bengaluru engineering team received your query and will respond shortly.
                     </p>
                     <div className="flex flex-col gap-2 pt-2">
                       <a
@@ -435,7 +435,7 @@ export function TelegramChatWidget() {
                 ) : (
                   <form onSubmit={handleLeadSubmit} className="space-y-3">
                     <p className="text-[11px] text-slate-600">
-                      Submit your project brief below — it goes straight to our Bengaluru team on Telegram for a fast reply.
+                      Submit your project brief below — it goes straight to our Bengaluru team (info@webnatix.com &amp; Telegram) for a fast reply.
                     </p>
 
                     {leadError && (
@@ -489,12 +489,12 @@ export function TelegramChatWidget() {
                       {isSendingLead ? (
                         <>
                           <Loader2 size={14} className="animate-spin" />
-                          <span>Sending to Telegram...</span>
+                          <span>Sending Inquiry...</span>
                         </>
                       ) : (
                         <>
                           <Send size={13} />
-                          <span>Send Directly to Telegram</span>
+                          <span>Send Project Inquiry</span>
                         </>
                       )}
                     </button>

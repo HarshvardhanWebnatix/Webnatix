@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCountryByIso } from "@/lib/countryCodes";
 import { escapeTelegramHtml, sendTelegramMessage } from "@/lib/telegram";
+import { sendLeadEmail } from "@/lib/email";
 
 interface ContactPayload {
   source?: string;
@@ -42,64 +43,98 @@ export async function POST(request: Request) {
         : phone
       : "Not provided";
 
-    const lines: string[] = [
-      body.jobTitle
-        ? `🧑‍💻 <b>New Job Application — Webnatix Careers</b>`
-        : `🚀 <b>New Website Inquiry — Webnatix Technologies</b>`,
-      "",
-      `<b>Source:</b> ${escapeTelegramHtml(body.source || "Website Form")}`,
-      `<b>Name:</b> ${escapeTelegramHtml(name)}`,
-      `<b>Email:</b> ${escapeTelegramHtml(email)}`,
-      `<b>Phone:</b> ${escapeTelegramHtml(formattedPhone)}`,
-    ];
-
-    if (body.jobTitle) {
-      lines.push(`<b>Role:</b> ${escapeTelegramHtml(body.jobTitle)}`);
-      if (body.department) {
-        lines.push(`<b>Department:</b> ${escapeTelegramHtml(body.department)}`);
-      }
-      if (body.experience) {
-        lines.push(`<b>Experience:</b> ${escapeTelegramHtml(body.experience)}`);
-      }
-      if (body.linkedin) {
-        lines.push(`<b>Profile:</b> ${escapeTelegramHtml(body.linkedin)}`);
-      }
-    } else {
-      if (typeof body.protectNda === "boolean") {
-        lines.push(`<b>Mutual NDA:</b> ${body.protectNda ? "Yes (Requested)" : "No"}`);
-      }
-      if (body.fileName) {
-        lines.push(`<b>Attached File:</b> ${escapeTelegramHtml(body.fileName)}`);
-      }
-      if (message) {
-        lines.push("", `<b>Project Brief / Query:</b>`, escapeTelegramHtml(message));
-      }
-    }
-
-    if (body.pageUrl) {
-      lines.push("", `<b>Page:</b> ${escapeTelegramHtml(body.pageUrl)}`);
-    }
-
     const timestamp = new Date().toLocaleString("en-IN", {
       timeZone: "Asia/Kolkata",
       dateStyle: "medium",
       timeStyle: "short",
     });
-    lines.push(`<b>Time (IST):</b> ${escapeTelegramHtml(timestamp)}`);
 
-    const result = await sendTelegramMessage(lines.join("\n"));
+    const sourceLabel = body.source || "Website Form";
+    const subject = body.jobTitle
+      ? `Job Application: ${body.jobTitle} — ${name}`
+      : `New Website Lead: ${name} (${sourceLabel})`;
 
-    if (!result.ok) {
-      console.error("[/api/contact] Telegram delivery error:", result.error);
+    const structuredFields: Array<{ label: string; value: string }> = [
+      { label: "Source", value: sourceLabel },
+      { label: "Name", value: name },
+      { label: "Email", value: email },
+      { label: "Phone", value: formattedPhone },
+    ];
+
+    if (body.jobTitle) {
+      structuredFields.push({ label: "Role", value: body.jobTitle });
+      if (body.department) structuredFields.push({ label: "Department", value: body.department });
+      if (body.experience) structuredFields.push({ label: "Experience", value: body.experience });
+      if (body.linkedin) structuredFields.push({ label: "Profile URL", value: body.linkedin });
+    } else {
+      if (typeof body.protectNda === "boolean") {
+        structuredFields.push({
+          label: "Mutual NDA",
+          value: body.protectNda ? "Yes (Requested)" : "No",
+        });
+      }
+      if (body.fileName) {
+        structuredFields.push({ label: "Attached File", value: body.fileName });
+      }
+    }
+
+    if (body.pageUrl) {
+      structuredFields.push({ label: "Page URL", value: body.pageUrl });
+    }
+    structuredFields.push({ label: "Time (IST)", value: timestamp });
+
+    const telegramLines = [
+      body.jobTitle
+        ? `🧑‍💻 <b>New Job Application — Webnatix Careers</b>`
+        : `🚀 <b>New Website Inquiry — Webnatix Technologies</b>`,
+      "",
+      ...structuredFields.map(
+        (f) => `<b>${escapeTelegramHtml(f.label)}:</b> ${escapeTelegramHtml(f.value)}`
+      ),
+    ];
+
+    if (message && !body.jobTitle) {
+      telegramLines.push("", `<b>Project Brief / Query:</b>`, escapeTelegramHtml(message));
+    }
+
+    // Send simultaneously to info@webnatix.com email & Telegram @Webnatx_bot
+    const [emailResult, telegramResult] = await Promise.all([
+      sendLeadEmail({
+        subject,
+        replyTo: email,
+        fields: structuredFields,
+        bodyText: message || undefined,
+      }),
+      sendTelegramMessage(telegramLines.join("\n")),
+    ]);
+
+    if (!emailResult.ok) {
+      console.warn("[/api/contact] Email delivery note:", emailResult.error);
+    }
+    if (!telegramResult.ok) {
+      console.warn("[/api/contact] Telegram delivery note:", telegramResult.error);
+    }
+
+    if (!emailResult.ok && !telegramResult.ok) {
       return NextResponse.json(
-        { ok: false, error: result.error || "Unable to send inquiry right now." },
+        {
+          ok: false,
+          error:
+            telegramResult.error ||
+            emailResult.error ||
+            "No notification channel is configured yet.",
+        },
         { status: 502 }
       );
     }
 
     return NextResponse.json({
       ok: true,
-      message: "Inquiry delivered to Webnatix Technologies on Telegram.",
+      delivered: {
+        email: emailResult.ok,
+        telegram: telegramResult.ok,
+      },
+      message: "Inquiry received by Webnatix Technologies.",
     });
   } catch (error) {
     console.error("[/api/contact] Request error:", error);

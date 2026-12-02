@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { escapeTelegramHtml, sendTelegramMessage } from "@/lib/telegram";
+import { sendLeadEmail } from "@/lib/email";
 import {
   buildFullWebnatixSystemPrompt,
   findBestOfflineMatch,
@@ -140,6 +141,7 @@ export async function POST(request: Request) {
     let forwardedToTelegram = false;
 
     if (hasEmail || hasPhone) {
+      const emailMatch = lastUserMessage.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
       const alertLines = [
         `💬 <b>Live Website AI Chat Lead — Webnatix</b>`,
         "",
@@ -149,8 +151,19 @@ export async function POST(request: Request) {
       if (body.pageUrl) {
         alertLines.push("", `<b>Page:</b> ${escapeTelegramHtml(body.pageUrl)}`);
       }
-      const sent = await sendTelegramMessage(alertLines.join("\n"));
-      forwardedToTelegram = sent.ok;
+      const [tgSent] = await Promise.all([
+        sendTelegramMessage(alertLines.join("\n")),
+        sendLeadEmail({
+          subject: "Live Website AI Chat Lead — Webnatix",
+          replyTo: emailMatch?.[0],
+          fields: [
+            { label: "Source", value: "Floating AI Chat" },
+            { label: "Page URL", value: body.pageUrl || "Not captured" },
+          ],
+          bodyText: lastUserMessage,
+        }),
+      ]);
+      forwardedToTelegram = tgSent.ok;
     }
 
     const aiReply =
