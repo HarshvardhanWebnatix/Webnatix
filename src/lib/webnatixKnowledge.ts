@@ -134,6 +134,12 @@ INSTRUCTIONS:
 - Encourage visitors looking for quotes, demos, or architecture calls to book via the Google Calendar link (${SITE_CONFIG.meetingUrl}), switch to the "Send Query" tab to notify our Bengaluru team on Telegram instantly, or leave their email/phone right here in chat.`;
 }
 
+const STOP_WORDS = new Set([
+  "the", "and", "for", "you", "your", "are", "with", "what", "how", "can",
+  "does", "about", "tell", "webnatix", "where", "page", "this", "that",
+  "company", "want", "build", "make", "need", "have", "from", "site", "website",
+]);
+
 /** Smart keyword search fallback across all Webnatix pages if Gemini API is unavailable. */
 export function findBestOfflineMatch(userQuery: string): string {
   const q = userQuery.toLowerCase();
@@ -143,10 +149,26 @@ export function findBestOfflineMatch(userQuery: string): string {
     return `Hello! 👋 Welcome to ${SITE_CONFIG.name}. I know all of our services across custom websites, SaaS, AI & ML, mobile apps, cloud, CRM (Salesforce/Zoho/HubSpot), e-commerce, and industry solutions.\n\nAsk me anything about what we build, or share your email/requirements to notify our Bengaluru engineering team on Telegram!`;
   }
 
+  if (/(about us|who are you|about webnatix|office|location|bengaluru|bangalore|india|team size|how old|years)/.test(q)) {
+    return `You can visit our About Us page at /about (${SITE_CONFIG.url}/about).\n\n${SITE_CONFIG.name} is headquartered in Bengaluru, Karnataka, India with 8+ years of experience, 60+ full-time engineers, and 1,200+ completed projects globally (with 100% client IP ownership).\n• Case Studies: /work\n• Delivery Process: /process\n• Careers (India): /careers\n• Contact Us: /contact (${SITE_CONFIG.email} · ${SITE_CONFIG.phone})`;
+  }
+
+  if (/(price|pricing|cost|budget|quote|estimate|how much|rate|timeline|how long)/.test(q)) {
+    return "Project timelines & pricing at Webnatix are milestone-based and tailored to your scope:\n• Marketing / Business Websites: typically 2–4 weeks\n• Custom Web Apps / SaaS MVPs: typically 6–10 weeks\n• Dedicated Engineering Pods: onboarded in 5–7 business days with 100% IP ownership.\n\nShare your requirements in the 'Send Query' tab and we'll send a custom estimate on Telegram/email within 24 hours!";
+  }
+
+  if (/(contact|call|meeting|schedule|book|phone|whatsapp|email|reach)/.test(q)) {
+    return `Reach ${SITE_CONFIG.name} anytime via /contact:\n• Email: ${SITE_CONFIG.email}\n• Phone / WhatsApp: ${SITE_CONFIG.phone}\n• Book a 30-min Google Calendar Call: ${SITE_CONFIG.meetingUrl}\n• Telegram Bot: ${SITE_CONFIG.telegram}`;
+  }
+
+  if (/(game|gaming|windows software|desktop software|unity|unreal)/.test(q)) {
+    return `Webnatix builds custom software, gaming platforms (/casino-game-development, /sportsbook-platform), and cross-platform/desktop applications tailored to your exact specs.\n\nSwitch to the "Send Query" tab to send your Windows gaming software requirements directly to our Bengaluru engineering team on Telegram, or book a call at ${SITE_CONFIG.meetingUrl}.`;
+  }
+
   const tokens = q
     .replace(/[^a-z0-9\s]/g, " ")
     .split(/\s+/)
-    .filter((w) => w.length > 2 && !["the", "and", "for", "you", "your", "are", "with", "what", "how", "can", "does", "about", "tell", "webnatix"].includes(w));
+    .filter((w) => w.length > 2 && !STOP_WORDS.has(w));
 
   let bestDoc: KnowledgeDoc | null = null;
   let bestScore = 0;
@@ -165,17 +187,9 @@ export function findBestOfflineMatch(userQuery: string): string {
     }
   }
 
-  if (bestDoc && bestScore >= 3) {
-    return `${bestDoc.title}\n${bestDoc.summary}\n\nWant a tailored scope or estimate? Switch to the "Send Query" tab to reach our Bengaluru team directly on Telegram, or book a call at ${SITE_CONFIG.meetingUrl}.`;
+  if (bestDoc && bestScore >= 4) {
+    return `${bestDoc.title} (${bestDoc.urlPath})\n${bestDoc.summary}\n\nWant a tailored scope or estimate? Switch to the "Send Query" tab to reach our Bengaluru team directly on Telegram, or book a call at ${SITE_CONFIG.meetingUrl}.`;
   }
 
-  if (/(price|pricing|cost|budget|quote|estimate|how much|rate|timeline|how long)/.test(q)) {
-    return "Project timelines & pricing at Webnatix are milestone-based and tailored to your scope:\n• Marketing / Business Websites: typically 2–4 weeks\n• Custom Web Apps / SaaS MVPs: typically 6–10 weeks\n• Dedicated Engineering Pods: onboarded in 5–7 business days with 100% IP ownership.\n\nShare your requirements in the 'Send Query' tab and we'll send a custom estimate on Telegram/email within 24 hours!";
-  }
-
-  if (/(about|who|company|office|location|bengaluru|bangalore|india|team|experience|years|contact|phone|whatsapp|email|meeting|book)/.test(q)) {
-    return `${SITE_CONFIG.name} is headquartered in Bengaluru, India with 8+ years of experience, 60+ full-time engineers, and 1,200+ completed projects globally (with 100% client IP ownership).\n• Email: ${SITE_CONFIG.email}\n• Phone / WhatsApp: ${SITE_CONFIG.phone}\n• Book Consultation: ${SITE_CONFIG.meetingUrl}`;
-  }
-
-  return `${SITE_CONFIG.name} delivers Custom Software, Websites (Next.js, React, WordPress, Shopify), SaaS Platforms, Mobile Apps (iOS, Android, React Native, Flutter), AI & Automation, Cloud/DevOps, Data Analytics, and CRM Solutions from Bengaluru, India.\n\nTell me specifically what you want to build (or share your email/phone here to alert our team on Telegram).`;
+  return `${SITE_CONFIG.name} delivers Custom Software, Websites (Next.js, React, WordPress, Shopify), SaaS Platforms, Mobile Apps (iOS, Android, React Native, Flutter), AI & Automation, Cloud/DevOps, Data Analytics, and CRM Solutions from Bengaluru, India.\n\nKey pages: /about · /services · /industries · /technologies · /work · /careers · /contact\nTell me specifically what you want to build (or share your email/phone here to alert our team on Telegram).`;
 }
