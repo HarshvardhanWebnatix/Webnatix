@@ -13,6 +13,7 @@ import {
   Layers,
   Sparkles,
 } from "lucide-react";
+import { SITE_CONFIG } from "@/lib/constants";
 
 export function EnterpriseConsoleShowcase() {
   return (
@@ -151,12 +152,14 @@ export function EnterpriseConsoleShowcase() {
               >
                 Explore Technology Stack
               </Link>
-              <Link
-                href="/contact"
+              <a
+                href={SITE_CONFIG.meetingUrl}
+                target="_blank"
+                rel="noreferrer"
                 className="px-6 py-2.5 rounded-full border border-slate-700 bg-slate-800/80 hover:bg-slate-800 text-slate-200 text-xs font-bold transition-all hover:border-slate-600 hover:-translate-y-0.5"
               >
                 Schedule Technical Consultation
-              </Link>
+              </a>
             </div>
 
           </div>

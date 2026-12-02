@@ -58,7 +58,7 @@ const footerSections = [
       { label: "info@webnatix.com", href: "mailto:info@webnatix.com" },
       { label: "+91 9252052623", href: "tel:+919252052623" },
       { label: "WhatsApp Support", href: "https://wa.me/919252052623" },
-      { label: "Schedule Consultation", href: "/contact" },
+      { label: "Schedule Consultation", href: SITE_CONFIG.meetingUrl },
     ],
   },
 ];
@@ -121,12 +121,23 @@ export function Footer() {
               <ul className="space-y-2 text-xs">
                 {sec.links.map((link, lIdx) => (
                   <li key={lIdx}>
-                    <Link
-                      href={link.href}
-                      className="text-slate-400 hover:text-[#38bdf8] transition-colors"
-                    >
-                      {link.label}
-                    </Link>
+                    {link.href.startsWith("http") ? (
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-slate-400 hover:text-[#38bdf8] transition-colors"
+                      >
+                        {link.label}
+                      </a>
+                    ) : (
+                      <Link
+                        href={link.href}
+                        className="text-slate-400 hover:text-[#38bdf8] transition-colors"
+                      >
+                        {link.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

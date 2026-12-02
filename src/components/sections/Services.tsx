@@ -18,6 +18,7 @@ import {
   PhoneCall,
   Zap,
 } from "lucide-react";
+import { SITE_CONFIG } from "@/lib/constants";
 
 interface ServiceItem {
   id: string;
@@ -490,13 +491,15 @@ export function Services() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <Link
-              href="/contact"
+            <a
+              href={SITE_CONFIG.meetingUrl}
+              target="_blank"
+              rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-xl bg-[#e52320] px-5 py-3 text-xs font-bold text-white shadow-md shadow-red-500/25 hover:bg-[#c91c19] hover:shadow-lg hover:-translate-y-0.5 transition-all"
             >
               <span>Book Architecture Call</span>
               <ArrowRight size={14} />
-            </Link>
+            </a>
 
             <a
               href="tel:+919252052623"

@@ -480,16 +480,24 @@ export default function ContactUsPage() {
                 <p className="text-xs text-slate-200 leading-relaxed max-w-md">
                   Speak directly with a Principal AI &amp; Full-Stack Architect to evaluate your technical feasibility.
                 </p>
-                <div className="pt-1">
+                <div className="pt-1 flex flex-wrap items-center gap-2.5">
                   <a
-                    href={SITE_CONFIG.whatsapp}
+                    href={SITE_CONFIG.meetingUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#0066cc] hover:bg-blue-50 font-bold text-xs shadow-md transition-all cursor-pointer"
                   >
+                    <span>Book Google Calendar Slot</span>
+                    <ArrowRight size={13} />
+                  </a>
+                  <a
+                    href={SITE_CONFIG.whatsapp}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/25 bg-white/10 text-white hover:bg-white/20 font-bold text-xs transition-all cursor-pointer"
+                  >
                     <MessageCircle size={14} className="text-[#25D366]" />
                     <span>Chat on WhatsApp</span>
-                    <ArrowRight size={13} />
                   </a>
                 </div>
               </div>

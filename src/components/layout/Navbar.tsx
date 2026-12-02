@@ -264,13 +264,15 @@ export function Navbar() {
                 Telegram
               </a>
               <span className="text-white/30">|</span>
-              <Link
-                href="/contact"
+              <a
+                href={SITE_CONFIG.meetingUrl}
+                target="_blank"
+                rel="noreferrer"
                 className="flex items-center gap-1.5 transition-colors hover:text-white text-gray-200"
               >
                 <Calendar size={13} className="text-[#38bdf8]" />
                 Schedule a Consultation
-              </Link>
+              </a>
 
               {/* Request a Quote Pill */}
               <button
@@ -607,14 +609,16 @@ export function Navbar() {
                             <span>Start Project</span>
                             <ArrowRight size={13} />
                           </button>
-                          <Link
-                            href="/contact"
+                          <a
+                            href={SITE_CONFIG.meetingUrl}
+                            target="_blank"
+                            rel="noreferrer"
                             onClick={() => setActiveMenu(null)}
                             className="w-full py-1.5 text-center text-[11px] font-semibold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition-colors"
                           >
                             <span>Schedule Consultation</span>
                             <Calendar size={12} className="text-[#38bdf8]" />
-                          </Link>
+                          </a>
                         </div>
 
                       </div>
@@ -941,7 +945,11 @@ export function Navbar() {
                         key={idx}
                         onClick={() => {
                           setActiveMenu(null);
-                          window.dispatchEvent(new Event("open-lead-modal"));
+                          if (card.title === "Schedule Scoping Call") {
+                            window.open(SITE_CONFIG.meetingUrl, "_blank", "noopener,noreferrer");
+                          } else {
+                            window.dispatchEvent(new Event("open-lead-modal"));
+                          }
                         }}
                         className="rounded-2xl border border-slate-200/80 bg-slate-50/60 p-3.5 flex items-center gap-3.5 hover:bg-white hover:border-[#0066cc]/40 hover:shadow-md transition-all cursor-pointer group"
                       >
@@ -1207,7 +1215,11 @@ export function Navbar() {
                         key={idx}
                         onClick={() => {
                           setActiveMenu(null);
-                          window.dispatchEvent(new Event("open-lead-modal"));
+                          if (card.title === "Schedule Scoping Call") {
+                            window.open(SITE_CONFIG.meetingUrl, "_blank", "noopener,noreferrer");
+                          } else {
+                            window.dispatchEvent(new Event("open-lead-modal"));
+                          }
                         }}
                         className="rounded-2xl border border-slate-200/80 bg-slate-50/60 p-3.5 flex items-center gap-3.5 hover:bg-white hover:border-[#0066cc]/40 hover:shadow-md transition-all cursor-pointer group"
                       >
