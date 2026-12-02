@@ -26,7 +26,7 @@ import {
 } from "lucide-react";
 import { InnerPageData } from "@/data/inner-pages";
 import { HeroVisualRenderer } from "./HeroVisuals";
-import { CountryCodeSelect } from "@/components/ui/CountryCodeSelect";
+import { PhoneInput } from "@/components/ui/CountryCodeSelect";
 
 interface InnerPageTemplateProps {
   data: InnerPageData;
@@ -238,21 +238,14 @@ export function InnerPageTemplate({ data }: InnerPageTemplateProps) {
                       <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
                         PHONE NUMBER *
                       </label>
-                      <div className="flex gap-2">
-                        <CountryCodeSelect
-                          value={formData.countryCode}
-                          onChange={(iso) => setFormData({ ...formData, countryCode: iso })}
-                          className="w-[132px] sm:w-[152px] shrink-0 rounded-xl border border-slate-200 bg-slate-50/80 px-2.5 py-2.5 text-xs font-semibold text-slate-700 focus:bg-white focus:border-[#0066cc] outline-none cursor-pointer truncate"
-                        />
-                        <input
-                          type="tel"
-                          required
-                          placeholder="Phone number"
-                          value={formData.phone}
-                          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          className="flex-1 min-w-0 rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:border-[#0066cc] focus:ring-2 focus:ring-blue-100 focus:outline-hidden transition-all"
-                        />
-                      </div>
+                      <PhoneInput
+                        countryCode={formData.countryCode}
+                        onCountryChange={(iso) => setFormData({ ...formData, countryCode: iso })}
+                        phone={formData.phone}
+                        onPhoneChange={(phone) => setFormData({ ...formData, phone })}
+                        placeholder="Phone number"
+                        required
+                      />
                     </div>
 
                     {/* Message */}

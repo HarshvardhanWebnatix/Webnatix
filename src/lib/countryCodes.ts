@@ -46,6 +46,7 @@ export const OTHER_COUNTRY_CODES: CountryDialCode[] = [
   { iso: "BA", name: "Bosnia and Herzegovina", dial: "+387", flag: "🇧🇦" },
   { iso: "BW", name: "Botswana", dial: "+267", flag: "🇧🇼" },
   { iso: "BR", name: "Brazil", dial: "+55", flag: "🇧🇷" },
+  { iso: "IO", name: "British Indian Ocean Territory", dial: "+246", flag: "🇮🇴" },
   { iso: "BN", name: "Brunei", dial: "+673", flag: "🇧🇳" },
   { iso: "BG", name: "Bulgaria", dial: "+359", flag: "🇧🇬" },
   { iso: "BF", name: "Burkina Faso", dial: "+226", flag: "🇧🇫" },
@@ -216,3 +217,11 @@ export const ALL_COUNTRY_CODES: CountryDialCode[] = [
   ...POPULAR_COUNTRY_CODES,
   ...OTHER_COUNTRY_CODES,
 ];
+
+/** Look up a country entry by ISO 3166-1 alpha-2 code, defaulting to India (IN). */
+export function getCountryByIso(iso: string): CountryDialCode {
+  return (
+    ALL_COUNTRY_CODES.find((c) => c.iso.toUpperCase() === iso.toUpperCase()) ??
+    POPULAR_COUNTRY_CODES[0]
+  );
+}

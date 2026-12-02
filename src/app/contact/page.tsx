@@ -26,7 +26,7 @@ import {
   Zap,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/constants";
-import { CountryCodeSelect } from "@/components/ui/CountryCodeSelect";
+import { PhoneInput } from "@/components/ui/CountryCodeSelect";
 
 // ── Client Testimonials Data ──
 const TESTIMONIALS = [
@@ -285,21 +285,15 @@ export default function ContactUsPage() {
                       <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">
                         PHONE NUMBER *
                       </label>
-                      <div className="flex gap-2">
-                        <CountryCodeSelect
-                          value={formData.countryCode}
-                          onChange={(iso) => setFormData({ ...formData, countryCode: iso })}
-                          className="w-[140px] sm:w-[165px] shrink-0 px-3 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-xs font-bold text-slate-700 focus:bg-white focus:border-[#0066cc] outline-none cursor-pointer truncate"
-                        />
-                        <input
-                          type="tel"
-                          required
-                          placeholder="Phone or WhatsApp number"
-                          value={formData.phone}
-                          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          className="flex-1 min-w-0 px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-xs text-slate-900 focus:bg-white focus:border-[#0066cc] focus:ring-2 focus:ring-blue-500/10 outline-none transition-all placeholder:text-slate-400"
-                        />
-                      </div>
+                      <PhoneInput
+                        countryCode={formData.countryCode}
+                        onCountryChange={(iso) => setFormData({ ...formData, countryCode: iso })}
+                        phone={formData.phone}
+                        onPhoneChange={(phone) => setFormData({ ...formData, phone })}
+                        placeholder="Phone or WhatsApp number"
+                        required
+                        className="py-0.5"
+                      />
                     </div>
 
                     {/* Message */}
