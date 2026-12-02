@@ -186,7 +186,7 @@ export function Features() {
   const currentTab = WHY_CHOOSE_TABS.find((t) => t.id === activeTabId) || WHY_CHOOSE_TABS[0];
 
   return (
-    <section className="relative py-20 sm:py-28 bg-[#fcfdfd] border-t border-slate-100">
+    <section className="relative py-14 sm:py-24 lg:py-28 bg-[#fcfdfd] border-t border-slate-100">
       
       {/* Background Subtle Tech Blueprint Grid with Webnatix Brand Blue */}
       <div
@@ -274,9 +274,9 @@ export function Features() {
             </AnimatePresence>
           </div>
 
-          {/* ── RIGHT COLUMN: SCROLLABLE CARDS (Scrolls independently while left is static) ── */}
+          {/* ── RIGHT COLUMN: SCROLLABLE CARDS ON DESKTOP, NATURAL FLOW ON MOBILE ── */}
           <div className="lg:col-span-7">
-            <div className="max-h-[580px] overflow-y-auto pr-2 sm:pr-3 space-y-4 scroll-smooth scrollbar-thin scrollbar-thumb-blue-600/20 scrollbar-track-slate-100 hover:scrollbar-thumb-blue-600/40">
+            <div className="lg:max-h-[580px] lg:overflow-y-auto lg:pr-3 space-y-4 scroll-smooth scrollbar-thin scrollbar-thumb-blue-600/20 scrollbar-track-slate-100 hover:scrollbar-thumb-blue-600/40">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentTab.id}

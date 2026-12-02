@@ -17,7 +17,7 @@ import { SITE_CONFIG } from "@/lib/constants";
 
 export function EnterpriseConsoleShowcase() {
   return (
-    <section className="relative py-24 bg-[#0a192f] text-white overflow-hidden border-t border-b border-slate-800">
+    <section className="relative py-14 sm:py-20 lg:py-24 bg-[#0a192f] text-white overflow-hidden border-t border-b border-slate-800">
       {/* Background Ambient Glows */}
       <div className="pointer-events-none absolute -top-40 -right-40 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl" />
       <div className="pointer-events-none absolute -bottom-40 -left-40 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl" />
@@ -35,9 +35,9 @@ export function EnterpriseConsoleShowcase() {
       <div className="relative mx-auto max-w-[1780px] px-4 sm:px-8 lg:px-12 xl:px-16">
 
         {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center mb-16 space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-950/40 px-4 py-1.5 text-xs font-semibold text-cyan-300 shadow-sm backdrop-blur-md">
-            <Activity size={13} className="text-cyan-400 animate-pulse" />
+        <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-16 space-y-4">
+          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-950/40 px-3 sm:px-4 py-1.5 text-[10.5px] sm:text-xs font-semibold text-cyan-300 shadow-sm backdrop-blur-md">
+            <Activity size={13} className="text-cyan-400 animate-pulse shrink-0" />
             <span>ENTERPRISE OBSERVABILITY &amp; CLOUD TELEMETRY</span>
           </div>
 
@@ -71,18 +71,18 @@ export function EnterpriseConsoleShowcase() {
               </div>
 
               {/* Glassmorphic Metrics Footer */}
-              <div className="grid grid-cols-3 divide-x divide-white/10 bg-slate-900/90 backdrop-blur-md border-t border-white/10 p-4 text-center">
-                <div>
-                  <div className="text-xs text-slate-400 font-medium">Delivered Projects</div>
-                  <div className="text-lg sm:text-xl font-bold text-white mt-0.5">1200+</div>
+              <div className="grid grid-cols-3 divide-x divide-white/10 bg-slate-900/90 backdrop-blur-md border-t border-white/10 p-3 sm:p-4 text-center">
+                <div className="px-1">
+                  <div className="text-[10.5px] sm:text-xs text-slate-400 font-medium leading-tight">Delivered Projects</div>
+                  <div className="text-base sm:text-xl font-bold text-white mt-0.5">1200+</div>
                 </div>
-                <div>
-                  <div className="text-xs text-slate-400 font-medium">In-House Engineers</div>
-                  <div className="text-lg sm:text-xl font-bold text-cyan-400 mt-0.5">60+</div>
+                <div className="px-1">
+                  <div className="text-[10.5px] sm:text-xs text-slate-400 font-medium leading-tight">In-House Engineers</div>
+                  <div className="text-base sm:text-xl font-bold text-cyan-400 mt-0.5">60+</div>
                 </div>
-                <div>
-                  <div className="text-xs text-slate-400 font-medium">Proven SLA Uptime</div>
-                  <div className="text-lg sm:text-xl font-bold text-emerald-400 mt-0.5">99.99%</div>
+                <div className="px-1">
+                  <div className="text-[10.5px] sm:text-xs text-slate-400 font-medium leading-tight">Proven SLA Uptime</div>
+                  <div className="text-base sm:text-xl font-bold text-emerald-400 mt-0.5">99.99%</div>
                 </div>
               </div>
             </div>

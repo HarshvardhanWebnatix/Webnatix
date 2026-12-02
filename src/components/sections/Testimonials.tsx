@@ -109,7 +109,7 @@ export function Testimonials() {
   };
 
   return (
-    <section className="relative py-24 sm:py-28 overflow-hidden bg-gradient-to-b from-[#f0f6ff] via-[#f8fafc] to-[#eef4ff] border-t border-blue-100/70">
+    <section className="relative py-14 sm:py-24 lg:py-28 overflow-hidden bg-gradient-to-b from-[#f0f6ff] via-[#f8fafc] to-[#eef4ff] border-t border-blue-100/70">
       {/* Background Soft Radiant Aura */}
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
         <div className="w-[750px] h-[520px] rounded-full bg-blue-100/30 blur-3xl" />
@@ -136,7 +136,7 @@ export function Testimonials() {
 
         {/* ── Testimonials Sliding Carousel Container ── */}
         <div
-          className="relative mx-auto w-full max-w-[1280px] h-[340px] sm:h-[320px] flex items-center justify-center overflow-hidden select-none"
+          className="relative mx-auto w-full max-w-[1280px] h-[350px] sm:h-[320px] flex items-center justify-center overflow-hidden select-none"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
           onTouchStart={() => setIsPaused(true)}
@@ -171,7 +171,7 @@ export function Testimonials() {
                   if (info.offset.x < -40) handleNext();
                   else if (info.offset.x > 40) handlePrev();
                 }}
-                className={`absolute w-[90vw] max-w-[420px] sm:max-w-[440px] h-[280px] sm:h-[290px] rounded-3xl bg-white p-7 sm:p-8 flex flex-col justify-between transition-shadow duration-300 ${
+                className={`absolute w-[92vw] max-w-[420px] sm:max-w-[440px] min-h-[290px] sm:h-[290px] rounded-3xl bg-white p-5 sm:p-8 flex flex-col justify-between transition-shadow duration-300 ${
                   isCenter
                     ? "shadow-[0_20px_60px_rgba(0,102,204,0.10)] border border-blue-100/90 cursor-grab active:cursor-grabbing"
                     : isVisible
@@ -192,7 +192,7 @@ export function Testimonials() {
                   </div>
 
                   {/* Testimonial Quote Text */}
-                  <blockquote className="text-left text-slate-700 text-sm sm:text-[14.5px] leading-relaxed font-normal">
+                  <blockquote className="text-left text-slate-700 text-[13px] sm:text-[14.5px] leading-relaxed font-normal">
                     &ldquo;{item.content}&rdquo;
                   </blockquote>
                 </div>

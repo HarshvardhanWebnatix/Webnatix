@@ -356,7 +356,7 @@ export function Services() {
                       </div>
 
                       {/* Action Links Footer */}
-                      <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs font-bold">
+                      <div className="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
                         <Link
                           href={service.href}
                           className="inline-flex items-center gap-1.5 text-[#0066cc] hover:text-[#0052a3] transition-colors"
@@ -453,7 +453,7 @@ export function Services() {
                       </div>
 
                       {/* Bottom Action Footer */}
-                      <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
+                      <div className="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
                         <Link
                           href={service.href}
                           className="inline-flex items-center gap-1 font-bold text-[#0066cc] hover:text-[#0052a3] transition-colors text-[11.5px]"

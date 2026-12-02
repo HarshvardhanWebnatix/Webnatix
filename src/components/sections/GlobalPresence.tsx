@@ -24,7 +24,7 @@ export function GlobalPresence() {
   const [selectedCity, setSelectedCity] = useState<string>("India");
 
   return (
-    <section className="py-24 bg-white relative overflow-hidden border-t border-slate-100">
+    <section className="py-14 sm:py-20 lg:py-24 bg-white relative overflow-hidden border-t border-slate-100">
 
       {/* Subtle tech background grid */}
       <div
@@ -36,7 +36,7 @@ export function GlobalPresence() {
       />
 
       <div className="relative mx-auto max-w-[1780px] px-4 sm:px-8 lg:px-12 xl:px-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-14 items-center">
 
           {/* ── Left Column: About Webnatix Content (6 cols) ── */}
           <div className="lg:col-span-6 space-y-7 text-left">
@@ -63,16 +63,16 @@ export function GlobalPresence() {
             </p>
 
             {/* 3 Metric Cards */}
-            <div className="grid grid-cols-3 gap-4 pt-2">
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-4 pt-2">
               {globalMetrics.map((item, idx) => (
                 <div
                   key={idx}
-                  className="rounded-2xl border border-slate-200/90 bg-white p-4.5 shadow-sm transition-all hover:border-[#0066cc]/40 hover:shadow-md"
+                  className="rounded-2xl border border-slate-200/90 bg-white p-3 sm:p-4.5 shadow-sm transition-all hover:border-[#0066cc]/40 hover:shadow-md"
                 >
-                  <div className="text-2xl sm:text-3xl font-extrabold text-[#0066cc] tracking-tight">
+                  <div className="text-xl sm:text-3xl font-extrabold text-[#0066cc] tracking-tight">
                     {item.value}
                   </div>
-                  <div className="text-[11.5px] font-medium text-slate-500 mt-1 leading-snug">
+                  <div className="text-[10.5px] sm:text-[11.5px] font-medium text-slate-500 mt-1 leading-snug">
                     {item.label}
                   </div>
                 </div>
@@ -85,18 +85,18 @@ export function GlobalPresence() {
           <div className="lg:col-span-6 space-y-4">
 
             {/* 3D Globe Card Container */}
-            <div className="relative rounded-3xl border border-slate-200/90 bg-gradient-to-b from-white via-white to-blue-50/20 p-3 sm:p-5 shadow-xl overflow-hidden flex flex-col items-center justify-center min-h-[560px] sm:min-h-[600px] lg:min-h-[640px]">
+            <div className="relative rounded-3xl border border-slate-200/90 bg-gradient-to-b from-white via-white to-blue-50/20 p-3 sm:p-5 shadow-xl overflow-hidden flex flex-col items-center justify-center min-h-[380px] sm:min-h-[560px] lg:min-h-[640px]">
 
               {/* Floating Top Badge */}
-              <div className="absolute top-4 right-4 sm:top-5 sm:right-5 z-20 rounded-full border border-slate-200/80 bg-white/95 px-3.5 py-1.5 shadow-sm backdrop-blur-sm flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-[11px] font-bold text-slate-700 tracking-wide uppercase">
+              <div className="absolute top-3 right-3 sm:top-5 sm:right-5 z-20 max-w-[calc(100%-1.5rem)] rounded-full border border-slate-200/80 bg-white/95 px-2.5 sm:px-3.5 py-1 sm:py-1.5 shadow-sm backdrop-blur-sm flex items-center gap-1.5 sm:gap-2">
+                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                <span className="text-[9.5px] sm:text-[11px] font-bold text-slate-700 tracking-wide uppercase truncate">
                   Clients Served · 11+ Regions Worldwide
                 </span>
               </div>
 
               {/* Interactive 3D Globe Canvas Container */}
-              <div className="w-full h-[500px] sm:h-[550px] lg:h-[590px] relative z-10 flex items-center justify-center">
+              <div className="w-full h-[320px] sm:h-[520px] lg:h-[590px] relative z-10 flex items-center justify-center">
                 <InteractiveGlobe
                   selectedCity={selectedCity}
                   onSelectCity={setSelectedCity}
@@ -104,7 +104,7 @@ export function GlobalPresence() {
               </div>
 
               {/* Bottom Interactive Control Hint */}
-              <div className="absolute bottom-3.5 z-20 inline-flex items-center gap-2 rounded-full border border-slate-200/70 bg-white/90 px-3.5 py-1 text-[11px] font-semibold text-slate-500 shadow-xs backdrop-blur-xs">
+              <div className="absolute bottom-3 z-20 inline-flex items-center gap-2 rounded-full border border-slate-200/70 bg-white/90 px-3 py-1 text-[10px] sm:text-[11px] font-semibold text-slate-500 shadow-xs backdrop-blur-xs">
                 <span>🖱️ Click &amp; drag to rotate 360° · Scroll to zoom</span>
               </div>
 

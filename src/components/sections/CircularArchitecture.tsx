@@ -325,9 +325,88 @@ export function CircularArchitecture() {
           </p>
         </div>
 
-        {/* ── 3. Circular Moving System Container ── */}
+        {/* ── 3A. Mobile Interactive Hub & Expandable Cards (< md only) ── */}
+        <div className="flex flex-col gap-3 md:hidden">
+          <div
+            className={`rounded-2xl border p-4 flex items-center gap-3.5 ${
+              isDark
+                ? "border-blue-500/30 bg-slate-900/90 text-sky-300 shadow-lg"
+                : "border-blue-200 bg-white text-[#0066cc] shadow-sm"
+            }`}
+          >
+            <div
+              className={`w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 ${
+                isDark ? "border-blue-500/40 bg-slate-800" : "border-blue-200 bg-blue-50"
+              }`}
+            >
+              <currentTab.centerIcon size={24} className="animate-pulse" />
+            </div>
+            <div>
+              <div className="text-[10px] font-black uppercase tracking-wider opacity-80">
+                {currentTab.centerBadge}
+              </div>
+              <div className={`text-sm font-bold ${isDark ? "text-white" : "text-slate-900"}`}>
+                Tap any capability below to inspect
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3">
+            {currentTab.items.map((item) => {
+              const isTooltipOpen = activeTooltipId === item.id;
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveTooltipId(isTooltipOpen ? null : item.id)}
+                  className={`w-full rounded-2xl border p-4 text-left transition-all cursor-pointer ${
+                    isDark
+                      ? "border-slate-800 bg-[#0b1722]/95 text-slate-100"
+                      : "border-slate-200/90 bg-white text-slate-900 shadow-xs"
+                  } ${isTooltipOpen ? "ring-2 ring-sky-400 border-sky-400" : ""}`}
+                >
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <span
+                      className={`text-[9.5px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full ${
+                        isDark ? "bg-blue-950 text-sky-400" : "bg-blue-50 text-[#0066cc]"
+                      }`}
+                    >
+                      {item.tag || "SYSTEM"}
+                    </span>
+                    <Icon size={15} className={isDark ? "text-sky-400" : "text-[#0066cc]"} />
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <h4 className="text-sm font-bold leading-snug">{item.title}</h4>
+                    {item.value && (
+                      <span className="text-xs font-black text-[#0066cc] shrink-0">
+                        {item.value}
+                      </span>
+                    )}
+                  </div>
+                  {item.subtitle && (
+                    <p className={`text-xs mt-1 ${isDark ? "text-slate-400" : "text-slate-500"}`}>
+                      {item.subtitle}
+                    </p>
+                  )}
+                  {isTooltipOpen && item.tooltip && (
+                    <div
+                      className={`mt-3 pt-2.5 border-t text-xs leading-relaxed ${
+                        isDark ? "border-slate-800 text-slate-300" : "border-slate-100 text-slate-600"
+                      }`}
+                    >
+                      {item.tooltip}
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* ── 3B. Circular Moving System Container (Desktop & Tablet md+) ── */}
         <div
-          className="relative mx-auto w-full max-w-[800px] h-[580px] sm:h-[640px] flex items-center justify-center select-none"
+          className="hidden md:flex relative mx-auto w-full max-w-[800px] h-[580px] sm:h-[640px] items-center justify-center select-none"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => {
             setIsPaused(false);

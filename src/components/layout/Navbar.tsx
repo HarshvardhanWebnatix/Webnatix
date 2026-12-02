@@ -214,6 +214,7 @@ export const HEADER_NAV_DATA = [
 export function Navbar() {
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileExpanded, setMobileExpanded] = useState<string | null>("services");
 
   return (
     <header
@@ -307,17 +308,17 @@ export function Navbar() {
       <div className="relative mx-auto flex h-20 max-w-[1780px] items-center justify-between gap-0 px-4 sm:px-8 lg:px-12 xl:px-16">
 
         {/* Brand Logo with exact official Webnatix logo */}
-        <Link href="/" className="group flex items-center gap-3 shrink-0" aria-label="Webnatix Technologies — Home">
+        <Link href="/" className="group flex items-center gap-2.5 sm:gap-3 shrink-0 min-w-0" aria-label="Webnatix Technologies — Home">
           <img
             src="/assets/navbar/webnatix-logo.png"
             alt="Webnatix Technologies"
-            className="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+            className="h-9 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02] shrink-0"
           />
-          <div className="flex flex-col">
-            <span className="text-lg font-extrabold text-slate-900 leading-tight tracking-tight">
-              Webnatix <span className="text-[#0066cc] ">Technologies</span>
+          <div className="flex flex-col min-w-0">
+            <span className="text-base sm:text-lg font-extrabold text-slate-900 leading-tight tracking-tight truncate">
+              Webnatix <span className="text-[#0066cc]">Technologies</span>
             </span>
-            <span className="text-[9.5px] uppercase font-bold tracking-widest text-slate-400">
+            <span className="text-[8.5px] sm:text-[9.5px] uppercase font-bold tracking-wider sm:tracking-widest text-slate-400 truncate">
               IT Consulting &amp; Technology Solutions
             </span>
           </div>
@@ -386,7 +387,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className="absolute left-0 right-0 top-full z-50 pt-2 pb-8 px-4 sm:px-6 lg:px-8 pointer-events-auto"
+            className="hidden xl:block absolute left-0 right-0 top-full z-50 pt-2 pb-8 px-4 sm:px-6 lg:px-8 pointer-events-auto"
             onMouseEnter={() => setActiveMenu(activeMenu)}
             onMouseLeave={() => setActiveMenu(null)}
           >
@@ -1337,50 +1338,65 @@ export function Navbar() {
             exit={{ opacity: 0, height: 0 }}
             className="border-b border-gray-200 bg-white px-6 py-6 shadow-2xl xl:hidden overflow-hidden max-h-[85vh] overflow-y-auto"
           >
-            <div className="flex flex-col gap-3">
-              {HEADER_NAV_DATA.map((item) => (
-                <div key={item.key} className="border-b border-gray-100 pb-2">
-                  <div className="text-sm font-bold text-gray-900 py-1">{item.label}</div>
+            <div className="flex flex-col gap-2">
+              {HEADER_NAV_DATA.map((item) => {
+                const isExpanded = mobileExpanded === item.key;
+                return (
+                  <div key={item.key} className="border-b border-gray-100 pb-2">
+                    <button
+                      type="button"
+                      onClick={() => setMobileExpanded(isExpanded ? null : item.key)}
+                      className="w-full flex items-center justify-between text-sm font-bold text-gray-900 py-2 cursor-pointer"
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown
+                        size={16}
+                        className={`text-slate-400 transition-transform duration-200 ${
+                          isExpanded ? "rotate-180 text-[#0066cc]" : ""
+                        }`}
+                      />
+                    </button>
 
-                  {item.categories && (
-                    <div className="pl-2 space-y-2 pt-1">
-                      {item.categories.map((c, cIdx) => (
-                        <div key={cIdx}>
-                          <div className="text-[11px] font-bold text-[#0066cc] uppercase">{c.title}</div>
-                          <div className="pl-2 space-y-1">
-                            {c.items.map((sub, sIdx) => (
-                              <Link
-                                key={sIdx}
-                                href={sub.href}
-                                onClick={() => setMobileOpen(false)}
-                                className="block text-xs text-gray-600 hover:text-[#0066cc] py-0.5"
-                              >
-                                {sub.label}
-                              </Link>
-                            ))}
+                    {isExpanded && item.categories && (
+                      <div className="pl-2 space-y-2.5 pt-1 pb-2">
+                        {item.categories.map((c, cIdx) => (
+                          <div key={cIdx}>
+                            <div className="text-[11px] font-bold text-[#0066cc] uppercase mb-1">{c.title}</div>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 pl-2">
+                              {c.items.map((sub, sIdx) => (
+                                <Link
+                                  key={sIdx}
+                                  href={sub.href}
+                                  onClick={() => setMobileOpen(false)}
+                                  className="block text-xs text-gray-600 hover:text-[#0066cc] py-1"
+                                >
+                                  {sub.label}
+                                </Link>
+                              ))}
+                            </div>
                           </div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
+                        ))}
+                      </div>
+                    )}
 
-                  {item.items && (
-                    <div className="pl-3 space-y-1 pt-1">
-                      {item.items.map((sub, sIdx) => (
-                        <Link
-                          key={sIdx}
-                          href={sub.href}
-                          onClick={() => setMobileOpen(false)}
-                          className="block text-xs text-gray-600 hover:text-[#0066cc] py-0.5"
-                        >
-                          {sub.label}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
-              <div className="pt-4">
+                    {isExpanded && item.items && (
+                      <div className="pl-3 space-y-1 pt-1 pb-2">
+                        {item.items.map((sub, sIdx) => (
+                          <Link
+                            key={sIdx}
+                            href={sub.href}
+                            onClick={() => setMobileOpen(false)}
+                            className="block text-xs text-gray-600 hover:text-[#0066cc] py-1"
+                          >
+                            {sub.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+              <div className="pt-3 space-y-2.5">
                 <Link
                   href="/contact"
                   onClick={() => setMobileOpen(false)}
@@ -1388,6 +1404,24 @@ export function Navbar() {
                 >
                   <Headphones size={16} /> Request a Quote
                 </Link>
+                <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
+                  <a
+                    href={SITE_CONFIG.whatsapp}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50/70 py-2 text-emerald-700"
+                  >
+                    <MessageCircle size={14} /> WhatsApp
+                  </a>
+                  <a
+                    href={SITE_CONFIG.meetingUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center justify-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50/70 py-2 text-[#0066cc]"
+                  >
+                    <Calendar size={14} /> Book Call
+                  </a>
+                </div>
               </div>
             </div>
           </motion.div>
