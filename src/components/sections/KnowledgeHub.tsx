@@ -75,9 +75,9 @@ const KNOWLEDGE_TABS: HubTab[] = [
       {
         id: "n1",
         date: "NOV 02, 2024",
-        title: "ISO 27001 Security Re-Certification",
+        title: "Zero-Trust Cloud Security & Pipeline Hardening",
         description:
-          "Webnatix successfully completes rigorous international audits, validating our software quality and cybersecurity protocols.",
+          "Webnatix upgrades automated security scanning across CI/CD pipelines to protect enterprise applications and client IP.",
         href: "/about",
       },
       {

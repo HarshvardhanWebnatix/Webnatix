@@ -70,7 +70,7 @@ const SERVICES_DATA: ServiceItem[] = [
       "Event-Driven Microservices",
       "Distributed Cloud Backends",
       "Automated CI/CD Pipelines",
-      "ISO-Aligned Quality Maturity",
+      "Enterprise Quality Maturity",
     ],
     techStack: ["Node.js", "Go", "Python", "Docker", "Kubernetes", "PostgreSQL"],
   },
@@ -212,20 +212,20 @@ const SERVICES_DATA: ServiceItem[] = [
     number: "10",
     title: "Cybersecurity & Governance",
     badge: "ENTERPRISE SECURITY",
-    slaBadge: "SOC 2 & ISO 27001",
+    slaBadge: "ZERO-TRUST SECURITY",
     image: "/images/services/servicehomenew9.png",
     href: "/services/custom-software-integration",
     icon: ShieldCheck,
     isWide: true,
     description:
-      "Web application penetration testing, API vulnerability assessments, IAM, end-to-end data encryption, and continuous 24/7 SIEM monitoring with strict compliance across ISO 27001, GDPR, and SOC 2 audits.",
+      "Web application penetration testing, API vulnerability assessments, IAM, end-to-end data encryption, and continuous 24/7 SIEM monitoring for GDPR and SOC 2 readiness.",
     points: [
       "Web App & API Penetration Testing",
       "Zero-Trust Identity & Access Management",
-      "ISO 27001, GDPR & SOC 2 Audit Readiness",
+      "GDPR & SOC 2 Security Readiness",
       "24/7 SIEM Threat Defense",
     ],
-    techStack: ["Cloudflare", "HashiCorp Vault", "SonarQube", "WAF", "ISO 27001"],
+    techStack: ["Cloudflare", "HashiCorp Vault", "SonarQube", "WAF", "OWASP"],
   },
 ];
 
@@ -305,7 +305,7 @@ export function Services() {
                           <Sparkles size={11} className="text-amber-400" />
                           <span>Flagship Practice</span>
                         </span>
-                        <span className="text-blue-300 text-[10px]">ISO 27001 Aligned</span>
+                        <span className="text-blue-300 text-[10px]">Enterprise Ready</span>
                       </div>
                     </div>
 

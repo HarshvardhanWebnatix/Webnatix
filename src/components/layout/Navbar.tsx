@@ -918,8 +918,8 @@ export function Navbar() {
                         <span>GLOBAL COMPLIANCE &amp; ACCREDITED PROTOCOLS</span>
                       </div>
                     </div>
-                    <div className="grid grid-cols-6 gap-3">
-                      {["SOC-2 Type II", "ISO 27001", "HIPAA Ready", "GDPR Certified", "PCI-DSS Level 1", "OWASP Top 10"].map((badge, idx) => (
+                    <div className="grid grid-cols-5 gap-3">
+                      {["SOC-2 Type II Ready", "HIPAA Ready", "GDPR Ready", "PCI-DSS Ready", "OWASP Top 10"].map((badge, idx) => (
                         <div key={idx} className="rounded-xl border border-slate-100 bg-slate-50/70 p-2 text-center text-xs font-bold text-slate-700">
                           {badge}
                         </div>

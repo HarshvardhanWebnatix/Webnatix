@@ -38,7 +38,7 @@ const PERKS = [
   {
     icon: GraduationCap,
     title: "$2,000 Annual Learning Grant",
-    desc: "Dedicated personal budget for tech certifications (AWS, GCP, ISO 27001, CISA), technical books, and global engineering conferences.",
+    desc: "Dedicated personal budget for tech certifications (AWS, GCP, CISA, Cloud Security), technical books, and global engineering conferences.",
   },
   {
     icon: Globe2,
@@ -139,7 +139,7 @@ const OPEN_POSITIONS: JobPosition[] = [
     location: "Bengaluru, India / Remote",
     type: "Full-Time",
     experience: "5+ Years Experience",
-    skills: ["ISO 27001", "PenTesting", "SonarQube", "OWASP", "Zero-Trust"],
+    skills: ["OWASP", "PenTesting", "SonarQube", "IAM", "Zero-Trust"],
     desc: "Maintain information security controls across all build pipelines, conduct vulnerability assessments, and uphold enterprise quality gates.",
   },
 ];

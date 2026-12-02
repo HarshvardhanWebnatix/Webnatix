@@ -112,7 +112,7 @@ export function EnterpriseConsoleShowcase() {
                 },
                 {
                   icon: ShieldCheck,
-                  title: "ISO 27001 & Enterprise Security",
+                  title: "Zero-Trust Enterprise Security",
                   desc: "Strict cyber-defense posture, automated CI/CD regression suites, and 100% IP ownership.",
                 },
                 {

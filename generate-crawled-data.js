@@ -186,9 +186,9 @@ for (const file of rawFiles) {
       accentColor: "blue",
       nodes: [
         { label: "Scalable Architecture", color: "blue" },
-        { label: "ISO 27001 Security", color: "red" },
+        { label: "Zero-Trust Security", color: "red" },
         { label: "Enterprise Agile QA", color: "green" },
-        { label: "Global Delivery GCC", color: "yellow" }
+        { label: "India Engineering HQ", color: "yellow" }
       ],
       bottomLeft: "Full-Time Technical Team",
       bottomRight: "Zero Vendor Lock-in"
@@ -211,7 +211,7 @@ for (const file of rawFiles) {
         { name: "Frameworks & Core", tools: parsed.bullets.slice(0, 4).length ? parsed.bullets.slice(0, 4) : ["Modern Frameworks", "RESTful / GraphQL APIs", "Microservices", "Event-Driven Streams"] },
         { name: "Databases & Storage", tools: ["PostgreSQL", "Redis Enterprise", "MongoDB", "Snowflake / BigQuery"] },
         { name: "Cloud & Infrastructure", tools: ["AWS", "Microsoft Azure", "Google Cloud", "Docker & Kubernetes"] },
-        { name: "Quality & Governance", tools: ["Agile Governance", "ISO 27001", "Cyber Essentials Plus", "SonarQube CI/CD"] }
+        { name: "Quality & Governance", tools: ["Agile Governance", "Zero-Trust Security", "OWASP Audits", "SonarQube CI/CD"] }
       ]
     },
     process: {
@@ -227,7 +227,7 @@ for (const file of rawFiles) {
     whyChooseUs: {
       heading: "Why Global Enterprises Choose Us",
       items: [
-        { title: "8+ Years of Proven Excellence", desc: "Founded in 2018, successfully delivering over 27,000 projects worldwide.", stat: "1200+ Projects" },
+        { title: "8+ Years of Proven Excellence", desc: "Founded in 2018, successfully delivering over 1200 projects worldwide.", stat: "1200+ Projects" },
         { title: "60+ In-House Engineers", desc: "No unvetted third-party outsourcing. Dedicated full-time certified technical experts.", stat: "60+ Team" },
         { title: "100% IP & Code Ownership", desc: "All source code, repositories, and cloud assets belong strictly to you from day one.", stat: "100% IP" },
         { title: "India Engineering Hub", desc: "Dedicated engineering center in Bengaluru, India collaborating seamlessly with clients worldwide.", stat: "24/7 SLA" }
@@ -236,7 +236,7 @@ for (const file of rawFiles) {
     faqs: [
       {
         question: `How do you guarantee code quality and security in ${displayTitle}?`,
-        answer: "We adhere strictly to agile engineering processes, peer code reviews, SonarQube static code analysis, and ISO 27001 data protection protocols on every release."
+        answer: "We adhere strictly to agile engineering processes, peer code reviews, SonarQube static code analysis, and encrypted data protection protocols on every release."
       },
       {
         question: "Do I retain full intellectual property (IP) rights to the code?",

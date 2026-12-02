@@ -44,10 +44,10 @@ const TIMELINE_MILESTONES = [
   },
   {
     year: "2020",
-    title: "Mobile & ISO 27001 Certification",
-    desc: "Scaled native iOS & Android practices. Aligned with ISO 27001 information security controls across all engineering pods.",
+    title: "Mobile & Cloud Security Architecture",
+    desc: "Scaled native iOS & Android practices with encrypted storage, role-based access controls, and zero-trust security across all engineering pods.",
     badge: "Security Standard",
-    stats: "ISO 27001 Aligned",
+    stats: "Zero-Trust Engineering",
   },
   {
     year: "2022",
@@ -110,8 +110,8 @@ const CORE_VALUES = [
   },
   {
     icon: Lock,
-    title: "Military-Grade Data Security",
-    desc: "ISO 27001:2013 and Cyber Essentials Plus certified protocols ensuring zero-trust data segregation, encrypted storage, and strict NDA compliance.",
+    title: "Enterprise-Grade Data Security",
+    desc: "Strict zero-trust data segregation, end-to-end encrypted storage, role-based access controls, and mutual NDA protection across every build.",
   },
   {
     icon: Sparkles,
@@ -147,7 +147,7 @@ const LEADERSHIP_PROFILES = [
     name: "Michael Sterling",
     role: "Head of Cloud & Cybersecurity",
     experience: "14+ Years Infrastructure",
-    bio: "Leads multi-cloud DevOps, Zero-Trust network topologies, and ISO 27001 regulatory compliance across all client deployments.",
+    bio: "Leads multi-cloud DevOps, Zero-Trust network topologies, and end-to-end application security across all client deployments.",
     badge: "DevOps & Security",
   },
 ];
@@ -204,7 +204,7 @@ export default function AboutPage() {
                   { value: "8+", label: "Years in Business" },
                   { value: "60+", label: "Full-Time Staff" },
                   { value: "1200+", label: "Delivered Deployments" },
-                  { value: "ISO 27001", label: "Security Certified" },
+                  { value: "100%", label: "IP Ownership" },
                 ].map((stat, idx) => (
                   <div key={idx} className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-left">
                     <div className="text-2xl font-black text-[#0066cc]">{stat.value}</div>
@@ -253,7 +253,7 @@ export default function AboutPage() {
                     <div className="text-[11px] text-slate-400 mt-0.5">Bengaluru, Karnataka, India · Serving Clients Globally</div>
                   </div>
                   <span className="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-[10px] font-extrabold uppercase border border-cyan-500/30">
-                    ISO 27001
+                    100% IP Ownership
                   </span>
                 </div>
               </div>
@@ -515,12 +515,11 @@ export default function AboutPage() {
             Recognized by Global Standards Bodies
           </h2>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto">
             {[
-              { title: "ISO 27001", sub: "Information Security" },
-              { title: "Cyber Essentials+", sub: "UK MoD Aligned" },
-              { title: "AWS Partner", sub: "Cloud Architecture" },
-              { title: "Microsoft Gold", sub: "Cloud & Solutions" },
+              { title: "Zero-Trust Security", sub: "End-to-End Encryption" },
+              { title: "AWS Cloud", sub: "Cloud Architecture" },
+              { title: "Microsoft Azure", sub: "Cloud & Solutions" },
               { title: "Google Cloud", sub: "Data & Vertex AI" },
             ].map((badge, idx) => (
               <div

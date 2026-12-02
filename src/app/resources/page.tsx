@@ -24,9 +24,9 @@ const RESOURCES = [
   },
   {
     type: "whitepapers",
-    title: "ISO 27001 & Enterprise Engineering Maturity Standard",
+    title: "Enterprise Security & Engineering Maturity Standard",
     date: "NOV 02, 2024",
-    desc: "A comprehensive audit guide on peer code reviews, continuous regression pipelines, and military-grade data encryption.",
+    desc: "A comprehensive audit guide on peer code reviews, continuous regression pipelines, and zero-trust data encryption.",
     href: "/about",
   },
   {

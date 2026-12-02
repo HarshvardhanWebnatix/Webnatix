@@ -138,12 +138,12 @@ const ARCHITECTURE_TABS: TabData[] = [
           "Standardized process maturity, structured agile sprints, peer code reviews, and automated regression testing.",
       },
       {
-        id: "iso27001",
-        title: "ISO 27001 & Data Encryption",
+        id: "encryption",
+        title: "End-to-End Data Encryption",
         tag: "SECURITY",
         icon: Lock,
         tooltip:
-          "End-to-end data encryption at rest and in transit, strict access control, and audited security postures.",
+          "End-to-end data encryption at rest and in transit, strict access control, and hardened security postures.",
       },
       {
         id: "pentest",

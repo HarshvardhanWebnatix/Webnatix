@@ -71,13 +71,13 @@ const WHY_CHOOSE_TABS: WhyChooseTab[] = [
         id: "p5",
         title: "Agile Certified Engineering",
         description:
-          "Standardized agile sprint cadences, peer code reviews, continuous regression testing, and ISO-aligned software engineering quality.",
+          "Standardized agile sprint cadences, peer code reviews, continuous regression testing, and structured software engineering quality.",
       },
       {
         id: "p6",
-        title: "ISO 27001 & Cyber Essentials Plus",
+        title: "Zero-Trust Security Posture",
         description:
-          "Military-grade information security protocols, zero-trust infrastructure, and strict compliance standards safeguarding all client data.",
+          "End-to-end encrypted data protocols, role-based access control, and strict NDA compliance safeguarding all client data.",
       },
     ],
   },

@@ -159,7 +159,7 @@ const SIMULATOR_TIERS = [
     duration: "24+ Weeks",
     sprints: "12+ Sprints",
     team: "Principal Architect, Full Pod (8-12 Certified Engineers), AI/ML Engineer, SecOps Lead",
-    deliverables: "Microservices Decomposition, Vector RAG Search, Kubernetes Mesh, ISO 27001 Compliance",
+    deliverables: "Microservices Decomposition, Vector RAG Search, Kubernetes Mesh, Zero-Trust Security",
     commitment: "Enterprise Agile Governance · 24/7 Follow-the-Sun SLA",
   },
 ];

@@ -34,7 +34,7 @@ const SECTIONS = [
   {
     title: "4. Security Controls & Data Protection",
     body: [
-      "We enforce encrypted transport (HTTPS/TLS), role-based access control across internal engineering tooling, and ISO 27001–aligned operational practices across our Bengaluru headquarters and global delivery teams.",
+      "We enforce encrypted transport (HTTPS/TLS), role-based access control across internal engineering tooling, and strict information security practices across our Bengaluru headquarters and global delivery workflows.",
     ],
   },
   {

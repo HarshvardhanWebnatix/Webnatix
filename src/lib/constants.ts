@@ -105,8 +105,8 @@ export const SERVICES = [
     icon: "Brain",
     title: "Cybersecurity & Compliance",
     description:
-      "We run penetration testing across web applications, APIs, and network infrastructure, and deliver remediation that's actionable. We also implement IAM, data encryption, vulnerability management, and SIEM monitoring (ISO 27001, GDPR, and SOC 2).",
-    tags: ["Penetration Testing", "ISO 27001", "GDPR & SOC 2", "SIEM Monitoring"],
+      "We run penetration testing across web applications, APIs, and network infrastructure, and deliver remediation that's actionable. We also implement IAM, data encryption, vulnerability management, and SIEM monitoring.",
+    tags: ["Penetration Testing", "Zero-Trust IAM", "GDPR & SOC 2 Ready", "SIEM Monitoring"],
   },
 ];
 

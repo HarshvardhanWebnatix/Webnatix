@@ -15,7 +15,6 @@ const partners = [
   "HubSpot Solutions Partner",
   "Zoho Authorized Partner",
   "Shopify Plus Partner",
-  "ISO 27001 Certified",
   "Avatier",
   "Getinge",
 ];
