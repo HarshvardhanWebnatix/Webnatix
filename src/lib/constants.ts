@@ -114,38 +114,38 @@ export const STATS = [
   { value: "8+", label: "Years of Global Excellence" },
   { value: "60+", label: "Full-Time Technical Team" },
   { value: "15,000+", label: "Happy Clients Worldwide" },
-  { value: "27,000+", label: "Projects Completed Globally" },
+  { value: "1200+", label: "Projects Completed Globally" },
 ];
 
 export const TESTIMONIALS = [
   {
-    name: "Avatier Corporation",
-    role: "Enterprise IT & Identity Management, USA",
+    name: "B2B SaaS Platform",
+    role: "Product Engineering, United Kingdom",
     content:
-      "Webnatix delivered website performance optimization and headless CMS modernization that drastically improved our Core Web Vitals, reduced page latency by 65%, and accelerated our organic pipeline.",
+      "Webnatix modernized our multi-tenant SaaS portal with Next.js and clean API architecture, significantly improving Core Web Vitals and accelerating our product releases.",
   },
   {
-    name: "Sunsoul Wellness Platform",
-    role: "Digital Health & Community, Australia",
+    name: "Digital Wellness Group",
+    role: "Operations & CRM, Australia",
     content:
-      "By integrating GoHighlevel CRM and intelligent automated workflows, Webnatix streamlined our lead capture, personalized communication, and enabled our platform to scale effortlessly while deepening user trust.",
+      "By integrating automated CRM workflows, Webnatix streamlined our lead capture, personalized client communication, and helped our platform scale smoothly.",
   },
   {
-    name: "LHC Procurement Frameworks",
-    role: "Public Sector Infrastructure, United Kingdom",
+    name: "Industrial Logistics Group",
+    role: "Enterprise Systems, Germany",
     content:
-      "LHC replaced a manual, department-by-department policy process with a single secure intranet — where every policy is classified, version-controlled, and visible only to authorized personnel.",
+      "Replaced fragmented regional workflows with one unified, role-based internal portal — complete with version control, clear documentation, and full IP handover.",
   },
   {
-    name: "Getinge Medical Technologies",
-    role: "Global Medical Devices, Sweden / Global",
+    name: "Omnichannel Commerce Brand",
+    role: "Mobile & Web Apps, UAE",
     content:
-      "Webnatix engineered our global task management system, cascading complex directives from global headquarters to local operating companies across Europe, the Americas, and Asia-Pacific.",
+      "From iOS and Android apps to inventory and payment APIs, Webnatix worked like an extension of our internal team across every sprint milestone.",
   },
   {
-    name: "Australian Aged Care Group",
-    role: "Healthcare Services, Australia",
+    name: "Financial Analytics Platform",
+    role: "FinTech Engineering, India",
     content:
-      "An Australian-only aged care intranet, architected and delivered in just six weeks with complete compliance, biometric security, and role-based staff communication.",
+      "Partnered from early architecture through production launch, delivering clean TypeScript and Python services with 100% source code ownership from day one.",
   },
 ];

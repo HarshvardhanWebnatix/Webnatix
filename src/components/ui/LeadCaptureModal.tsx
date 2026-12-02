@@ -25,7 +25,7 @@ const testimonials = [
     name: "James Okafor",
     role: "CTO, FinVault Technologies",
     rating: "5.0",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80",
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&auto=format&fit=crop&q=80",
   },
   {
     quote:

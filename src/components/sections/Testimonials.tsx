@@ -16,69 +16,69 @@ export interface TestimonialItem {
 
 export const TESTIMONIALS_DATA: TestimonialItem[] = [
   {
-    id: "avatier",
-    name: "Nelson King",
-    role: "VP of Digital Engineering",
-    company: "Avatier Corporation (USA)",
+    id: "uk-saas",
+    name: "Daniel Whitaker",
+    role: "Head of Product Engineering",
+    company: "B2B SaaS Platform · United Kingdom",
     content:
-      "Webnatix delivered website performance optimization and headless CMS modernization that drastically improved our Core Web Vitals, reduced page latency by 65%, and accelerated our organic pipeline.",
+      "Webnatix modernized our multi-tenant SaaS portal with Next.js and clean API architecture. Page load times dropped sharply, onboarding became smoother, and every sprint hit its milestone.",
     avatar:
       "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=160&auto=format&fit=crop&q=80",
     stars: 5,
   },
   {
-    id: "sunsoul",
-    name: "Clare Anderson",
-    role: "Head of Digital Operations",
-    company: "Sunsoul Wellness (Australia)",
+    id: "au-crm",
+    name: "Hannah Mercer",
+    role: "Operations Director",
+    company: "Digital Wellness Group · Australia",
     content:
-      "By integrating intelligent CRM automation, Webnatix streamlined our lead capture, personalized communication, and enabled our platform to scale effortlessly while deepening user trust.",
+      "By automating our CRM workflows and customer intake pipelines, Webnatix helped our team cut manual follow-ups in half while giving our customers a fast, reliable platform experience.",
     avatar:
       "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=160&auto=format&fit=crop&q=80",
     stars: 5,
   },
   {
-    id: "lhc",
-    name: "Graham Foster",
-    role: "Director of Procurement Tech",
-    company: "LHC Frameworks (UK)",
+    id: "de-portal",
+    name: "Lukas Weber",
+    role: "VP of Digital Systems",
+    company: "Industrial Logistics Group · Germany",
     content:
-      "Webnatix replaced our manual, department-by-department policy process with a single secure intranet — where every policy is classified, version-controlled, and visible only to authorized users.",
+      "We needed one unified internal portal to replace fragmented workflows across regional branches. Webnatix architected a secure, role-based system with clean documentation and full code handover.",
     avatar:
       "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=160&auto=format&fit=crop&q=80",
     stars: 5,
   },
   {
-    id: "getinge",
-    name: "Marcus Lindqvist",
-    role: "Enterprise IT Systems Director",
-    company: "Getinge Group (Sweden/Global)",
+    id: "uae-commerce",
+    name: "Tariq Al-Mansoor",
+    role: "Founder & Managing Partner",
+    company: "Omnichannel Commerce · UAE",
     content:
-      "Their engineering team successfully cascaded task management from global headquarters to local business units across Europe, the Americas, and APAC with seamless Azure integration.",
+      "From iOS and Android mobile apps to payment and inventory APIs, Webnatix worked like an extension of our internal team. Communication was responsive and grounded in solid engineering.",
     avatar:
       "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=160&auto=format&fit=crop&q=80",
     stars: 5,
   },
   {
-    id: "agedcare",
-    name: "Sarah Gallagher",
-    role: "Chief Operating Officer",
-    company: "Australian Aged Care Services",
+    id: "in-fintech",
+    name: "Rohan Kulkarni",
+    role: "Co-Founder & CTO",
+    company: "Financial Analytics Platform · India",
     content:
-      "They delivered our mission-critical aged care intranet in just six weeks. Fast, responsive, highly capable, and always available around the clock. The technical support is world-class.",
+      "Webnatix partnered with us from early system design through production launch. Their engineers delivered clean, scalable TypeScript and Python services with 100% IP ownership from day one.",
     avatar:
-      "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=160&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=160&auto=format&fit=crop&q=80",
     stars: 5,
   },
   {
-    id: "fintech",
-    name: "Alexandre Vance",
-    role: "Founder & CTO",
-    company: "Global Payment Rails",
+    id: "ca-cloud",
+    name: "Claire Tremblay",
+    role: "Director of Technology",
+    company: "Enterprise Services · Canada",
     content:
-      "Webnatix delivered our complete cloud architecture and API integration on schedule. Engineering rigor, code clarity, and architectural transparency were exceptional from day one.",
+      "Their cloud and API specialists connected our legacy ERP with a modern customer dashboard without disrupting operations. Reliable execution, transparent sprints, and strong ongoing support.",
     avatar:
-      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=160&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=160&auto=format&fit=crop&q=80",
     stars: 5,
   },
 ];
