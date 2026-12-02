@@ -18,11 +18,13 @@ interface ChatRequestBody {
 const SYSTEM_PROMPT = buildFullWebnatixSystemPrompt();
 
 const PREFERRED_MODELS = [
+  "gemini-3.1-flash-lite",
+  "gemini-flash-lite-latest",
+  "gemini-flash-latest",
+  "gemini-3.1-flash-lite-preview",
+  "gemini-3-flash-preview",
   "gemini-2.5-flash",
   "gemini-2.5-flash-lite",
-  "gemini-3.5-flash-lite",
-  "gemini-3.8-flash",
-  "gemini-2.0-flash",
 ];
 
 let cachedWorkingModel: string | null = null;
@@ -39,9 +41,9 @@ async function resolveWorkingGeminiModel(apiKey: string): Promise<string[]> {
   }
 
   try {
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`
-    );
+    const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models", {
+      headers: { "x-goog-api-key": apiKey },
+    });
     if (res.ok) {
       const data = (await res.json()) as {
         models?: Array<{ name?: string; supportedGenerationMethods?: string[] }>;
@@ -57,14 +59,14 @@ async function resolveWorkingGeminiModel(apiKey: string): Promise<string[]> {
       ];
 
       if (prioritized.length > 0) {
-        return prioritized.slice(0, 3);
+        return prioritized.slice(0, 6);
       }
     }
   } catch {
     // Fall back to default ordered candidates
   }
 
-  return PREFERRED_MODELS.slice(0, 2);
+  return PREFERRED_MODELS.slice(0, 4);
 }
 
 async function generateGeminiReply(messages: ChatMessage[]): Promise<string | null> {
@@ -81,10 +83,13 @@ async function generateGeminiReply(messages: ChatMessage[]): Promise<string | nu
   for (const model of candidateModels) {
     try {
       const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
         {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey,
+          },
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
             contents,
