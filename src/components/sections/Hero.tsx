@@ -36,7 +36,7 @@ const highlights = [
   },
   {
     icon: Smartphone,
-    title: "27,000+ Projects",
+    title: "1200+ Projects",
     sub: "Delivered Worldwide",
   },
   {
@@ -129,27 +129,25 @@ export function Hero() {
 
         {/* ── Right Column (54% width) with Interactive 3D Enterprise Console ── */}
         <div className="w-full lg:w-[54%] flex flex-col items-center lg:items-end justify-center px-2 sm:px-4 lg:px-0 pb-8 lg:pb-0 lg:self-stretch">
-          
+
           {/* Top Interactive Switcher Pill */}
           <div className="flex items-center gap-2 bg-white/95 border border-slate-200/90 rounded-full p-1.5 shadow-md shadow-slate-200/50 mb-4 z-20 backdrop-blur-md">
             <button
               onClick={() => setActiveVisual("architecture")}
-              className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                activeVisual === "architecture"
+              className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${activeVisual === "architecture"
                   ? "bg-[#0066cc] text-white shadow-sm"
                   : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
-              }`}
+                }`}
             >
               <Layers size={13} />
               <span>3D Architecture Stack</span>
             </button>
             <button
               onClick={() => setActiveVisual("console")}
-              className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                activeVisual === "console"
+              className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${activeVisual === "console"
                   ? "bg-[#0a192f] text-white shadow-sm ring-1 ring-cyan-400/40"
                   : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
-              }`}
+                }`}
             >
               <Cpu size={13} className={activeVisual === "console" ? "text-cyan-400" : ""} />
               <span>3D AI &amp; Telemetry Console</span>
@@ -168,7 +166,7 @@ export function Hero() {
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                   src="/images/webnatix-hero-light-3d.jpg"
                 />
-                
+
                 {/* Floating Micro-Badge Overlay */}
                 <div className="absolute bottom-4 left-4 flex items-center gap-2 bg-white/90 backdrop-blur-md border border-slate-200/90 rounded-full px-3 py-1 shadow-md">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />

@@ -51,7 +51,7 @@ const WHY_CHOOSE_TABS: WhyChooseTab[] = [
       },
       {
         id: "p2",
-        title: "8+ Years & 27,000+ Projects",
+        title: "8+ Years & 1200+ Projects",
         description:
           "Founded in 2018, successfully delivering transformative web, mobile, cloud, and AI solutions worldwide.",
       },

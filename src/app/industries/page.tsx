@@ -167,7 +167,7 @@ const INDUSTRIES = [
 export default function IndustriesIndexPage() {
   return (
     <div className="bg-white min-h-screen text-slate-800">
-      
+
       {/* ── Hero Header ── */}
       <section className="relative pt-32 pb-16 lg:pt-36 lg:pb-20 border-b border-slate-100 overflow-hidden bg-gradient-to-b from-[#f8fafc] via-white to-white">
         <div
@@ -182,7 +182,7 @@ export default function IndustriesIndexPage() {
         <div className="relative mx-auto max-w-[1780px] px-4 sm:px-8 lg:px-12 xl:px-16 text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-blue-50/80 px-4 py-1.5 text-xs font-bold text-[#0066cc] uppercase tracking-wider mb-5">
             <Sparkles size={14} className="text-[#0066cc]" />
-            <span>Vertical Domain Expertise · 27,000+ Projects</span>
+            <span>Vertical Domain Expertise · 1200+ Projects</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.12] mb-6 max-w-4xl mx-auto">

@@ -32,7 +32,7 @@ export function EnterpriseConsoleShowcase() {
       />
 
       <div className="relative mx-auto max-w-[1780px] px-4 sm:px-8 lg:px-12 xl:px-16">
-        
+
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-16 space-y-4">
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-950/40 px-4 py-1.5 text-xs font-semibold text-cyan-300 shadow-sm backdrop-blur-md">
@@ -54,7 +54,7 @@ export function EnterpriseConsoleShowcase() {
 
         {/* 3D Visual Showcase & Capabilities Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          
+
           {/* Left Column: 3D Console Render (Option 1) */}
           <div className="lg:col-span-7">
             <div className="relative rounded-2xl overflow-hidden border border-cyan-500/20 bg-slate-950/60 shadow-2xl shadow-cyan-900/20 group">
@@ -73,7 +73,7 @@ export function EnterpriseConsoleShowcase() {
               <div className="grid grid-cols-3 divide-x divide-white/10 bg-slate-900/90 backdrop-blur-md border-t border-white/10 p-4 text-center">
                 <div>
                   <div className="text-xs text-slate-400 font-medium">Delivered Projects</div>
-                  <div className="text-lg sm:text-xl font-bold text-white mt-0.5">27,000+</div>
+                  <div className="text-lg sm:text-xl font-bold text-white mt-0.5">1200+</div>
                 </div>
                 <div>
                   <div className="text-xs text-slate-400 font-medium">In-House Engineers</div>

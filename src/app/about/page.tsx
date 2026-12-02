@@ -198,7 +198,7 @@ export default function AboutPage() {
 
   return (
     <div className="bg-[#FAFAF9] min-h-screen text-slate-800">
-      
+
       {/* ─────────────────────────────────────────────────────────────
           1. HERO SECTION: 8+ Years & Scale Overview
       ───────────────────────────────────────────────────────────── */}
@@ -215,10 +215,10 @@ export default function AboutPage() {
 
         <div className="relative mx-auto max-w-[1780px] px-4 sm:px-8 lg:px-12 xl:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-            
+
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-6 text-left">
-              
+
               {/* Badge */}
               <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-full px-4 py-1.5 shadow-sm">
                 <span className="w-2 h-2 rounded-full bg-[#0066cc] animate-pulse" />
@@ -235,7 +235,7 @@ export default function AboutPage() {
 
               {/* Description */}
               <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
-                Webnatix Technologies is an international IT consulting and software engineering firm. With a team of <strong className="text-slate-900">60+ in-house certified engineers</strong> and <strong className="text-slate-900">27,000+ delivered projects</strong>, we partner with visionary startups and global leaders to build scalable cloud platforms, mobile applications, and enterprise AI ecosystems.
+                Webnatix Technologies is an international IT consulting and software engineering firm. With a team of <strong className="text-slate-900">60+ in-house certified engineers</strong> and <strong className="text-slate-900">1200+ delivered projects</strong>, we partner with visionary startups and global leaders to build scalable cloud platforms, mobile applications, and enterprise AI ecosystems.
               </p>
 
               {/* Stats Highlights Pill Grid */}
@@ -243,7 +243,7 @@ export default function AboutPage() {
                 {[
                   { value: "8+", label: "Years in Business" },
                   { value: "60+", label: "Full-Time Staff" },
-                  { value: "27,000+", label: "Delivered Deployments" },
+                  { value: "1200+", label: "Delivered Deployments" },
                   { value: "ISO 27001", label: "Security Certified" },
                 ].map((stat, idx) => (
                   <div key={idx} className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-left">
@@ -285,7 +285,7 @@ export default function AboutPage() {
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                 </div>
-                
+
                 {/* Overlay Badge */}
                 <div className="p-5 bg-gradient-to-r from-slate-900 to-[#0a192f] text-white flex items-center justify-between">
                   <div>
@@ -308,7 +308,7 @@ export default function AboutPage() {
       ───────────────────────────────────────────────────────────── */}
       <section className="py-24 relative overflow-hidden bg-white border-b border-slate-200/80">
         <div className="relative mx-auto max-w-[1780px] px-4 sm:px-8 lg:px-12 xl:px-16">
-          
+
           {/* Header */}
           <div className="max-w-3xl mx-auto text-center mb-16 space-y-3">
             <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-xs font-bold text-[#0066cc]">
@@ -331,11 +331,10 @@ export default function AboutPage() {
                 <button
                   key={m.year}
                   onClick={() => setSelectedMilestone(m)}
-                  className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold transition-all cursor-pointer shrink-0 border ${
-                    isSelected
+                  className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold transition-all cursor-pointer shrink-0 border ${isSelected
                       ? "bg-[#0066cc] border-[#0066cc] text-white shadow-lg shadow-blue-600/20 scale-105"
                       : "bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                  }`}
+                    }`}
                 >
                   <span className={`w-2 h-2 rounded-full ${isSelected ? "bg-white" : "bg-[#0066cc]"}`} />
                   <span>{m.year}</span>
@@ -378,7 +377,7 @@ export default function AboutPage() {
       ───────────────────────────────────────────────────────────── */}
       <section id="global" className="py-24 relative overflow-hidden bg-[#FAFAF9] border-b border-slate-200/80">
         <div className="relative mx-auto max-w-[1780px] px-4 sm:px-8 lg:px-12 xl:px-16">
-          
+
           <div className="max-w-3xl mx-auto text-center mb-16 space-y-3">
             <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-xs font-bold text-[#0066cc]">
               <Globe2 size={13} />
@@ -393,7 +392,7 @@ export default function AboutPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
+
             {/* Hub Selectors */}
             <div className="lg:col-span-5 space-y-3">
               {GLOBAL_HUBS.map((hub) => {
@@ -402,17 +401,15 @@ export default function AboutPage() {
                   <div
                     key={hub.id}
                     onClick={() => setSelectedHub(hub)}
-                    className={`p-4 rounded-2xl border transition-all cursor-pointer ${
-                      isSelected
+                    className={`p-4 rounded-2xl border transition-all cursor-pointer ${isSelected
                         ? "bg-white border-[#0066cc] shadow-md shadow-blue-500/10 scale-[1.02]"
                         : "bg-white/60 border-slate-200 hover:bg-white hover:border-slate-300"
-                    }`}
+                      }`}
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs ${
-                          isSelected ? "bg-[#0066cc] text-white" : "bg-slate-100 text-slate-700"
-                        }`}>
+                        <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs ${isSelected ? "bg-[#0066cc] text-white" : "bg-slate-100 text-slate-700"
+                          }`}>
                           <MapPin size={15} />
                         </div>
                         <div>
@@ -420,9 +417,8 @@ export default function AboutPage() {
                           <div className="text-xs text-slate-500">{hub.role}</div>
                         </div>
                       </div>
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                        isSelected ? "bg-blue-50 text-[#0066cc]" : "bg-slate-100 text-slate-500"
-                      }`}>
+                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${isSelected ? "bg-blue-50 text-[#0066cc]" : "bg-slate-100 text-slate-500"
+                        }`}>
                         {hub.badge}
                       </span>
                     </div>
@@ -499,7 +495,7 @@ export default function AboutPage() {
       ───────────────────────────────────────────────────────────── */}
       <section id="values" className="py-24 relative overflow-hidden bg-white border-b border-slate-200/80">
         <div className="relative mx-auto max-w-[1780px] px-4 sm:px-8 lg:px-12 xl:px-16">
-          
+
           <div className="max-w-3xl mx-auto text-center mb-16 space-y-3">
             <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-xs font-bold text-[#0066cc]">
               <ShieldCheck size={13} />
@@ -543,7 +539,7 @@ export default function AboutPage() {
       ───────────────────────────────────────────────────────────── */}
       <section id="team" className="py-24 relative overflow-hidden bg-[#FAFAF9] border-b border-slate-200/80">
         <div className="relative mx-auto max-w-[1780px] px-4 sm:px-8 lg:px-12 xl:px-16">
-          
+
           <div className="max-w-3xl mx-auto text-center mb-16 space-y-3">
             <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-xs font-bold text-[#0066cc]">
               <Users size={13} />

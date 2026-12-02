@@ -72,7 +72,7 @@ const ARCHITECTURE_TABS: TabData[] = [
         tag: "ENGINEERING",
         icon: Sliders,
         previewType: "balance",
-        value: "27,000+ Deliv.",
+        value: "1200+ Deliv.",
         subtitle: "Scoping, microservices & SLA support",
         tooltip: "End-to-end custom software built from the ground up, tailored to how your business actually runs.",
       },
@@ -263,25 +263,23 @@ export function CircularArchitecture() {
 
   return (
     <section
-      className={`py-24 relative overflow-hidden transition-colors duration-500 border-t ${
-        isDark
+      className={`py-24 relative overflow-hidden transition-colors duration-500 border-t ${isDark
           ? "bg-[#061019] text-white border-slate-800"
           : "bg-gradient-to-b from-white via-blue-50/20 to-white text-slate-900 border-slate-100"
-      }`}
+        }`}
     >
       {/* Subtle Background Radial Aura */}
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
         <div
-          className={`w-[600px] h-[600px] rounded-full blur-3xl transition-opacity duration-700 ${
-            isDark
+          className={`w-[600px] h-[600px] rounded-full blur-3xl transition-opacity duration-700 ${isDark
               ? "bg-blue-600/10 opacity-70"
               : "bg-blue-400/15 opacity-60"
-          }`}
+            }`}
         />
       </div>
 
       <div className="relative mx-auto max-w-[1780px] px-4 sm:px-8 lg:px-12 xl:px-16 text-center">
-        
+
         {/* ── 1. Top Pill Tab Switcher ── */}
         <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-white/90 p-1.5 shadow-md shadow-slate-200/50 backdrop-blur-md mb-8">
           {ARCHITECTURE_TABS.map((tab) => {
@@ -294,11 +292,10 @@ export function CircularArchitecture() {
                   setActiveTabId(tab.id);
                   setActiveTooltipId(tab.id === "security" ? "collusion" : null);
                 }}
-                className={`flex items-center gap-2 rounded-full px-5 py-2 text-xs font-bold transition-all cursor-pointer ${
-                  isActive
+                className={`flex items-center gap-2 rounded-full px-5 py-2 text-xs font-bold transition-all cursor-pointer ${isActive
                     ? "bg-[#0066cc] text-white shadow-sm scale-[1.02]"
                     : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
-                }`}
+                  }`}
               >
                 <Icon size={14} className={isActive ? "text-white" : "text-slate-400"} />
                 <span>{tab.tabLabel}</span>
@@ -312,19 +309,17 @@ export function CircularArchitecture() {
           <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-black tracking-tight leading-tight">
             {currentTab.title}{" "}
             <span
-              className={`bg-clip-text text-transparent ${
-                isDark
+              className={`bg-clip-text text-transparent ${isDark
                   ? "bg-gradient-to-r from-blue-300 to-sky-400"
                   : "bg-gradient-to-r from-blue-600 to-[#0066cc]"
-              }`}
+                }`}
             >
               {currentTab.highlight}
             </span>
           </h2>
           <p
-            className={`text-sm sm:text-base leading-relaxed ${
-              isDark ? "text-slate-400" : "text-slate-600"
-            }`}
+            className={`text-sm sm:text-base leading-relaxed ${isDark ? "text-slate-400" : "text-slate-600"
+              }`}
           >
             {currentTab.description}
           </p>
@@ -375,11 +370,10 @@ export function CircularArchitecture() {
           <div className="relative z-10 flex flex-col items-center justify-center">
             {/* Center Outer Concentric Radar Halo */}
             <div
-              className={`w-28 h-28 sm:w-32 sm:h-32 rounded-full border-2 flex flex-col items-center justify-center p-3 text-center transition-all ${
-                isDark
+              className={`w-28 h-28 sm:w-32 sm:h-32 rounded-full border-2 flex flex-col items-center justify-center p-3 text-center transition-all ${isDark
                   ? "border-blue-500/40 bg-slate-900 shadow-[0_0_50px_rgba(0,102,204,0.3)] text-sky-300"
                   : "border-blue-400 bg-white shadow-[0_0_45px_rgba(0,102,204,0.22)] text-[#0066cc]"
-              }`}
+                }`}
             >
               <currentTab.centerIcon size={34} className="mb-1 animate-pulse" />
               <span className="text-[9px] font-black uppercase tracking-wider leading-none">
@@ -388,9 +382,8 @@ export function CircularArchitecture() {
             </div>
             {/* Ethereal Outer Ring Wave */}
             <div
-              className={`absolute inset-0 rounded-full scale-125 border pointer-events-none animate-ping ${
-                isDark ? "border-blue-400/20" : "border-blue-500/20"
-              }`}
+              className={`absolute inset-0 rounded-full scale-125 border pointer-events-none animate-ping ${isDark ? "border-blue-400/20" : "border-blue-500/20"
+                }`}
             />
           </div>
 
@@ -420,19 +413,17 @@ export function CircularArchitecture() {
               >
                 {/* ── The Orbiting Card ── */}
                 <div
-                  className={`group relative rounded-2xl border p-3.5 sm:p-4 text-left transition-all duration-200 ${
-                    isDark
+                  className={`group relative rounded-2xl border p-3.5 sm:p-4 text-left transition-all duration-200 ${isDark
                       ? "border-slate-800 bg-[#0b1722]/95 text-slate-100 shadow-xl hover:border-sky-400 hover:shadow-blue-500/20 hover:scale-105"
                       : "border-slate-200/90 bg-white/95 text-slate-900 shadow-lg hover:border-[#0066cc] hover:shadow-blue-500/15 hover:scale-105"
-                  } ${isTooltipOpen ? "ring-2 ring-sky-400 border-sky-400 scale-105" : ""}`}
+                    } ${isTooltipOpen ? "ring-2 ring-sky-400 border-sky-400 scale-105" : ""}`}
                   style={{ width: "210px" }}
                 >
                   {/* Card Header Tag & Icon */}
                   <div className="flex items-center justify-between mb-2">
                     <span
-                      className={`text-[9.5px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full ${
-                        isDark ? "bg-blue-950 text-sky-400" : "bg-blue-50 text-[#0066cc]"
-                      }`}
+                      className={`text-[9.5px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full ${isDark ? "bg-blue-950 text-sky-400" : "bg-blue-50 text-[#0066cc]"
+                        }`}
                     >
                       {item.tag || "SYSTEM"}
                     </span>
@@ -481,11 +472,10 @@ export function CircularArchitecture() {
                   {/* ── Active Hover / Click Tooltip Popup ── */}
                   {isTooltipOpen && item.tooltip && (
                     <div
-                      className={`absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-64 rounded-2xl p-3.5 shadow-2xl text-xs z-50 pointer-events-none transition-all animate-pulse-scale ${
-                        isDark
+                      className={`absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-64 rounded-2xl p-3.5 shadow-2xl text-xs z-50 pointer-events-none transition-all animate-pulse-scale ${isDark
                           ? "bg-slate-900 border border-blue-500/50 text-slate-200"
                           : "bg-slate-950 border border-slate-800 text-white"
-                      }`}
+                        }`}
                     >
                       <div className="flex items-center gap-1.5 font-bold text-sky-400 mb-1">
                         <CheckCircle2 size={13} />
@@ -496,9 +486,8 @@ export function CircularArchitecture() {
                       </p>
                       {/* Triangle Pointer */}
                       <div
-                        className={`absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-x-6 border-x-transparent border-t-6 ${
-                          isDark ? "border-t-slate-900" : "border-t-slate-950"
-                        }`}
+                        className={`absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-x-6 border-x-transparent border-t-6 ${isDark ? "border-t-slate-900" : "border-t-slate-950"
+                          }`}
                       />
                     </div>
                   )}
@@ -521,11 +510,10 @@ export function CircularArchitecture() {
 
           <button
             onClick={() => window.dispatchEvent(new Event("open-lead-modal"))}
-            className={`inline-flex items-center gap-2 rounded-xl border px-6 py-3 text-xs font-bold transition-all cursor-pointer ${
-              isDark
+            className={`inline-flex items-center gap-2 rounded-xl border px-6 py-3 text-xs font-bold transition-all cursor-pointer ${isDark
                 ? "border-slate-700 bg-slate-800/80 text-white hover:bg-slate-800 hover:border-slate-600"
                 : "border-slate-200 bg-white text-slate-800 hover:border-[#0066cc] hover:text-[#0066cc] shadow-2xs"
-            }`}
+              }`}
           >
             <FileText size={14} />
             <span>Request Docs</span>

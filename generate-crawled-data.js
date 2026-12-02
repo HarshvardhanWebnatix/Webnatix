@@ -28,7 +28,7 @@ function parseRawFile(filename) {
 
   // Meta description
   const metaMatch = html.match(/<meta[^>]*name=["']description["'][^>]*content=["']([^"']+)["']/i) ||
-                    html.match(/<meta[^>]*content=["']([^"']+)["'][^>]*name=["']description["']/i);
+    html.match(/<meta[^>]*content=["']([^"']+)["'][^>]*name=["']description["']/i);
   let description = metaMatch ? cleanHtml(metaMatch[1]) : '';
 
   // H1
@@ -197,7 +197,7 @@ for (const file of rawFiles) {
       heading: parsed.headings[0] || `Proven Excellence in ${displayTitle}`,
       paragraphs: parsed.paragraphs.length ? parsed.paragraphs : [
         `webnatix is widely recognized for its excellence in ${displayTitle}, serving as the go-to partner for Fortune 500 companies, SMEs, and high-growth enterprises worldwide. Our capabilities include developing scalable applications, crafting efficient architectures, and utilizing advanced frameworks to foster innovation.`,
-        `With over 8+ years in business and 27,000+ completed projects, our dedicated full-time developers and technical architects ensure seamless delivery across all time zones with zero operational downtime.`
+        `With over 8+ years in business and 1200+ completed projects, our dedicated full-time developers and technical architects ensure seamless delivery across all time zones with zero operational downtime.`
       ],
       keyTakeaway: `Key Takeaway: Leverage 8+ years of engineering maturity with full source code ownership, flexible engagement models, and dedicated technical architects.`
     },
@@ -227,7 +227,7 @@ for (const file of rawFiles) {
     whyChooseUs: {
       heading: "Why Global Enterprises Choose Us",
       items: [
-        { title: "8+ Years of Proven Excellence", desc: "Founded in 2018, successfully delivering over 27,000 projects worldwide.", stat: "27K+ Projects" },
+        { title: "8+ Years of Proven Excellence", desc: "Founded in 2018, successfully delivering over 27,000 projects worldwide.", stat: "1200+ Projects" },
         { title: "60+ In-House Engineers", desc: "No unvetted third-party outsourcing. Dedicated full-time certified technical experts.", stat: "60+ Team" },
         { title: "100% IP & Code Ownership", desc: "All source code, repositories, and cloud assets belong strictly to you from day one.", stat: "100% IP" },
         { title: "Global Delivery Network", desc: "State-of-the-art GCC in Jaipur collaborating with hubs in London, Maryland, Melbourne, and Dubai.", stat: "24/7 SLA" }
