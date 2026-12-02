@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
-import { SITE_CONFIG } from "@/lib/constants";
 import { escapeTelegramHtml, sendTelegramMessage } from "@/lib/telegram";
+import {
+  buildFullWebnatixSystemPrompt,
+  findBestOfflineMatch,
+} from "@/lib/webnatixKnowledge";
 
 interface ChatMessage {
   role: "user" | "assistant";
@@ -12,98 +15,112 @@ interface ChatRequestBody {
   pageUrl?: string;
 }
 
-const WEBNATIX_SYSTEM_PROMPT = `You are the official AI Assistant for Webnatix Technologies (https://webnatix.com), a custom software engineering and AI studio headquartered in Bengaluru, Karnataka, India.
-Key Verified Facts:
-- Experience & Scale: 8+ years in business, 60+ dedicated in-house engineers, 1,200+ delivered projects across 11+ global markets (US, UK, Europe, UAE, Australia, Singapore, New Zealand, Malaysia, Canada, Saudi Arabia, India).
-- Core Guarantee: 100% client IP ownership, clean production architecture, SLA-backed post-launch support, and strict mutual NDA protection.
-- Services: Custom Website & Web App Development (Next.js, React, Node.js, Laravel, Python), SaaS Product Engineering, AI & LLM Automation / Chatbots / Agents, Mobile App Development (iOS, Android, React Native, Flutter), Cloud & DevOps (AWS, Azure, GCP, Docker, Kubernetes), UI/UX Design, Dedicated Remote Developers, and E-Commerce / Custom Business Portals.
-- Direct Contact: Email ${SITE_CONFIG.email}, Phone/WhatsApp ${SITE_CONFIG.phone}, Google Calendar booking ${SITE_CONFIG.meetingUrl}, Telegram Bot ${SITE_CONFIG.telegram}.
-Keep responses concise (2-5 short sentences or clean bullet points), helpful, friendly, and conversion-oriented. When the user wants a custom quote, timeline, or callback, encourage them to share their name/email/requirements or click "Send to Team" or book a Google Calendar consultation.`;
+const SYSTEM_PROMPT = buildFullWebnatixSystemPrompt();
 
-/**
- * Built-in zero-cost Webnatix AI knowledge-base engine used when GEMINI_API_KEY
- * is not configured (or if external AI quota is unavailable).
- */
-function buildKnowledgeBaseReply(userText: string): string {
-  const q = userText.toLowerCase();
+const PREFERRED_MODELS = [
+  "gemini-2.5-flash",
+  "gemini-2.5-flash-lite",
+  "gemini-3.5-flash-lite",
+  "gemini-3.8-flash",
+  "gemini-2.0-flash",
+];
 
-  if (/\b(hi|hello|hey|good morning|good afternoon|good evening|namaste)\b/.test(q) && q.length < 40) {
-    return "Hello! 👋 Welcome to Webnatix Technologies. I can help you explore website, SaaS, mobile app, or AI development — estimate timelines, explain how we work, or connect you directly with our Bengaluru engineering team on Telegram. What are you looking to build?";
+let cachedWorkingModel: string | null = null;
+let cachedAt = 0;
+
+/** Pick the fastest free-tier Flash model enabled on this Google AI Studio API key. */
+async function resolveWorkingGeminiModel(apiKey: string): Promise<string[]> {
+  if (process.env.GEMINI_MODEL?.trim()) {
+    return [process.env.GEMINI_MODEL.trim()];
   }
 
-  if (/(price|pricing|cost|budget|quote|estimate|how much|rate)/.test(q)) {
-    return "Project pricing depends on scope and complexity:\n• Business & Marketing Websites: typically 2–4 weeks\n• Custom Web Apps / SaaS MVPs: typically 4–10 weeks\n• AI Automation, Portals & Mobile Apps: scoped after a quick technical discovery\n\nAll engagements include 100% IP ownership and milestone-based billing. Share your email or click 'Send Inquiry to Telegram' below and our architects will send a tailored estimate within 24 hours!";
+  if (cachedWorkingModel && Date.now() - cachedAt < 3600_000) {
+    return [cachedWorkingModel, ...PREFERRED_MODELS.filter((m) => m !== cachedWorkingModel)];
   }
 
-  if (/(website|web app|nextjs|react|ecommerce|shopify|wordpress|portal|dashboard|saas)/.test(q)) {
-    return "Webnatix specializes in high-performance websites, custom portals, dashboards, and scalable SaaS platforms using Next.js, React, Node.js, Python, and modern cloud backends.\n\nWe handle UI/UX, full-stack engineering, payment/CRM integrations, SEO optimization, and deployment. Would you like a free technical roadmap or consultation for your project?";
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`
+    );
+    if (res.ok) {
+      const data = (await res.json()) as {
+        models?: Array<{ name?: string; supportedGenerationMethods?: string[] }>;
+      };
+      const available = (data.models || [])
+        .filter((m) => m.supportedGenerationMethods?.includes("generateContent"))
+        .map((m) => (m.name || "").replace(/^models\//, ""))
+        .filter((name) => name.includes("flash") && !name.includes("image") && !name.includes("tts"));
+
+      const prioritized = [
+        ...PREFERRED_MODELS.filter((m) => available.includes(m)),
+        ...available.filter((m) => !PREFERRED_MODELS.includes(m)),
+      ];
+
+      if (prioritized.length > 0) {
+        return prioritized.slice(0, 3);
+      }
+    }
+  } catch {
+    // Fall back to default ordered candidates
   }
 
-  if (/(ai|bot|chatbot|llm|automation|agent|rag|openai|gemini|telegram)/.test(q)) {
-    return "We build production AI & automation systems — including custom website AI assistants, RAG knowledge bases, workflow automations, voice/chat agents, and Telegram/WhatsApp bots integrated directly with your CRM and databases.\n\nClick 'Send Inquiry to Telegram' below or book a call on our Google Calendar to scope your AI workflow!";
-  }
-
-  if (/(mobile|app|ios|android|flutter|react native)/.test(q)) {
-    return "Our mobile team builds cross-platform iOS and Android apps with React Native & Flutter as well as native backends, real-time notifications, payments, and app store deployment. Tell us a bit about your app idea, or drop your contact details to schedule a scoping call.";
-  }
-
-  if (/(time|timeline|how long|duration|fast|launch|delivery)/.test(q)) {
-    return "Typical delivery timelines at Webnatix:\n• High-converting marketing / corporate website: 2–4 weeks\n• Full-stack SaaS MVP or customer portal: 6–10 weeks\n• Dedicated engineering pod onboarding: within 5–7 business days\n\nShare your target launch date and requirements, and we'll map out sprints within 24 hours.";
-  }
-
-  if (/(contact|call|meeting|schedule|book|phone|whatsapp|email|location|where|office|india|bengaluru|bangalore)/.test(q)) {
-    return `Webnatix Technologies is headquartered in Bengaluru, India, serving clients worldwide.\n• Phone / WhatsApp: ${SITE_CONFIG.phone}\n• Email: ${SITE_CONFIG.email}\n• Book a 30-min Google Calendar Call using the "Book Call" button above, or switch to the "Send Query" tab to message our team directly on Telegram!`;
-  }
-
-  if (/(hire|developer|dedicated|team|staff|career|job)/.test(q)) {
-    return "With 60+ in-house engineers (Next.js, React, Python, AI/ML, Mobile & DevOps), you can either partner with us for turnkey project delivery or hire dedicated engineers with 100% IP ownership. Looking to hire a team for a project or apply for a role on /careers?";
-  }
-
-  return "Thanks for reaching out to Webnatix Technologies! We help businesses build custom websites, SaaS platforms, mobile apps, cloud architectures, and AI chatbots with 100% IP ownership.\n\nTell me more about what you want to build, or use the 'Send Query' tab above to notify our Bengaluru engineering team directly on Telegram for a 24h technical proposal.";
+  return PREFERRED_MODELS.slice(0, 2);
 }
 
 async function generateGeminiReply(messages: ChatMessage[]): Promise<string | null> {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) return null;
 
-  try {
-    const contents = messages.slice(-8).map((m) => ({
-      role: m.role === "assistant" ? "model" : "user",
-      parts: [{ text: m.content }],
-    }));
+  const contents = messages.slice(-10).map((m) => ({
+    role: m.role === "assistant" ? "model" : "user",
+    parts: [{ text: m.content }],
+  }));
 
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: WEBNATIX_SYSTEM_PROMPT }] },
-          contents,
-          generationConfig: {
-            maxOutputTokens: 320,
-            temperature: 0.5,
-          },
-        }),
+  const candidateModels = await resolveWorkingGeminiModel(apiKey);
+
+  for (const model of candidateModels) {
+    try {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+            contents,
+            generationConfig: {
+              maxOutputTokens: 450,
+              temperature: 0.4,
+            },
+          }),
+        }
+      );
+
+      if (!res.ok) continue;
+
+      const data = (await res.json()) as {
+        candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+      };
+      const reply = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+      if (reply) {
+        cachedWorkingModel = model;
+        cachedAt = Date.now();
+        return reply;
       }
-    );
-
-    if (!res.ok) return null;
-    const data = (await res.json()) as {
-      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
-    };
-    const reply = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-    return reply || null;
-  } catch {
-    return null;
+    } catch {
+      continue;
+    }
   }
+
+  return null;
 }
 
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as ChatRequestBody;
     const messages = Array.isArray(body.messages) ? body.messages : [];
-    const lastUserMessage = [...messages].reverse().find((m) => m.role === "user")?.content?.trim() || "";
+    const lastUserMessage =
+      [...messages].reverse().find((m) => m.role === "user")?.content?.trim() || "";
 
     if (!lastUserMessage) {
       return NextResponse.json(
@@ -131,7 +148,8 @@ export async function POST(request: Request) {
       forwardedToTelegram = sent.ok;
     }
 
-    const aiReply = (await generateGeminiReply(messages)) || buildKnowledgeBaseReply(lastUserMessage);
+    const aiReply =
+      (await generateGeminiReply(messages)) || findBestOfflineMatch(lastUserMessage);
 
     return NextResponse.json({
       ok: true,
