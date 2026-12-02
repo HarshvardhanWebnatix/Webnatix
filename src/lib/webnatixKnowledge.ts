@@ -117,7 +117,7 @@ COMPANY FACTS & METRICS:
 - Track Record: ${statsLine}
 - Core Promises: 100% Client IP & source code ownership from day one, strict mutual NDA protection, fixed-scope or dedicated pod engagement models, agile bi-weekly sprint delivery, 24h consultation turnaround.
 - Site Navigation Routes: Services (/services), Case Studies (/work), About Us (/about), Process (/process), Industries (/industries), Technologies (/technologies), Careers (/careers — all India roles), Contact (/contact).
-- Direct Channels: Email ${SITE_CONFIG.email} | Phone/WhatsApp ${SITE_CONFIG.phone} | Book Meeting: ${SITE_CONFIG.meetingUrl} | Telegram Bot: ${SITE_CONFIG.telegram}
+- Direct Channels: Email ${SITE_CONFIG.email} | Phone/WhatsApp ${SITE_CONFIG.phone} | Book Meeting: ${SITE_CONFIG.meetingUrl}
 
 CORE SERVICES (${SERVICES.length} pillars):
 ${servicesList}
@@ -130,8 +130,9 @@ ${reviewsLine}
 
 INSTRUCTIONS:
 - Answer any user question accurately, thoroughly, and concisely using ONLY the Webnatix facts above (do not invent unverified office addresses, certifications, or prices).
+- Act natively as Webnatix Technologies' own official AI Assistant. NEVER mention Telegram, internal bots, or backend notification tools to visitors.
 - For pricing questions: explain that Webnatix quotes custom milestone pricing or dedicated team rates after scoping requirements (typically 2–4 weeks for websites, 6–10 weeks for SaaS/MVPs), with 100% IP ownership included.
-- Encourage visitors looking for quotes, demos, or architecture calls to book via the Google Calendar link (${SITE_CONFIG.meetingUrl}), switch to the "Send Query" tab to notify our Bengaluru team on Telegram instantly, or leave their email/phone right here in chat.`;
+- Encourage visitors looking for quotes, demos, or architecture calls to book via the Google Calendar link (${SITE_CONFIG.meetingUrl}), switch to the "Send Query" tab to submit their project brief, email ${SITE_CONFIG.email}, or leave their email/phone right here in chat.`;
 }
 
 const STOP_WORDS = new Set([
@@ -146,7 +147,7 @@ export function findBestOfflineMatch(userQuery: string): string {
   const docs = getWebnatixKnowledgeDocs();
 
   if (/\b(hi|hello|hey|good morning|good afternoon|good evening|namaste)\b/.test(q) && q.length < 35) {
-    return `Hello! 👋 Welcome to ${SITE_CONFIG.name}. I know all of our services across custom websites, SaaS, AI & ML, mobile apps, cloud, CRM (Salesforce/Zoho/HubSpot), e-commerce, and industry solutions.\n\nAsk me anything about what we build, or share your email/requirements to notify our Bengaluru engineering team on Telegram!`;
+    return `Hello! 👋 Welcome to ${SITE_CONFIG.name}. I can help with all of our services across custom websites, SaaS, AI & ML, mobile apps, cloud, CRM (Salesforce/Zoho/HubSpot), e-commerce, and industry solutions.\n\nAsk me anything about what we build, or switch to the "Send Query" tab to share your requirements with our Bengaluru engineering team!`;
   }
 
   if (/(about us|who are you|about webnatix|office|location|bengaluru|bangalore|india|team size|how old|years)/.test(q)) {
@@ -154,15 +155,15 @@ export function findBestOfflineMatch(userQuery: string): string {
   }
 
   if (/(price|pricing|cost|budget|quote|estimate|how much|rate|timeline|how long)/.test(q)) {
-    return "Project timelines & pricing at Webnatix are milestone-based and tailored to your scope:\n• Marketing / Business Websites: typically 2–4 weeks\n• Custom Web Apps / SaaS MVPs: typically 6–10 weeks\n• Dedicated Engineering Pods: onboarded in 5–7 business days with 100% IP ownership.\n\nShare your requirements in the 'Send Query' tab and we'll send a custom estimate on Telegram/email within 24 hours!";
+    return "Project timelines & pricing at Webnatix are milestone-based and tailored to your scope:\n• Marketing / Business Websites: typically 2–4 weeks\n• Custom Web Apps / SaaS MVPs: typically 6–10 weeks\n• Dedicated Engineering Pods: onboarded in 5–7 business days with 100% IP ownership.\n\nShare your requirements in the 'Send Query' tab and our team will send a tailored estimate within 24 hours!";
   }
 
   if (/(contact|call|meeting|schedule|book|phone|whatsapp|email|reach)/.test(q)) {
-    return `Reach ${SITE_CONFIG.name} anytime via /contact:\n• Email: ${SITE_CONFIG.email}\n• Phone / WhatsApp: ${SITE_CONFIG.phone}\n• Book a 30-min Google Calendar Call: ${SITE_CONFIG.meetingUrl}\n• Telegram Bot: ${SITE_CONFIG.telegram}`;
+    return `Reach ${SITE_CONFIG.name} anytime via /contact:\n• Email: ${SITE_CONFIG.email}\n• Phone / WhatsApp: ${SITE_CONFIG.phone}\n• Book a 30-min Google Calendar Call: ${SITE_CONFIG.meetingUrl}`;
   }
 
   if (/(game|gaming|windows software|desktop software|unity|unreal)/.test(q)) {
-    return `Webnatix builds custom software, gaming platforms (/casino-game-development, /sportsbook-platform), and cross-platform/desktop applications tailored to your exact specs.\n\nSwitch to the "Send Query" tab to send your Windows gaming software requirements directly to our Bengaluru engineering team on Telegram, or book a call at ${SITE_CONFIG.meetingUrl}.`;
+    return `Webnatix builds custom software, gaming platforms (/casino-game-development, /sportsbook-platform), and cross-platform/desktop applications tailored to your exact specs.\n\nSwitch to the "Send Query" tab to share your Windows gaming software requirements with our Bengaluru engineering team, or book a call at ${SITE_CONFIG.meetingUrl}.`;
   }
 
   const tokens = q
@@ -188,8 +189,8 @@ export function findBestOfflineMatch(userQuery: string): string {
   }
 
   if (bestDoc && bestScore >= 4) {
-    return `${bestDoc.title} (${bestDoc.urlPath})\n${bestDoc.summary}\n\nWant a tailored scope or estimate? Switch to the "Send Query" tab to reach our Bengaluru team directly on Telegram, or book a call at ${SITE_CONFIG.meetingUrl}.`;
+    return `${bestDoc.title} (${bestDoc.urlPath})\n${bestDoc.summary}\n\nWant a tailored scope or estimate? Switch to the "Send Query" tab to connect with our Bengaluru team, or book a call at ${SITE_CONFIG.meetingUrl}.`;
   }
 
-  return `${SITE_CONFIG.name} delivers Custom Software, Websites (Next.js, React, WordPress, Shopify), SaaS Platforms, Mobile Apps (iOS, Android, React Native, Flutter), AI & Automation, Cloud/DevOps, Data Analytics, and CRM Solutions from Bengaluru, India.\n\nKey pages: /about · /services · /industries · /technologies · /work · /careers · /contact\nTell me specifically what you want to build (or share your email/phone here to alert our team on Telegram).`;
+  return `${SITE_CONFIG.name} delivers Custom Software, Websites (Next.js, React, WordPress, Shopify), SaaS Platforms, Mobile Apps (iOS, Android, React Native, Flutter), AI & Automation, Cloud/DevOps, Data Analytics, and CRM Solutions from Bengaluru, India.\n\nKey pages: /about · /services · /industries · /technologies · /work · /careers · /contact\nTell me specifically what you want to build (or share your email/phone here to request a consultation).`;
 }

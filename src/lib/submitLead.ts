@@ -34,7 +34,9 @@ export async function submitLead(payload: SubmitLeadPayload): Promise<SubmitLead
     if (!response.ok || !data.ok) {
       return {
         ok: false,
-        error: data.error || "Unable to submit your request right now. Please try WhatsApp or Telegram.",
+        error:
+          data.error ||
+          "Unable to submit your request right now. Please email info@webnatix.com or reach us on WhatsApp.",
       };
     }
 
@@ -42,7 +44,7 @@ export async function submitLead(payload: SubmitLeadPayload): Promise<SubmitLead
   } catch {
     return {
       ok: false,
-      error: "Network error while sending. Please try again or reach us on Telegram.",
+      error: "Network error while sending. Please try again or email info@webnatix.com.",
     };
   }
 }

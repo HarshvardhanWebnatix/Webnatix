@@ -12,6 +12,7 @@ import {
   Loader2,
   Bot,
   User,
+  MessageCircle,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/constants";
 import { PhoneInput } from "@/components/ui/CountryCodeSelect";
@@ -87,7 +88,7 @@ const INITIAL_MESSAGES: ChatMessage[] = [
   {
     role: "assistant",
     content:
-      "Hi! I'm Webnatix AI Assistant. Ask me about websites, SaaS, mobile apps, AI automation, or timelines — or switch to 'Send Query' to message our team directly on Telegram.",
+      "Hi! I'm Webnatix AI Assistant. Ask me about websites, SaaS, mobile apps, AI engineering, or timelines — or switch to 'Send Query' to connect directly with our Bengaluru team.",
   },
 ];
 
@@ -149,7 +150,7 @@ export function TelegramChatWidget() {
 
       const replyText =
         data.reply ||
-        "Thanks for your message! Use the 'Send Query' tab above or open Telegram to reach our engineering team directly.";
+        "Thanks for your message! Switch to the 'Send Query' tab above or book a call to connect with our engineering team directly.";
 
       setMessages((prev) => [
         ...prev,
@@ -164,7 +165,7 @@ export function TelegramChatWidget() {
         ...prev,
         {
           role: "assistant",
-          content: `Connection interrupted. You can message us directly on Telegram (${SITE_CONFIG.telegram}) or email ${SITE_CONFIG.email}.`,
+          content: `Connection interrupted. You can email ${SITE_CONFIG.email} or call/WhatsApp ${SITE_CONFIG.phone}.`,
         },
       ]);
     } finally {
@@ -184,7 +185,7 @@ export function TelegramChatWidget() {
     setIsSendingLead(true);
 
     const result = await submitLead({
-      source: "Floating AI & Telegram Widget",
+      source: "Floating AI Assistant Widget",
       name: leadForm.name,
       email: leadForm.email,
       countryCode: leadForm.countryCode,
@@ -195,7 +196,9 @@ export function TelegramChatWidget() {
 
     setIsSendingLead(false);
     if (!result.ok) {
-      setLeadError(result.error || "Could not send message. Please try Telegram directly.");
+      setLeadError(
+        result.error || `Could not send message. Please try WhatsApp (${SITE_CONFIG.phone}) or email ${SITE_CONFIG.email}.`
+      );
       return;
     }
 
@@ -222,11 +225,11 @@ export function TelegramChatWidget() {
                   </div>
                   <div>
                     <div className="text-xs font-extrabold tracking-tight flex items-center gap-1.5">
-                      <span>Webnatix AI &amp; Telegram</span>
+                      <span>Webnatix AI Assistant</span>
                       <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                     </div>
                     <div className="text-[10px] text-sky-200/90">
-                      Instant AI answers · Live Telegram delivery
+                      Custom Engineering &amp; Project Scoping
                     </div>
                   </div>
                 </div>
@@ -278,13 +281,13 @@ export function TelegramChatWidget() {
                     <span>Book Call</span>
                   </a>
                   <a
-                    href={SITE_CONFIG.telegram}
+                    href={SITE_CONFIG.whatsapp}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 rounded-md bg-[#229ED9]/30 hover:bg-[#229ED9]/50 border border-sky-300/30 px-2 py-1 text-white transition-colors"
+                    className="inline-flex items-center gap-1 rounded-md bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-300/30 px-2 py-1 text-white transition-colors"
                   >
-                    <Send size={11} />
-                    <span>@Webnatx_bot</span>
+                    <MessageCircle size={11} className="text-emerald-300" />
+                    <span>WhatsApp</span>
                   </a>
                 </div>
               </div>
@@ -321,7 +324,7 @@ export function TelegramChatWidget() {
                         {msg.forwardedToTelegram && (
                           <div className="mt-2 pt-1.5 border-t border-slate-100 flex items-center gap-1 text-[10px] font-semibold text-emerald-600">
                             <Check size={11} />
-                            <span>Contact details shared with Webnatix team on Telegram</span>
+                            <span>Shared with Webnatix engineering team</span>
                           </div>
                         )}
                       </div>
@@ -378,7 +381,7 @@ export function TelegramChatWidget() {
                   </button>
                 </form>
 
-                {/* Bottom nudge to Telegram */}
+                {/* Bottom nudge to Direct Inquiry */}
                 <div className="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-500 shrink-0">
                   <span>Need a custom proposal?</span>
                   <button
@@ -386,7 +389,7 @@ export function TelegramChatWidget() {
                     onClick={() => setActiveTab("lead")}
                     className="font-bold text-[#0066cc] hover:underline cursor-pointer"
                   >
-                    Send Inquiry to Telegram →
+                    Send Project Query →
                   </button>
                 </div>
               </>
@@ -405,13 +408,13 @@ export function TelegramChatWidget() {
                     </p>
                     <div className="flex flex-col gap-2 pt-2">
                       <a
-                        href={SITE_CONFIG.telegram}
+                        href={SITE_CONFIG.meetingUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#229ED9] hover:bg-[#1b8bbf] px-4 py-2 text-xs font-bold text-white transition-colors"
+                        className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0066cc] hover:bg-[#0052a3] px-4 py-2 text-xs font-bold text-white transition-colors"
                       >
-                        <Send size={13} />
-                        <span>Continue Chat on Telegram Bot</span>
+                        <Calendar size={13} />
+                        <span>Schedule a Consultation Call</span>
                         <ExternalLink size={12} />
                       </a>
                       <button
@@ -435,7 +438,7 @@ export function TelegramChatWidget() {
                 ) : (
                   <form onSubmit={handleLeadSubmit} className="space-y-3">
                     <p className="text-[11px] text-slate-600">
-                      Submit your project brief below — it goes straight to our Bengaluru team (info@webnatix.com &amp; Telegram) for a fast reply.
+                      Submit your project brief below — our Bengaluru engineering team receives it immediately and replies within 24 hours.
                     </p>
 
                     {leadError && (

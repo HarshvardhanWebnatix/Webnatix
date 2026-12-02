@@ -120,9 +120,7 @@ export async function POST(request: Request) {
         {
           ok: false,
           error:
-            telegramResult.error ||
-            emailResult.error ||
-            "No notification channel is configured yet.",
+            "Unable to deliver your inquiry right now. Please email info@webnatix.com or message us on WhatsApp.",
         },
         { status: 502 }
       );
