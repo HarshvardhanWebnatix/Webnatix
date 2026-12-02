@@ -12,9 +12,8 @@ export const SITE_CONFIG = {
   meetingUrl: "https://calendar.app.google/zCRSfy5tpmfT392P6",
   address: "Bengaluru, Karnataka, India · Global Delivery Studio",
   social: {
-    twitter: "https://twitter.com/webnatix",
-    linkedin: "https://linkedin.com/company/webnatix",
-    github: "https://github.com/webnatix",
+    instagram: "https://www.instagram.com/webnatix/",
+    linkedin: "https://www.linkedin.com/company/webnatixtechnologies/",
   },
 };
 
