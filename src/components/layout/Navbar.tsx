@@ -179,6 +179,7 @@ export const HEADER_NAV_DATA = [
       },
     ],
   },
+  /*
   {
     key: "resources",
     label: "Industry Insights",
@@ -193,6 +194,7 @@ export const HEADER_NAV_DATA = [
       { label: "Guides & Developer Resources", href: "/resources/guides" },
     ],
   },
+  */
   {
     key: "company",
     label: "Company",
@@ -1223,8 +1225,8 @@ export function Navbar() {
                 </div>
               )}
 
-              {/* ═══════════════ DROPDOWN: INDUSTRY INSIGHTS ═══════════════ */}
-              {activeMenu === "resources" && (
+              {/* ═══════════════ DROPDOWN: INDUSTRY INSIGHTS (Hidden for now) ═══════════════ */}
+              {/* activeMenu === "resources" && (
                 <div className="space-y-6 max-w-4xl mx-auto">
                   <div className="flex items-center justify-between border-b border-gray-100 pb-3">
                     <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#0066cc]">
@@ -1264,7 +1266,7 @@ export function Navbar() {
                     ))}
                   </div>
                 </div>
-              )}
+              ) */}
 
               {/* ═══════════════ DROPDOWN: COMPANY ═══════════════ */}
               {activeMenu === "company" && (
