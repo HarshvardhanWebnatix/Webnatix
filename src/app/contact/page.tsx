@@ -566,71 +566,7 @@ export default function ContactUsPage() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────────
-          3. GLOBAL PRESENCE: Development & Client Hubs
-      ───────────────────────────────────────────────────────────── */}
-      <section className="py-24 relative overflow-hidden bg-white border-b border-slate-200/80">
-        <div className="relative mx-auto max-w-[1780px] px-4 sm:px-8 lg:px-12 xl:px-16 text-center">
-          
-          <div className="max-w-3xl mx-auto mb-14 space-y-2">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0066cc] block">
-              GLOBAL PRESENCE
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-              Our Development &amp; Client Hubs
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-            
-            {/* Card 1: India HQ */}
-            <div className="p-7 rounded-3xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-[#0066cc]/40 hover:shadow-xl transition-all">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#0066cc] bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200/60">
-                PRIMARY DEVELOPMENT CENTER
-              </span>
-              <h3 className="text-xl font-black text-slate-900 mt-4">
-                India Tech Headquarters
-              </h3>
-              <div className="text-xs font-bold text-slate-500 mt-0.5">Bengaluru, Karnataka</div>
-              <p className="text-xs text-slate-600 leading-relaxed mt-3">
-                WebNatix Technologies, Bellandur Tech Corridor, Bengaluru, Karnataka, India
-              </p>
-            </div>
-
-            {/* Card 2: North America */}
-            <div className="p-7 rounded-3xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-[#0066cc]/40 hover:shadow-xl transition-all">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#0066cc] bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200/60">
-                CLIENT RELATIONS
-              </span>
-              <h3 className="text-xl font-black text-slate-900 mt-4">
-                North America Desk
-              </h3>
-              <div className="text-xs font-bold text-slate-500 mt-0.5">Delaware / New York / Maryland</div>
-              <p className="text-xs text-slate-600 leading-relaxed mt-3">
-                Enterprise Client Services &amp; Strategic Consulting, East Coast Technology Corridor, USA
-              </p>
-            </div>
-
-            {/* Card 3: UK & EU */}
-            <div className="p-7 rounded-3xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-[#0066cc]/40 hover:shadow-xl transition-all">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#0066cc] bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200/60">
-                EU OPERATIONS
-              </span>
-              <h3 className="text-xl font-black text-slate-900 mt-4">
-                UK &amp; European Union
-              </h3>
-              <div className="text-xs font-bold text-slate-500 mt-0.5">London &amp; Tech Hubs</div>
-              <p className="text-xs text-slate-600 leading-relaxed mt-3">
-                Regional Business Support &amp; Agile Ingestion, Central London, United Kingdom
-              </p>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────────
-          4. VISIT OUR TECH HEADQUARTERS & GOOGLE MAPS EMBED
+          3. VISIT OUR TECH HEADQUARTERS & GOOGLE MAPS EMBED
       ───────────────────────────────────────────────────────────── */}
       <section className="py-24 relative overflow-hidden bg-[#FAFAF9] border-b border-slate-200/80">
         <div className="relative mx-auto max-w-[1780px] px-4 sm:px-8 lg:px-12 xl:px-16">

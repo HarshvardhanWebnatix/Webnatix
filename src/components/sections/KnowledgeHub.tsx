@@ -83,9 +83,9 @@ const KNOWLEDGE_TABS: HubTab[] = [
       {
         id: "n2",
         date: "OCT 16, 2024",
-        title: "Global Capability Centre Expansion in Jaipur",
+        title: "India Engineering Center Expansion in Bengaluru",
         description:
-          "Unveiling our upgraded state-of-the-art tech campus housing 60+ full-time engineers and specialized AI innovation labs.",
+          "Unveiling our upgraded engineering studio in Bengaluru housing 60+ full-time engineers and specialized AI innovation labs.",
         href: "/about",
       },
       {

@@ -43,13 +43,13 @@ const footerSections = [
     ],
   },
   {
-    title: "Global Hubs",
+    title: "Company & HQ",
     links: [
-      { label: "United Kingdom (Brighton/London)", href: "/contact" },
-      { label: "United States (Maryland/Texas)", href: "/contact" },
-      { label: "Australia (Melbourne/Sydney)", href: "/contact" },
-      { label: "UAE (Dubai Silicon Oasis)", href: "/contact" },
-      { label: "India (Global Capability Center)", href: "/contact" },
+      { label: "About Webnatix", href: "/about" },
+      { label: "Our Agile Process", href: "/process" },
+      { label: "Featured Work", href: "/work" },
+      { label: "Careers (India / Remote)", href: "/careers" },
+      { label: "India HQ (Bengaluru)", href: "/contact" },
     ],
   },
   {

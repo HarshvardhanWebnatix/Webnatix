@@ -41,8 +41,8 @@ const highlights = [
   },
   {
     icon: Globe2,
-    title: "Global Hubs",
-    sub: "UK, US, AU, UAE & India",
+    title: "India Tech HQ",
+    sub: "Serving Clients Worldwide",
   },
 ];
 

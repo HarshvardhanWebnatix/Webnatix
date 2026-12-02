@@ -45,9 +45,9 @@ const RESOURCES = [
   },
   {
     type: "news",
-    title: "Global Capability Centre (GCC) Expansion in Jaipur",
+    title: "India Engineering Center Expansion in Bengaluru",
     date: "OCT 16, 2024",
-    desc: "Unveiling our upgraded tech campus housing 60+ full-time engineers and specialized AI innovation labs.",
+    desc: "Unveiling our upgraded Bengaluru engineering studio housing 60+ full-time engineers and specialized AI innovation labs.",
     href: "/about",
   },
 ];

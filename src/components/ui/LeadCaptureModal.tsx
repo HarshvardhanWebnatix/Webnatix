@@ -216,7 +216,7 @@ export function LeadCaptureModal() {
                       </a>
                       <div className="flex items-start gap-1.5 text-gray-500">
                         <MapPin size={12} className="text-[#0066cc] shrink-0 mt-0.5" />
-                        <span className="leading-tight text-[10px]">US · APAC · Europe Global Studio</span>
+                        <span className="leading-tight text-[10px]">Bengaluru, India · Global Delivery</span>
                       </div>
                     </div>
                   </div>

@@ -22,7 +22,7 @@ export const NAV_LINKS = [
   { label: "Services", href: "/services" },
   { label: "Case Studies", href: "/work" },
   { label: "About Us", href: "/about" },
-  { label: "Global Capability Center", href: "/about#global" },
+  { label: "India HQ", href: "/about#global" },
   { label: "Technologies", href: "/technologies" },
   { label: "Contact", href: "/contact" },
 ];

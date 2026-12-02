@@ -230,7 +230,7 @@ for (const file of rawFiles) {
         { title: "8+ Years of Proven Excellence", desc: "Founded in 2018, successfully delivering over 27,000 projects worldwide.", stat: "1200+ Projects" },
         { title: "60+ In-House Engineers", desc: "No unvetted third-party outsourcing. Dedicated full-time certified technical experts.", stat: "60+ Team" },
         { title: "100% IP & Code Ownership", desc: "All source code, repositories, and cloud assets belong strictly to you from day one.", stat: "100% IP" },
-        { title: "Global Delivery Network", desc: "State-of-the-art GCC in Jaipur collaborating with hubs in London, Maryland, Melbourne, and Dubai.", stat: "24/7 SLA" }
+        { title: "India Engineering Hub", desc: "Dedicated engineering center in Bengaluru, India collaborating seamlessly with clients worldwide.", stat: "24/7 SLA" }
       ]
     },
     faqs: [

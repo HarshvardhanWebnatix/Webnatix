@@ -37,10 +37,10 @@ const TIMELINE_MILESTONES = [
   },
   {
     year: "2019",
-    title: "UK Hub & European Expansion",
-    desc: "Expanded client engagement into Europe and the UK, serving fast-growing digital startups, retail, and logistics enterprises.",
+    title: "International Client Expansion",
+    desc: "Expanded direct remote delivery from India to serve growing startups, SaaS, retail, and logistics enterprises across Europe and the UK.",
     badge: "Global Growth",
-    stats: "European Advisory Established",
+    stats: "International Client Delivery",
   },
   {
     year: "2020",
@@ -51,78 +51,38 @@ const TIMELINE_MILESTONES = [
   },
   {
     year: "2022",
-    title: "GCC Campus & Full-Stack Expansion",
-    desc: "Scaled our Global Capability Centre into a dedicated multi-disciplinary engineering team of full-time technical specialists.",
+    title: "India Engineering Hub & Full-Stack Expansion",
+    desc: "Scaled our India engineering studio into a dedicated multi-disciplinary team of full-time technical specialists.",
     badge: "Quality Maturity",
     stats: "Full-Stack & Cloud Pods",
   },
   {
     year: "2023",
-    title: "North America & APAC Delivery Hubs",
-    desc: "Expanded client service hubs across the US and Australia with 24/7 follow-the-sun technical support.",
-    badge: "Global Scale",
-    stats: "5 International Hubs",
+    title: "Multi-Timezone Client Operations",
+    desc: "Expanded remote engineering support for clients across Europe, APAC, North America, and the Middle East from our India headquarters.",
+    badge: "Global Reach",
+    stats: "11+ Countries Served",
   },
   {
     year: "2024-2026",
     title: "Enterprise AI & Cloud Transformation",
-    desc: "Grew to 60+ in-house engineers and expanded globally. Scaled production-grade Generative AI, RAG pipelines, and autonomous agent workflows.",
+    desc: "Grew to 60+ in-house engineers in India serving clients globally. Scaled production-grade Generative AI, RAG pipelines, and autonomous agent workflows.",
     badge: "AI Frontier",
     stats: "60+ Engineers · 8+ Years",
   },
 ];
 
-// ── Global Hubs Data ──
+// ── India HQ Data ──
 const GLOBAL_HUBS = [
   {
-    id: "uk",
-    city: "London",
-    country: "United Kingdom",
-    role: "European Headquarters & Strategy",
-    address: "Central London Tech Corridor, UK",
-    badge: "Client Hub",
-    timezone: "GMT / BST (UTC+1)",
-    focus: "Strategic Architecture, Financial Tech & Advisory",
-  },
-  {
-    id: "us",
-    city: "Maryland",
-    country: "United States",
-    role: "North American Regional Office",
-    address: "Bethesda / Greater Washington Area, MD",
-    badge: "Client Hub",
-    timezone: "EST / EDT (UTC-5)",
-    focus: "Enterprise Cloud, Healthcare & GovTech",
-  },
-  {
-    id: "au",
-    city: "Melbourne",
-    country: "Australia",
-    role: "APAC Regional Headquarters",
-    address: "Collins Street Financial Precinct, Melbourne",
-    badge: "Client Hub",
-    timezone: "AEST / AEDT (UTC+10)",
-    focus: "Fintech, Logistics & Omnichannel Commerce",
-  },
-  {
-    id: "uae",
-    city: "Dubai",
-    country: "United Arab Emirates",
-    role: "Middle East Technology Center",
-    address: "Dubai Internet City, UAE",
-    badge: "Client Hub",
-    timezone: "GST (UTC+4)",
-    focus: "High-Throughput Digital Platforms & Smart Cities",
-  },
-  {
-    id: "gcc",
-    city: "Jaipur",
+    id: "india",
+    city: "Bengaluru",
     country: "India",
-    role: "Global Capability Centre (GCC Campus)",
-    address: "Webnatix Technology Park, Jaipur",
+    role: "Main Engineering Headquarters",
+    address: "WebNatix Technologies, Bengaluru, Karnataka, India",
     badge: "60+ In-House Engineers",
-    timezone: "IST (UTC+5:30)",
-    focus: "Full-Lifecycle Engineering, AI R&D & 24/7 NOC",
+    timezone: "IST (UTC+5:30) · Global Timezone Overlap",
+    focus: "Full-Lifecycle Web, Mobile, Cloud, DevOps & AI Engineering",
   },
 ];
 
@@ -171,9 +131,9 @@ const LEADERSHIP_PROFILES = [
   },
   {
     name: "James Thornton",
-    role: "VP of Global Solutions (UK & Europe)",
+    role: "VP of Global Client Solutions",
     experience: "12+ Years Enterprise IT",
-    bio: "Directs client advisory and strategic enterprise accounts across London, Frankfurt, and Zurich with deep focus on financial systems.",
+    bio: "Directs client advisory and strategic enterprise engagements for international clients across Europe, APAC, and North America from our India hub.",
     badge: "Advisory & Strategy",
   },
   {
@@ -194,7 +154,7 @@ const LEADERSHIP_PROFILES = [
 
 export default function AboutPage() {
   const [selectedMilestone, setSelectedMilestone] = useState(TIMELINE_MILESTONES[TIMELINE_MILESTONES.length - 1]);
-  const [selectedHub, setSelectedHub] = useState(GLOBAL_HUBS[4]); // Default to GCC Campus
+  const [selectedHub, setSelectedHub] = useState(GLOBAL_HUBS[0]); // India HQ
 
   return (
     <div className="bg-[#FAFAF9] min-h-screen text-slate-800">
@@ -289,8 +249,8 @@ export default function AboutPage() {
                 {/* Overlay Badge */}
                 <div className="p-5 bg-gradient-to-r from-slate-900 to-[#0a192f] text-white flex items-center justify-between">
                   <div>
-                    <div className="text-xs font-bold text-cyan-300">Global Capability Centre (GCC)</div>
-                    <div className="text-[11px] text-slate-400 mt-0.5">Jaipur · London · Maryland · Melbourne · Dubai</div>
+                    <div className="text-xs font-bold text-cyan-300">WebNatix India Headquarters</div>
+                    <div className="text-[11px] text-slate-400 mt-0.5">Bengaluru, Karnataka, India · Serving Clients Globally</div>
                   </div>
                   <span className="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-[10px] font-extrabold uppercase border border-cyan-500/30">
                     ISO 27001
@@ -373,7 +333,7 @@ export default function AboutPage() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────────
-          3. GLOBAL CAPABILITY CENTRE (GCC) & INTERNATIONAL HUBS
+          3. INDIA ENGINEERING HEADQUARTERS
       ───────────────────────────────────────────────────────────── */}
       <section id="global" className="py-24 relative overflow-hidden bg-[#FAFAF9] border-b border-slate-200/80">
         <div className="relative mx-auto max-w-[1780px] px-4 sm:px-8 lg:px-12 xl:px-16">
@@ -381,54 +341,17 @@ export default function AboutPage() {
           <div className="max-w-3xl mx-auto text-center mb-16 space-y-3">
             <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-xs font-bold text-[#0066cc]">
               <Globe2 size={13} />
-              <span>GLOBAL FOOTPRINT &amp; GCC CAMPUS</span>
+              <span>INDIA ENGINEERING HEADQUARTERS</span>
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-black tracking-tight text-slate-900">
-              Local Strategy, Global Engineering Muscle
+              Engineered in India, Built for the World
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              Client engagement teams in London, Maryland, Melbourne, and Dubai work seamlessly with our 60+ engineer Global Capability Centre in Jaipur.
+              Our 60+ in-house engineers operate directly from our headquarters in Bengaluru, India, collaborating seamlessly with clients worldwide.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-            {/* Hub Selectors */}
-            <div className="lg:col-span-5 space-y-3">
-              {GLOBAL_HUBS.map((hub) => {
-                const isSelected = selectedHub.id === hub.id;
-                return (
-                  <div
-                    key={hub.id}
-                    onClick={() => setSelectedHub(hub)}
-                    className={`p-4 rounded-2xl border transition-all cursor-pointer ${isSelected
-                        ? "bg-white border-[#0066cc] shadow-md shadow-blue-500/10 scale-[1.02]"
-                        : "bg-white/60 border-slate-200 hover:bg-white hover:border-slate-300"
-                      }`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs ${isSelected ? "bg-[#0066cc] text-white" : "bg-slate-100 text-slate-700"
-                          }`}>
-                          <MapPin size={15} />
-                        </div>
-                        <div>
-                          <div className="text-sm font-bold text-slate-900">{hub.city}, {hub.country}</div>
-                          <div className="text-xs text-slate-500">{hub.role}</div>
-                        </div>
-                      </div>
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${isSelected ? "bg-blue-50 text-[#0066cc]" : "bg-slate-100 text-slate-500"
-                        }`}>
-                        {hub.badge}
-                      </span>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Selected Hub Detail Card */}
-            <div className="lg:col-span-7">
+          <div className="max-w-4xl mx-auto">
               <motion.div
                 key={selectedHub.id}
                 initial={{ opacity: 0, scale: 0.98 }}
@@ -439,7 +362,7 @@ export default function AboutPage() {
                 <div className="flex items-center justify-between pb-4 border-b border-slate-100">
                   <div>
                     <span className="text-xs font-bold text-[#0066cc] uppercase tracking-wider">
-                      Regional Node Overview
+                      Primary Headquarters
                     </span>
                     <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
                       {selectedHub.city}, {selectedHub.country}
@@ -472,22 +395,20 @@ export default function AboutPage() {
                     href="/contact"
                     className="px-6 py-2.5 rounded-full bg-[#0066cc] hover:bg-[#0052a3] text-white text-xs font-bold transition-all shadow-md shadow-blue-500/20"
                   >
-                    Contact This Hub
+                    Contact India HQ
                   </Link>
                   <a
                     href={`tel:${SITE_CONFIG.phone}`}
                     className="px-6 py-2.5 rounded-full border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold transition-all flex items-center gap-1.5"
                   >
                     <PhoneCall size={13} className="text-[#0066cc]" />
-                    <span>Call Regional Advisor</span>
+                    <span>Call Engineering Desk</span>
                   </a>
                 </div>
               </motion.div>
             </div>
 
           </div>
-
-        </div>
       </section>
 
       {/* ─────────────────────────────────────────────────────────────

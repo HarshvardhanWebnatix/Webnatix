@@ -63,9 +63,9 @@ const WHY_CHOOSE_TABS: WhyChooseTab[] = [
       },
       {
         id: "p4",
-        title: "Global Capability Centre (GCC)",
+        title: "India Engineering Headquarters",
         description:
-          "State-of-the-art tech campus in Jaipur working seamlessly alongside client-facing hubs in London, Maryland, Melbourne, and Dubai.",
+          "Dedicated in-house engineering center in Bengaluru, India collaborating seamlessly with client teams across international timezones.",
       },
       {
         id: "p5",

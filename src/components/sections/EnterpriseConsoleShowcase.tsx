@@ -118,7 +118,7 @@ export function EnterpriseConsoleShowcase() {
                 {
                   icon: Activity,
                   title: "24/7 Global Observability",
-                  desc: "Continuous proactive telemetry across UK, US, Australia, UAE, and India delivery centres.",
+                  desc: "Continuous proactive telemetry and dedicated engineering support from our India headquarters for clients worldwide.",
                 },
               ].map((item, idx) => {
                 const Icon = item.icon;

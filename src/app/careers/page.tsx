@@ -42,8 +42,8 @@ const PERKS = [
   },
   {
     icon: Globe2,
-    title: "Global Mobility & 5 Hubs",
-    desc: "Opportunity to collaborate across client hubs in London, Maryland, Melbourne, Dubai, and our 60+ engineer tech campus in Jaipur.",
+    title: "India HQ & Remote Collaboration",
+    desc: "Collaborate from our Bengaluru engineering headquarters or work remotely with international client teams across global timezones.",
   },
   {
     icon: Heart,
@@ -81,7 +81,7 @@ const OPEN_POSITIONS: JobPosition[] = [
     title: "Staff AI & Machine Learning Engineer",
     department: "ai",
     departmentName: "AI & Machine Learning",
-    location: "London, UK / Hybrid",
+    location: "Bengaluru, India / Hybrid",
     type: "Full-Time",
     experience: "5+ Years Experience",
     skills: ["PyTorch", "LangChain", "Vector DBs", "RAG Pipelines", "MLflow"],
@@ -92,7 +92,7 @@ const OPEN_POSITIONS: JobPosition[] = [
     title: "Principal Cloud Architect (Kubernetes / AWS)",
     department: "cloud",
     departmentName: "Cloud & DevOps",
-    location: "Jaipur GCC / Hybrid",
+    location: "Bengaluru, India / Hybrid",
     type: "Full-Time",
     experience: "7+ Years Experience",
     skills: ["Kubernetes", "AWS / GCP", "Terraform", "Istio", "CI/CD"],
@@ -103,7 +103,7 @@ const OPEN_POSITIONS: JobPosition[] = [
     title: "Lead Full-Stack Engineer (Next.js & Go)",
     department: "fullstack",
     departmentName: "Full-Stack Engineering",
-    location: "Remote / London / Jaipur",
+    location: "Bengaluru, India / Remote",
     type: "Full-Time",
     experience: "4+ Years Experience",
     skills: ["Next.js", "React", "Go / Node.js", "PostgreSQL", "Docker"],
@@ -114,7 +114,7 @@ const OPEN_POSITIONS: JobPosition[] = [
     title: "Senior Cross-Platform Mobile Engineer (React Native & Flutter)",
     department: "mobile",
     departmentName: "Mobile Engineering",
-    location: "Jaipur GCC / Remote",
+    location: "Bengaluru, India / Remote",
     type: "Full-Time",
     experience: "4+ Years Experience",
     skills: ["React Native", "Flutter", "Swift / Kotlin", "Biometrics", "Offline Sync"],
@@ -125,7 +125,7 @@ const OPEN_POSITIONS: JobPosition[] = [
     title: "Senior UI/UX Design System Specialist",
     department: "design",
     departmentName: "UI/UX & Product Design",
-    location: "Dubai / Remote",
+    location: "Bengaluru, India / Remote",
     type: "Full-Time",
     experience: "4+ Years Experience",
     skills: ["Figma Tokens", "Design Systems", "WCAG 2.1 AA", "Interactive Prototyping"],
@@ -136,7 +136,7 @@ const OPEN_POSITIONS: JobPosition[] = [
     title: "Staff DevSecOps & Security Specialist",
     department: "cloud",
     departmentName: "Cloud & DevOps",
-    location: "Maryland, US / Remote",
+    location: "Bengaluru, India / Remote",
     type: "Full-Time",
     experience: "5+ Years Experience",
     skills: ["ISO 27001", "PenTesting", "SonarQube", "OWASP", "Zero-Trust"],
@@ -202,7 +202,7 @@ export default function CareersPage() {
             <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-full px-4 py-1.5 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-[#0066cc] animate-pulse" />
               <span className="text-[11px] font-bold tracking-widest text-[#0066cc] uppercase">
-                JOIN 60+ IN-HOUSE ENGINEERS · 5 GLOBAL HUBS
+                JOIN 60+ IN-HOUSE ENGINEERS · INDIA HEADQUARTERS
               </span>
             </div>
 
@@ -222,7 +222,7 @@ export default function CareersPage() {
               {[
                 { val: "60+", lbl: "Full-Time Staff" },
                 { val: "4.8 / 5", lbl: "Glassdoor Rating" },
-                { val: "5 Hubs", lbl: "UK, US, AU, UAE, IN" },
+                { val: "India HQ", lbl: "Bengaluru · Remote" },
                 { val: "Zero", lbl: "Vendor Lock-in" },
               ].map((m, idx) => (
                 <div key={idx} className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-center sm:text-left">
