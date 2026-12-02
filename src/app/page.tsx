@@ -5,8 +5,8 @@ import { GlobalPresence } from "@/components/sections/GlobalPresence";
 import { CircularArchitecture } from "@/components/sections/CircularArchitecture";
 import { EnterpriseConsoleShowcase } from "@/components/sections/EnterpriseConsoleShowcase";
 import { Features } from "@/components/sections/Features";
-import { KnowledgeHub } from "@/components/sections/KnowledgeHub";
-import { Stats } from "@/components/sections/Stats";
+// import { KnowledgeHub } from "@/components/sections/KnowledgeHub";
+// import { Stats } from "@/components/sections/Stats";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { CTABanner } from "@/components/sections/CTABanner";
 
@@ -20,8 +20,8 @@ export default function HomePage() {
       <CircularArchitecture />
       <EnterpriseConsoleShowcase />
       <Features />
-      <KnowledgeHub />
-      <Stats />
+      {/* <KnowledgeHub /> */}
+      {/* <Stats /> */}
       <Testimonials />
       <CTABanner />
     </>
