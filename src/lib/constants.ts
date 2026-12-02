@@ -1,6 +1,7 @@
 export const SITE_CONFIG = {
   name: "Webnatix Technologies",
   shortName: "Webnatix",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://webnatix.com").replace(/\/+$/, ""),
   tagline: "Modern Software Development with AI, Cloud & Data Expertise",
   description:
     "Global software engineering studio designing and building high-performance websites, SaaS platforms, portals, dashboards, mobile apps, and AI platforms for ambitious businesses worldwide.",
@@ -9,7 +10,7 @@ export const SITE_CONFIG = {
   whatsapp: "https://wa.me/919252052623",
   telegram: "https://t.me/webnatix",
   meetingUrl: "/contact",
-  address: "Global Studio · US · Europe · APAC · India",
+  address: "Bengaluru, Karnataka, India · Global Delivery Studio",
   social: {
     twitter: "https://twitter.com/webnatix",
     linkedin: "https://linkedin.com/company/webnatix",
@@ -19,9 +20,9 @@ export const SITE_CONFIG = {
 
 export const NAV_LINKS = [
   { label: "Services", href: "/services" },
-  { label: "Case Studies", href: "/casestudies" },
+  { label: "Case Studies", href: "/work" },
   { label: "About Us", href: "/about" },
-  { label: "Global Capability Center", href: "/about#gcc" },
+  { label: "Global Capability Center", href: "/about#global" },
   { label: "Technologies", href: "/technologies" },
   { label: "Contact", href: "/contact" },
 ];

@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: ServiceSlugPageProps): Promis
   const { slug } = await params;
   const data = getInnerPageData(slug);
   return {
-    title: `${data.title} | Webnatixx Technologies`,
+    title: `${data.title} | Webnatix Technologies`,
     description: data.description,
   };
 }

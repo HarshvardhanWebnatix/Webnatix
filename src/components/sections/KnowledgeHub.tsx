@@ -112,7 +112,7 @@ const KNOWLEDGE_TABS: HubTab[] = [
         title: "Scalable Cloud Architecture for High-Traffic SaaS",
         description:
           "A technical guide on load-balancing, Redis caching tiers, and multi-region database replication for sub-50ms latency.",
-        href: "/services/devops-cloud",
+        href: "/services/cloud-solutions",
       },
       {
         id: "a2",
@@ -188,7 +188,7 @@ const KNOWLEDGE_TABS: HubTab[] = [
         title: "Enterprise Cloud Migration: The Step-by-Step Playbook",
         description:
           "Master the 6 R's of cloud modernization, cost optimization frameworks, and zero-downtime workload cutover methodologies.",
-        href: "/services/devops-cloud",
+        href: "/services/cloud-solutions",
       },
       {
         id: "ac2",

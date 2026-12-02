@@ -63,7 +63,7 @@ export function InnerPageTemplate({ data }: InnerPageTemplateProps) {
 
   return (
     <div className="bg-white min-h-screen text-slate-800">
-      
+
       {/* ─────────────────────────────────────────────────────────────
           1. HERO SECTION (Left: Text Data | Right: Animated Tech Visual)
       ───────────────────────────────────────────────────────────── */}
@@ -79,7 +79,7 @@ export function InnerPageTemplate({ data }: InnerPageTemplateProps) {
         />
 
         <div className="relative mx-auto max-w-[1780px] px-4 sm:px-8 lg:px-12 xl:px-16">
-          
+
           {/* Breadcrumbs */}
           <nav className="flex items-center gap-2 text-xs text-slate-400 mb-6 font-medium">
             {data.breadcrumbs.map((crumb, idx) => (
@@ -97,10 +97,10 @@ export function InnerPageTemplate({ data }: InnerPageTemplateProps) {
           </nav>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-            
+
             {/* Left Data Column */}
             <div className="lg:col-span-7 space-y-6">
-              
+
               {/* Category Tag */}
               <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#e52320]">
                 <span className="h-0.5 w-4 bg-[#e52320]" />
@@ -167,7 +167,7 @@ export function InnerPageTemplate({ data }: InnerPageTemplateProps) {
       <section className="py-16 sm:py-20 relative">
         <div className="mx-auto max-w-[1780px] px-4 sm:px-8 lg:px-12 xl:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            
+
             {/* ── LEFT COLUMN: STICKY INQUIRY FORM ── */}
             <div className="lg:col-span-4 lg:sticky lg:top-28 self-start">
               <div
@@ -200,7 +200,7 @@ export function InnerPageTemplate({ data }: InnerPageTemplateProps) {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">
-                    
+
                     {/* Full Name */}
                     <div>
                       <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
@@ -316,7 +316,7 @@ export function InnerPageTemplate({ data }: InnerPageTemplateProps) {
 
             {/* ── RIGHT COLUMN: SCROLLABLE RICH CONTENT ── */}
             <div className="lg:col-span-8 space-y-14">
-              
+
               {/* SECTION 1: DETAILED OVERVIEW */}
               <div className="space-y-5">
                 <div className="flex items-center gap-2">
@@ -447,7 +447,7 @@ export function InnerPageTemplate({ data }: InnerPageTemplateProps) {
                 </div>
               </div>
 
-              {/* SECTION 5: WHY GLOBAL ENTERPRISES CHOOSE WEBNATIXX */}
+              {/* SECTION 5: WHY GLOBAL ENTERPRISES CHOOSE Webnatix */}
               <div className="space-y-6">
                 <div className="flex items-center gap-2">
                   <span className="h-6 w-1 bg-[#e52320] rounded-full" />
@@ -503,9 +503,8 @@ export function InnerPageTemplate({ data }: InnerPageTemplateProps) {
                           <span>{faq.question}</span>
                           <ChevronDown
                             size={16}
-                            className={`text-slate-400 shrink-0 transition-transform duration-200 ${
-                              isOpen ? "rotate-180 text-[#0066cc]" : ""
-                            }`}
+                            className={`text-slate-400 shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180 text-[#0066cc]" : ""
+                              }`}
                           />
                         </button>
                         {isOpen && (

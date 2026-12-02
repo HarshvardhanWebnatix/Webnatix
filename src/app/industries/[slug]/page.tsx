@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: IndustrySlugPageProps): Promi
   const { slug } = await params;
   const data = getInnerPageData(slug);
   return {
-    title: `${data.title} | Webnatixx Technologies`,
+    title: `${data.title} | Webnatix Technologies`,
     description: data.description,
   };
 }

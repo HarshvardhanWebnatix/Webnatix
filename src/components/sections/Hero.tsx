@@ -87,7 +87,7 @@ export function Hero() {
             </Link>
 
             <Link
-              href="/casestudies"
+              href="/work"
               className="px-7 py-3 rounded-full border-2 border-[#0066cc] text-[#0066cc] hover:bg-blue-50 font-semibold text-sm transition-all hover:-translate-y-0.5 active:translate-y-0 bg-white cursor-pointer"
             >
               Explore Case Studies

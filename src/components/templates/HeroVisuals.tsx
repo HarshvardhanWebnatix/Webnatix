@@ -1096,7 +1096,7 @@ export function SpeedBenchmarkVisual() {
           </div>
           <div className="space-y-1">
             <div className="flex justify-between text-xs font-bold text-emerald-600">
-              <span>Webnatixx Next.js Edge Load Time</span>
+              <span>Webnatix Next.js Edge Load Time</span>
               <span>0.38s (Instant)</span>
             </div>
             <div className="w-full h-3 rounded-full bg-slate-100 overflow-hidden">

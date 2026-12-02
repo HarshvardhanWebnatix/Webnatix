@@ -25,9 +25,9 @@ export function GlobalPresence() {
 
   return (
     <section className="py-24 bg-white relative overflow-hidden border-t border-slate-100">
-      
+
       {/* Subtle tech background grid */}
-      <div 
+      <div
         className="pointer-events-none absolute inset-0 opacity-[0.035]"
         style={{
           backgroundImage: "linear-gradient(#0066cc 1px, transparent 1px), linear-gradient(to right, #0066cc 1px, transparent 1px)",
@@ -37,10 +37,10 @@ export function GlobalPresence() {
 
       <div className="relative mx-auto max-w-[1780px] px-4 sm:px-8 lg:px-12 xl:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-          
-          {/* ── Left Column: About Webnatixx Content (6 cols) ── */}
+
+          {/* ── Left Column: About Webnatix Content (6 cols) ── */}
           <div className="lg:col-span-6 space-y-7 text-left">
-            
+
             {/* Top Tag Pill */}
             <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-[11px] font-bold text-[#0066cc] uppercase">
               <span className="h-1.5 w-5 rounded-full bg-[#0066cc]" />
@@ -83,10 +83,10 @@ export function GlobalPresence() {
 
           {/* ── Right Column: Interactive 3D Earth Globe (6 cols) ── */}
           <div className="lg:col-span-6 space-y-4">
-            
+
             {/* 3D Globe Card Container */}
             <div className="relative rounded-3xl border border-slate-200/90 bg-gradient-to-b from-white via-white to-blue-50/20 p-3 sm:p-5 shadow-xl overflow-hidden flex flex-col items-center justify-center min-h-[560px] sm:min-h-[600px] lg:min-h-[640px]">
-              
+
               {/* Floating Top Badge */}
               <div className="absolute top-4 right-4 sm:top-5 sm:right-5 z-20 rounded-full border border-slate-200/80 bg-white/95 px-3.5 py-1.5 shadow-sm backdrop-blur-sm flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -122,11 +122,10 @@ export function GlobalPresence() {
                     <button
                       key={idx}
                       onClick={() => setSelectedCity(loc.city)}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
-                        isActive
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${isActive
                           ? "border border-[#0066cc] bg-blue-50 text-[#0066cc] shadow-sm font-bold scale-[1.03]"
                           : "border border-slate-200 bg-white text-slate-700 shadow-2xs hover:border-[#0066cc] hover:text-[#0066cc]"
-                      }`}
+                        }`}
                     >
                       <span className={`h-1.5 w-1.5 rounded-full ${isActive ? "bg-[#0066cc] ring-2 ring-blue-300" : "bg-slate-400"}`} />
                       <span>{loc.city}</span>
