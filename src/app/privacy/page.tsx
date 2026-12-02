@@ -54,7 +54,7 @@ const SECTIONS = [
 export default function PrivacyPolicyPage() {
   return (
     <div className="bg-[#FAFAF9] min-h-screen text-slate-800">
-      <section className="relative pt-32 pb-16 lg:pt-36 lg:pb-20 border-b border-slate-200/80 bg-white">
+      <section className="relative pt-10 pb-12 sm:pt-20 sm:pb-16 lg:pt-36 lg:pb-20 border-b border-slate-200/80 bg-white">
         <div className="relative mx-auto max-w-4xl px-4 sm:px-8">
           <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-xs font-bold text-[#0066cc] uppercase tracking-wider mb-5">
             <Lock size={13} />

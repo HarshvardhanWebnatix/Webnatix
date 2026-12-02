@@ -9,7 +9,7 @@ export default function AboutPage() {
       {/* ─────────────────────────────────────────────────────────────
           HERO SECTION: 8+ Years & Scale Overview
       ───────────────────────────────────────────────────────────── */}
-      <section className="relative pt-32 pb-20 lg:pt-36 lg:pb-28 overflow-hidden border-b border-slate-200/80 bg-white">
+      <section className="relative pt-10 pb-14 sm:pt-20 sm:pb-20 lg:pt-36 lg:pb-28 overflow-hidden border-b border-slate-200/80 bg-white">
         {/* Subtle Tech Grid Background */}
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.035]"
@@ -25,15 +25,15 @@ export default function AboutPage() {
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-6 text-left">
               {/* Badge */}
-              <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-full px-4 py-1.5 shadow-sm">
-                <span className="w-2 h-2 rounded-full bg-[#0066cc] animate-pulse" />
-                <span className="text-[11px] font-bold tracking-widest text-[#0066cc] uppercase">
+              <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-full px-3 sm:px-4 py-1.5 shadow-sm max-w-full">
+                <span className="w-2 h-2 rounded-full bg-[#0066cc] animate-pulse shrink-0" />
+                <span className="text-[10px] sm:text-[11px] font-bold tracking-wider sm:tracking-widest text-[#0066cc] uppercase leading-tight">
                   ESTABLISHED 2018 · 8+ YEARS OF GLOBAL EXCELLENCE
                 </span>
               </div>
 
               {/* Title */}
-              <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.12] text-slate-900">
+              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.12] text-slate-900">
                 Engineering Digital Excellence <br />
                 <span className="text-[#0066cc]">at Worldwide Scale</span>
               </h1>

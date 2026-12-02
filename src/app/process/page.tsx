@@ -177,7 +177,7 @@ export default function ProcessPage() {
       {/* ─────────────────────────────────────────────────────────────
           1. HERO: Agile Methodology & Predictable Velocity
       ───────────────────────────────────────────────────────────── */}
-      <section className="relative pt-32 pb-20 lg:pt-36 lg:pb-28 overflow-hidden border-b border-slate-200/80 bg-white">
+      <section className="relative pt-10 pb-14 sm:pt-20 sm:pb-20 lg:pt-36 lg:pb-28 overflow-hidden border-b border-slate-200/80 bg-white">
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.035]"
           style={{
@@ -191,15 +191,15 @@ export default function ProcessPage() {
           <div className="max-w-4xl mx-auto text-center space-y-6">
             
             {/* Pill */}
-            <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-full px-4 py-1.5 shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-[#0066cc] animate-pulse" />
-              <span className="text-[11px] font-bold tracking-widest text-[#0066cc] uppercase">
+            <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-full px-3 sm:px-4 py-1.5 shadow-sm max-w-full">
+              <span className="w-2 h-2 rounded-full bg-[#0066cc] animate-pulse shrink-0" />
+              <span className="text-[10px] sm:text-[11px] font-bold tracking-wider sm:tracking-widest text-[#0066cc] uppercase">
                 ENTERPRISE AGILE METHODOLOGY · 100% PREDICTABLE SPRINT VELOCITY
               </span>
             </div>
 
             {/* Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.12] text-slate-900">
+            <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.12] text-slate-900">
               How We Engineer &amp; Deliver <br />
               <span className="text-[#0066cc]">With Zero Lag &amp; Full Transparency</span>
             </h1>
@@ -245,7 +245,7 @@ export default function ProcessPage() {
       {/* ─────────────────────────────────────────────────────────────
           2. INTERACTIVE 6-STAGE DELIVERY PIPELINE
       ───────────────────────────────────────────────────────────── */}
-      <section className="py-24 relative overflow-hidden bg-white border-b border-slate-200/80">
+      <section className="py-14 sm:py-20 lg:py-24 relative overflow-hidden bg-white border-b border-slate-200/80">
         <div className="relative mx-auto max-w-[1780px] px-4 sm:px-8 lg:px-12 xl:px-16">
           
           <div className="max-w-3xl mx-auto text-center mb-16 space-y-3">
@@ -294,7 +294,7 @@ export default function ProcessPage() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35 }}
-            className="rounded-3xl border border-slate-200 bg-slate-50/70 p-8 sm:p-12 shadow-xl"
+            className="rounded-3xl border border-slate-200 bg-slate-50/70 p-5 sm:p-8 lg:p-12 shadow-xl"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               
@@ -468,7 +468,7 @@ export default function ProcessPage() {
       {/* ─────────────────────────────────────────────────────────────
           4. PROCESS FAQS
       ───────────────────────────────────────────────────────────── */}
-      <section className="py-24 relative overflow-hidden bg-white border-b border-slate-200/80">
+      <section className="py-14 sm:py-20 lg:py-24 relative overflow-hidden bg-white border-b border-slate-200/80">
         <div className="relative mx-auto max-w-4xl px-4 sm:px-8">
           <div className="text-center mb-14 space-y-3">
             <span className="text-xs font-bold text-[#0066cc] uppercase tracking-wider">

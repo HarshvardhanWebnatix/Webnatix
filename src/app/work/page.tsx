@@ -45,7 +45,7 @@ const CASE_STUDIES = [
 export default function WorkPage() {
   return (
     <div className="bg-white min-h-screen text-slate-800">
-      <section className="relative pt-32 pb-16 lg:pt-36 lg:pb-20 border-b border-slate-100 bg-gradient-to-b from-[#f8fafc] via-white to-white">
+      <section className="relative pt-10 pb-12 sm:pt-20 sm:pb-16 lg:pt-36 lg:pb-20 border-b border-slate-100 bg-gradient-to-b from-[#f8fafc] via-white to-white">
         <div className="relative mx-auto max-w-[1780px] px-4 sm:px-8 lg:px-12 xl:px-16 text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-blue-50/80 px-4 py-1.5 text-xs font-bold text-[#0066cc] uppercase tracking-wider mb-5">
             <Trophy size={14} className="text-[#0066cc]" />
@@ -62,15 +62,15 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <section className="py-20 max-w-[1780px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <section className="py-12 sm:py-16 lg:py-20 max-w-[1780px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           {CASE_STUDIES.map((study, idx) => (
             <div
               key={idx}
-              className="group rounded-3xl border border-slate-200/90 bg-white p-8 shadow-xs hover:border-[#0066cc]/40 hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+              className="group rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-xs hover:border-[#0066cc]/40 hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between mb-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                   <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">{study.client}</span>
                   <span className="rounded-full bg-blue-50 text-[#0066cc] font-extrabold text-[11px] px-3 py-1">
                     {study.stat}

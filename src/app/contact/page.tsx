@@ -110,7 +110,7 @@ export default function ContactUsPage() {
       {/* ─────────────────────────────────────────────────────────────
           1. HERO SPLIT: Technical Scoping Headline & Floating Form Card
       ───────────────────────────────────────────────────────────── */}
-      <section className="relative pt-32 pb-20 lg:pt-36 lg:pb-28 overflow-hidden border-b border-slate-200/80 bg-white">
+      <section className="relative pt-10 pb-14 sm:pt-20 sm:pb-20 lg:pt-36 lg:pb-28 overflow-hidden border-b border-slate-200/80 bg-white">
         {/* Subtle Tech Grid Background */}
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.035]"
@@ -135,7 +135,7 @@ export default function ContactUsPage() {
               </div>
 
               {/* Main Headline */}
-              <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.12] text-slate-900">
+              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.12] text-slate-900">
                 Let's Build Something <br />
                 <span className="text-[#0066cc]">Extraordinary</span> Together
               </h1>
@@ -685,17 +685,17 @@ export default function ContactUsPage() {
             </div>
 
             {/* Right: Embedded Google Maps Iframe */}
-            <div className="lg:col-span-8 rounded-3xl overflow-hidden border border-slate-200 shadow-md min-h-[420px] bg-slate-100 relative">
+            <div className="lg:col-span-8 rounded-3xl overflow-hidden border border-slate-200 shadow-md min-h-[300px] sm:min-h-[420px] bg-slate-100 relative">
               <iframe
                 title="WebNatix Technologies Official Location Google Map"
                 src="https://maps.google.com/maps?q=WebNatix%20Technologies%20Bengaluru&t=&z=14&ie=UTF8&iwloc=&output=embed"
                 width="100%"
                 height="100%"
-                style={{ border: 0, minHeight: "420px" }}
+                style={{ border: 0 }}
                 allowFullScreen={false}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="w-full h-full"
+                className="w-full h-full min-h-[300px] sm:min-h-[420px]"
               />
             </div>
 
@@ -707,10 +707,10 @@ export default function ContactUsPage() {
       {/* ─────────────────────────────────────────────────────────────
           5. CLIENT REVIEWS: What Our Clients Say
       ───────────────────────────────────────────────────────────── */}
-      <section className="py-24 relative overflow-hidden bg-white border-b border-slate-200/80">
+      <section className="py-14 sm:py-20 lg:py-24 relative overflow-hidden bg-white border-b border-slate-200/80">
         <div className="relative mx-auto max-w-4xl px-4 sm:px-8">
           
-          <div className="mb-10 text-left">
+          <div className="mb-8 sm:mb-10 text-left">
             <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0066cc] block mb-1">
               CLIENT REVIEWS
             </span>
@@ -720,28 +720,28 @@ export default function ContactUsPage() {
           </div>
 
           {/* Testimonial Box */}
-          <div className="relative rounded-3xl border border-slate-200 bg-slate-50/60 p-8 sm:p-12 shadow-md">
+          <div className="relative rounded-3xl border border-slate-200 bg-slate-50/60 p-6 sm:p-12 shadow-md">
             
             {/* Decorative Big Quote */}
             <Quote
               size={64}
-              className="absolute top-8 right-8 text-blue-100/60 pointer-events-none"
+              className="absolute top-6 right-6 sm:top-8 sm:right-8 text-blue-100/60 pointer-events-none"
             />
 
             {/* Stars */}
-            <div className="flex items-center gap-1 text-amber-400 mb-6">
+            <div className="flex items-center gap-1 text-amber-400 mb-5 sm:mb-6">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} size={16} fill="currentColor" />
               ))}
             </div>
 
             {/* Quote Body */}
-            <p className="text-lg sm:text-xl font-semibold text-slate-800 leading-relaxed mb-8 relative z-10">
+            <p className="text-base sm:text-xl font-semibold text-slate-800 leading-relaxed mb-6 sm:mb-8 relative z-10">
               "{TESTIMONIALS[currentTestimonial].quote}"
             </p>
 
             {/* Author & Controls Footer */}
-            <div className="flex items-center justify-between pt-6 border-t border-slate-200/80">
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-5 sm:pt-6 border-t border-slate-200/80">
               <div className="flex items-center gap-3.5">
                 <img
                   src={TESTIMONIALS[currentTestimonial].avatar}

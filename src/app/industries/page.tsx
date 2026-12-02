@@ -169,7 +169,7 @@ export default function IndustriesIndexPage() {
     <div className="bg-white min-h-screen text-slate-800">
 
       {/* ── Hero Header ── */}
-      <section className="relative pt-32 pb-16 lg:pt-36 lg:pb-20 border-b border-slate-100 overflow-hidden bg-gradient-to-b from-[#f8fafc] via-white to-white">
+      <section className="relative pt-10 pb-12 sm:pt-20 sm:pb-16 lg:pt-36 lg:pb-20 border-b border-slate-100 overflow-hidden bg-gradient-to-b from-[#f8fafc] via-white to-white">
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.035]"
           style={{
@@ -206,8 +206,8 @@ export default function IndustriesIndexPage() {
       </section>
 
       {/* ── Industries Grid ── */}
-      <section className="py-20 max-w-[1780px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <section className="py-12 sm:py-16 lg:py-20 max-w-[1780px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
           {INDUSTRIES.map((ind) => {
             const Icon = ind.icon;
             return (

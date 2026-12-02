@@ -88,7 +88,7 @@ export function InnerPageTemplate({ data }: InnerPageTemplateProps) {
       {/* ─────────────────────────────────────────────────────────────
           1. HERO SECTION (Left: Text Data | Right: Animated Tech Visual)
       ───────────────────────────────────────────────────────────── */}
-      <section className="relative pt-32 pb-16 lg:pt-36 lg:pb-24 border-b border-slate-100 overflow-hidden">
+      <section className="relative pt-10 pb-12 sm:pt-20 sm:pb-16 lg:pt-36 lg:pb-24 border-b border-slate-100 overflow-hidden">
         {/* Subtle Tech Grid Background */}
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.035]"
@@ -102,7 +102,7 @@ export function InnerPageTemplate({ data }: InnerPageTemplateProps) {
         <div className="relative mx-auto max-w-[1780px] px-4 sm:px-8 lg:px-12 xl:px-16">
 
           {/* Breadcrumbs */}
-          <nav className="flex items-center gap-2 text-xs text-slate-400 mb-6 font-medium">
+          <nav className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-400 mb-5 sm:mb-6 font-medium">
             {data.breadcrumbs.map((crumb, idx) => (
               <span key={idx} className="flex items-center gap-2">
                 {idx > 0 && <span className="text-slate-300">/</span>}
@@ -193,7 +193,7 @@ export function InnerPageTemplate({ data }: InnerPageTemplateProps) {
             <div className="lg:col-span-4 lg:sticky lg:top-28 self-start">
               <div
                 id="lead-inquiry-form"
-                className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-7 shadow-xl shadow-slate-200/50 relative overflow-hidden"
+                className="rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-7 shadow-xl shadow-slate-200/50 relative overflow-hidden"
               >
                 {/* Form Top Header */}
                 <div className="border-b border-slate-100 pb-4 mb-5">

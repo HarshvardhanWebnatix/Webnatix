@@ -27,7 +27,7 @@ export default async function ResourcesSlugPage({ params }: ResourcesSlugPagePro
 
   return (
     <div className="bg-white min-h-screen text-slate-800">
-      <section className="relative pt-32 pb-16 lg:pt-36 lg:pb-20 border-b border-slate-100 bg-gradient-to-b from-[#f8fafc] via-white to-white">
+      <section className="relative pt-10 pb-12 sm:pt-20 sm:pb-16 lg:pt-36 lg:pb-20 border-b border-slate-100 bg-gradient-to-b from-[#f8fafc] via-white to-white">
         <div className="relative mx-auto max-w-[1780px] px-4 sm:px-8 lg:px-12 xl:px-16">
           <Link
             href="/resources"
@@ -47,8 +47,8 @@ export default async function ResourcesSlugPage({ params }: ResourcesSlugPagePro
         </div>
       </section>
 
-      <section className="py-20 max-w-[1780px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <section className="py-12 sm:py-16 lg:py-20 max-w-[1780px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
           {[
             {
               title: "Generative AI & Private LLMs in Production",

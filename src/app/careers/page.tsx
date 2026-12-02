@@ -210,7 +210,7 @@ export default function CareersPage() {
       {/* ─────────────────────────────────────────────────────────────
           1. HERO SECTION: Life & Engineering at Webnatix
       ───────────────────────────────────────────────────────────── */}
-      <section className="relative pt-32 pb-20 lg:pt-36 lg:pb-28 overflow-hidden border-b border-slate-200/80 bg-white">
+      <section className="relative pt-10 pb-14 sm:pt-20 sm:pb-20 lg:pt-36 lg:pb-28 overflow-hidden border-b border-slate-200/80 bg-white">
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.035]"
           style={{
@@ -224,15 +224,15 @@ export default function CareersPage() {
           <div className="max-w-4xl mx-auto text-center space-y-6">
             
             {/* Pill */}
-            <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-full px-4 py-1.5 shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-[#0066cc] animate-pulse" />
-              <span className="text-[11px] font-bold tracking-widest text-[#0066cc] uppercase">
+            <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-full px-3 sm:px-4 py-1.5 shadow-sm max-w-full">
+              <span className="w-2 h-2 rounded-full bg-[#0066cc] animate-pulse shrink-0" />
+              <span className="text-[10px] sm:text-[11px] font-bold tracking-wider sm:tracking-widest text-[#0066cc] uppercase">
                 JOIN 60+ IN-HOUSE ENGINEERS · INDIA HEADQUARTERS
               </span>
             </div>
 
             {/* Title */}
-            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.12] text-slate-900">
+            <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.12] text-slate-900">
               Build the Future of <br />
               <span className="text-[#0066cc]">Enterprise AI &amp; Cloud Systems</span>
             </h1>
@@ -465,12 +465,12 @@ export default function CareersPage() {
       ───────────────────────────────────────────────────────────── */}
       <AnimatePresence>
         {applyingJob && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+          <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
             <motion.div
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.94 }}
-              className="relative w-full max-w-lg rounded-3xl bg-white p-6 sm:p-8 shadow-2xl border border-slate-200"
+              className="relative w-full max-w-lg rounded-3xl bg-white p-5 sm:p-8 shadow-2xl border border-slate-200 my-auto max-h-[92vh] overflow-y-auto"
             >
               {/* Close Button */}
               <button
