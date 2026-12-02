@@ -3,7 +3,6 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  MessageSquare,
   X,
   Send,
   Sparkles,
@@ -17,6 +16,7 @@ import {
 import { SITE_CONFIG } from "@/lib/constants";
 import { PhoneInput } from "@/components/ui/CountryCodeSelect";
 import { submitLead } from "@/lib/submitLead";
+import { AiOrbLoader } from "@/components/ui/AiOrbLoader";
 
 interface ChatMessage {
   role: "user" | "assistant";
@@ -330,11 +330,9 @@ export function TelegramChatWidget() {
 
                   {isThinking && (
                     <div className="flex items-center gap-2 text-xs text-slate-500">
-                      <div className="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center">
-                        <Loader2 size={12} className="animate-spin text-[#0066cc]" />
-                      </div>
+                      <AiOrbLoader label="" sizePx={24} />
                       <span className="bg-white border border-slate-200 rounded-2xl px-3 py-2 text-[11px]">
-                        Thinking...
+                        Generating...
                       </span>
                     </div>
                   )}
@@ -508,22 +506,33 @@ export function TelegramChatWidget() {
         )}
       </AnimatePresence>
 
-      {/* Floating Launcher Pill */}
+      {/* Floating AI Agent Orb Launcher / Close Pill */}
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        aria-label={isOpen ? "Close Webnatix AI & Telegram Chat" : "Open Webnatix AI & Telegram Chat"}
-        className="group flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#0066cc] to-[#0052a3] hover:from-[#0052a3] hover:to-[#004080] text-white px-4 py-3 shadow-xl shadow-blue-900/25 border border-blue-400/30 transition-all hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
+        aria-label={isOpen ? "Close Webnatix AI Agent" : "Open Webnatix AI Agent"}
+        className={
+          isOpen
+            ? "group flex items-center gap-2 rounded-full bg-[#141226] hover:bg-[#1e1a3a] text-white px-4 py-2.5 shadow-xl shadow-indigo-950/30 border border-purple-400/30 transition-all hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
+            : "relative inline-flex items-center justify-center rounded-full focus:outline-none cursor-pointer"
+        }
       >
-        <div className="relative flex items-center justify-center">
-          {isOpen ? <X size={19} /> : <MessageSquare size={19} />}
-          {!isOpen && (
-            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#0066cc]" />
-          )}
-        </div>
-        <span className="text-xs font-extrabold tracking-tight pr-0.5">
-          {isOpen ? "Close Chat" : "AI & Telegram Chat"}
-        </span>
+        {isOpen ? (
+          <>
+            <X size={16} />
+            <span className="text-xs font-extrabold tracking-tight pr-0.5">
+              Close Chat
+            </span>
+          </>
+        ) : (
+          <>
+            <AiOrbLoader label="AI Agent" sizePx={86} compactText />
+            <span
+              className="absolute top-1 right-1 w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-white shadow-sm"
+              aria-hidden="true"
+            />
+          </>
+        )}
       </button>
     </div>
   );
