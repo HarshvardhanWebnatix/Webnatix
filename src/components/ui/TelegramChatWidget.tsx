@@ -21,6 +21,59 @@ import { submitLead } from "@/lib/submitLead";
 interface ChatMessage {
   role: "user" | "assistant";
   content: string;
+  forwardedToTelegram?: boolean;
+}
+
+const TOKEN_REGEX = /(\*\*[^*]+\*\*|\[[^\]]+\]\(https?:\/\/[^)]+\)|https?:\/\/[^\s),.;]+)/g;
+
+function renderFormattedMessage(text: string, isUser: boolean) {
+  const parts = text.split(TOKEN_REGEX);
+  const linkClass = isUser
+    ? "underline font-semibold text-white hover:text-sky-100"
+    : "underline font-semibold text-[#0066cc] hover:text-[#004c99]";
+
+  return parts.map((part, idx) => {
+    if (!part) return null;
+
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      return (
+        <strong key={idx} className="font-bold">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+
+    const mdLink = part.match(/^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/);
+    if (mdLink) {
+      return (
+        <a
+          key={idx}
+          href={mdLink[2]}
+          target="_blank"
+          rel="noreferrer"
+          className={linkClass}
+        >
+          {mdLink[1]}
+        </a>
+      );
+    }
+
+    if (/^https?:\/\/\S+$/.test(part)) {
+      return (
+        <a
+          key={idx}
+          href={part}
+          target="_blank"
+          rel="noreferrer"
+          className={linkClass}
+        >
+          {part}
+        </a>
+      );
+    }
+
+    return <span key={idx}>{part}</span>;
+  });
 }
 
 const QUICK_PROMPTS = [
@@ -90,6 +143,7 @@ export function TelegramChatWidget() {
       const data = (await response.json()) as {
         ok?: boolean;
         reply?: string;
+        forwardedToTelegram?: boolean;
         error?: string;
       };
 
@@ -97,7 +151,14 @@ export function TelegramChatWidget() {
         data.reply ||
         "Thanks for your message! Use the 'Send Query' tab above or open Telegram to reach our engineering team directly.";
 
-      setMessages((prev) => [...prev, { role: "assistant", content: replyText }]);
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          content: replyText,
+          forwardedToTelegram: Boolean(data.forwardedToTelegram),
+        },
+      ]);
     } catch {
       setMessages((prev) => [
         ...prev,
@@ -256,7 +317,13 @@ export function TelegramChatWidget() {
                             : "bg-white border border-slate-200 text-slate-700 rounded-tl-xs"
                         }`}
                       >
-                        {msg.content}
+                        {renderFormattedMessage(msg.content, msg.role === "user")}
+                        {msg.forwardedToTelegram && (
+                          <div className="mt-2 pt-1.5 border-t border-slate-100 flex items-center gap-1 text-[10px] font-semibold text-emerald-600">
+                            <Check size={11} />
+                            <span>Contact details shared with Webnatix team on Telegram</span>
+                          </div>
+                        )}
                       </div>
                     </div>
                   ))}
