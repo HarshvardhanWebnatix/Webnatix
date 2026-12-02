@@ -313,7 +313,7 @@ export function Navbar() {
           />
           <div className="flex flex-col">
             <span className="text-lg font-extrabold text-slate-900 leading-tight tracking-tight">
-              Webnatix <span className="text-[#0066cc] font-semibold text-xs">Technologies</span>
+              Webnatix <span className="text-[#0066cc] ">Technologies</span>
             </span>
             <span className="text-[9.5px] uppercase font-bold tracking-widest text-slate-400">
               IT Consulting &amp; Technology Solutions
